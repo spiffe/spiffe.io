@@ -9,6 +9,8 @@ const blog = path.startsWith("/blog/");
 // Docs pages show their project's logo; everything else shows SPIFFE's.
 const logo = tree?.logo || spiffeLogo;
 const logoAlt = tree?.name || "SPIFFE";
+const documentation = docsTrees.filter((t) => t.documentation);
+const navTrees = docsTrees.filter((t) => !t.documentation);
 const getSpire = ["Get SPIRE", "/downloads/"];
 const social = [
   ["X (formerly Twitter)", "https://x.com/SPIFFEio"],
@@ -30,9 +32,11 @@ const social = [
   </a>
   <nav class="primary-nav" aria-label="Main navigation">
     <details class="nav-dropdown">
-      <summary aria-current={docs ? "page" : undefined}>Documentation</summary>
+      <summary aria-current={tree?.documentation ? "page" : undefined}>
+        Documentation
+      </summary>
       <div class="dropdown-panel">
-        {docsTrees.map(({ name, href }) => (
+        {documentation.map(({ name, href }) => (
           <a
             href={href}
             aria-current={tree?.name === name ? "page" : undefined}
@@ -42,6 +46,11 @@ const social = [
         ))}
       </div>
     </details>
+    {navTrees.map(({ name, href }) => (
+      <a href={href} aria-current={tree?.name === name ? "page" : undefined}>
+        {name}
+      </a>
+    ))}
     <a href="/blog/" aria-current={blog ? "page" : undefined}>Blog</a>
   </nav>
   <div class="header-end">
@@ -58,7 +67,11 @@ const social = [
       <summary>Menu</summary>
       <nav aria-label="Site navigation" class="dropdown-panel">
         {[
-          ...docsTrees.map(({ name, href }) => [`${name} documentation`, href]),
+          ...documentation.map(({ name, href }) => [
+            `${name} documentation`,
+            href,
+          ]),
+          ...navTrees.map(({ name, href }) => [name, href]),
           ["Blog", "/blog/"],
           getSpire,
           ...social,
