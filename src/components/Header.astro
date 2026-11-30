@@ -5,13 +5,8 @@ import { docsTree, docsTrees } from "../lib/docs-trees";
 const path = Astro.url.pathname;
 const docs = path.startsWith("/docs/");
 const tree = docs ? docsTree(path) : undefined;
-const links = docs
-  ? [...docsTrees.map(({ name, href }) => [name, href]), ["Blog", "/blog/"]]
-  : [
-      ["Get SPIRE", "/downloads/"],
-      ["Documentation", "/docs/latest/spiffe-about/overview/"],
-      ["Blog", "/blog/"],
-    ];
+const blog = path.startsWith("/blog/");
+const getSpire = ["Get SPIRE", "/downloads/"];
 const social = [
   ["X (formerly Twitter)", "https://x.com/SPIFFEio"],
   ["GitHub", "https://github.com/spiffe"],
@@ -31,21 +26,26 @@ const social = [
     />
   </a>
   <nav class="primary-nav" aria-label="Main navigation">
-    {links.map(([label, href]) => (
-      <a
-        href={href}
-        aria-current={
-          (docs ? tree?.name === label : path.startsWith(href))
-            ? "page"
-            : undefined
-        }
-      >
-        {label}
-      </a>
-    ))}
+    <details class="nav-dropdown">
+      <summary aria-current={docs ? "page" : undefined}>Documentation</summary>
+      <div class="dropdown-panel">
+        {docsTrees.map(({ name, href }) => (
+          <a
+            href={href}
+            aria-current={tree?.name === name ? "page" : undefined}
+          >
+            {name}
+          </a>
+        ))}
+      </div>
+    </details>
+    <a href="/blog/" aria-current={blog ? "page" : undefined}>Blog</a>
   </nav>
-  <div class="header-search">
-    <Search />
+  <div class="header-end">
+    <a class="get-spire" href={getSpire[1]}>{getSpire[0]}</a>
+    <div class="header-search">
+      <Search />
+    </div>
   </div>
   <div class="header-social">
     <SocialIcons />
@@ -53,8 +53,13 @@ const social = [
   {!docs && (
     <details class="site-menu">
       <summary>Menu</summary>
-      <nav aria-label="Site navigation">
-        {[...links, ...social].map(([label, href]) => (
+      <nav aria-label="Site navigation" class="dropdown-panel">
+        {[
+          ...docsTrees.map(({ name, href }) => [`${name} documentation`, href]),
+          ["Blog", "/blog/"],
+          getSpire,
+          ...social,
+        ].map(([label, href]) => (
           <a href={href}>{label}</a>
         ))}
       </nav>
@@ -62,12 +67,21 @@ const social = [
   )}
 </div>
 <script>
-  document.querySelectorAll<HTMLDetailsElement>(".site-menu").forEach((menu) =>
+  const menus = document.querySelectorAll<HTMLDetailsElement>(
+    ".site-menu, .nav-dropdown",
+  );
+  menus.forEach((menu) =>
     menu.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && menu.open) {
         menu.open = false;
         menu.querySelector("summary")?.focus();
       }
+    }),
+  );
+  // Close an open menu when clicking anywhere outside it.
+  document.addEventListener("click", (event) =>
+    menus.forEach((menu) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
     }),
   );
 </script>
