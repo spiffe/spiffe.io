@@ -9,8 +9,6 @@ const blog = path.startsWith("/blog/");
 // Docs pages show their project's logo; everything else shows SPIFFE's.
 const logo = tree?.logo || spiffeLogo;
 const logoAlt = tree?.name || "SPIFFE";
-const documentation = docsTrees.filter((t) => t.documentation);
-const navTrees = docsTrees.filter((t) => !t.documentation);
 const getSpire = ["Get SPIRE", "/downloads/"];
 const social = [
   ["X (formerly Twitter)", "https://x.com/SPIFFEio"],
@@ -31,22 +29,7 @@ const social = [
     />
   </a>
   <nav class="primary-nav" aria-label="Main navigation">
-    <details class="nav-dropdown">
-      <summary aria-current={tree?.documentation ? "page" : undefined}>
-        Documentation
-      </summary>
-      <div class="dropdown-panel">
-        {documentation.map(({ name, href }) => (
-          <a
-            href={href}
-            aria-current={tree?.name === name ? "page" : undefined}
-          >
-            {name}
-          </a>
-        ))}
-      </div>
-    </details>
-    {navTrees.map(({ name, href }) => (
+    {docsTrees.map(({ name, href }) => (
       <a href={href} aria-current={tree?.name === name ? "page" : undefined}>
         {name}
       </a>
@@ -67,11 +50,7 @@ const social = [
       <summary>Menu</summary>
       <nav aria-label="Site navigation" class="dropdown-panel">
         {[
-          ...documentation.map(({ name, href }) => [
-            `${name} documentation`,
-            href,
-          ]),
-          ...navTrees.map(({ name, href }) => [name, href]),
+          ...docsTrees.map(({ name, href }) => [name, href]),
           ["Blog", "/blog/"],
           getSpire,
           ...social,
@@ -83,9 +62,7 @@ const social = [
   )}
 </div>
 <script>
-  const menus = document.querySelectorAll<HTMLDetailsElement>(
-    ".site-menu, .nav-dropdown",
-  );
+  const menus = document.querySelectorAll<HTMLDetailsElement>(".site-menu");
   menus.forEach((menu) =>
     menu.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && menu.open) {

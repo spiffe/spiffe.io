@@ -45,50 +45,16 @@
     color: var(--site-chrome-muted);
     text-decoration: none;
   }
-  .primary-nav > a,
-  .nav-dropdown summary {
+  .primary-nav > a {
     font-size: 0.875rem;
     font-weight: 550;
     padding-block: 0.5rem;
     color: var(--site-chrome-muted);
   }
   .primary-nav > a:hover,
-  .primary-nav > a[aria-current],
-  .nav-dropdown summary:hover,
-  .nav-dropdown summary[aria-current] {
+  .primary-nav > a[aria-current] {
     color: var(--site-chrome-text);
     box-shadow: 0 2px 0 var(--sl-color-accent);
-  }
-  .nav-dropdown {
-    position: relative;
-  }
-  .nav-dropdown summary {
-    display: flex;
-    align-items: center;
-    gap: 0.3rem;
-    cursor: pointer;
-    list-style: none;
-  }
-  .nav-dropdown summary::-webkit-details-marker {
-    display: none;
-  }
-  /* Chevron that flips when the menu is open. */
-  .nav-dropdown summary::after {
-    content: "";
-    width: 0.4rem;
-    height: 0.4rem;
-    border-right: 1.5px solid currentColor;
-    border-bottom: 1.5px solid currentColor;
-    transform: translateY(-25%) rotate(45deg);
-  }
-  .nav-dropdown[open] summary::after {
-    transform: translateY(25%) rotate(-135deg);
-  }
-  .nav-dropdown .dropdown-panel {
-    left: 0;
-    right: auto;
-    min-width: 10rem;
-    z-index: 10;
   }
   .header-end {
     display: flex;

@@ -8,8 +8,6 @@ export type DocsTree = {
   name: string;
   href: string;
   logo: Logo;
-  // Trees under the header's Documentation menu; the others are nav items.
-  documentation: boolean;
   groups: [label: string | null, entries: string[]][];
 };
 
@@ -30,14 +28,12 @@ export const docsTrees: DocsTree[] = [
     name: "SPIFFE",
     href: "/docs/latest/spiffe-about/overview/",
     logo: spiffeLogo,
-    documentation: true,
     groups: [[null, ["spiffe-about", "spiffe-specs"]]],
   },
   {
     name: "SPIRE",
     href: "/docs/latest/spire-about/",
     logo: spireLogo,
-    documentation: true,
     groups: [
       [null, ["spire-about", "try", "planning", "deploying", "maintenance"]],
       [
@@ -54,7 +50,6 @@ export const docsTrees: DocsTree[] = [
     name: "Community",
     href: "/docs/latest/spiffe-about/get-involved/",
     logo: spiffeLogo,
-    documentation: false,
     groups: [
       [
         null,
