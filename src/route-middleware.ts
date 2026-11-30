@@ -112,6 +112,17 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     route.sidebar = markCurrent(await sidebarFor(tree), path);
   }
   route.pagination = { prev: undefined, next: undefined };
+  // Netlify serves the 404 page for every missing URL; keep it out of the
+  // index and don't claim a canonical URL for it.
+  if (route.entry.id === "404") {
+    route.head = route.head.filter(
+      ({ tag, attrs }) => !(tag === "link" && attrs?.rel === "canonical"),
+    );
+    route.head.push({
+      tag: "meta",
+      attrs: { name: "robots", content: "noindex" },
+    });
+  }
   const { image, imageAlt, title, description, date, author, tags } =
     route.entry.data;
   route.head = route.head.filter(
