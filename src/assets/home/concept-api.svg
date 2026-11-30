@@ -1,0 +1,10 @@
+<svg class="illus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="concept-api-title concept-api-desc">
+<title id="concept-api-title">A local interface for workloads</title>
+<desc id="concept-api-desc">A workload connects to a local Workload API endpoint to obtain its credentials and trust bundles. The socket represents this interface.</desc>
+<path d="M21 91C14 53 61 31 112 35S213 32 222 87S161 138 108 133S29 128 21 91Z" fill="#f3f7cc"/>
+<g transform="translate(70 75) rotate(-7)"><rect x="-36" y="-27" width="77" height="62" rx="8" fill="#beda00"/><rect x="-40" y="-34" width="77" height="62" rx="8" fill="white" stroke="#1f2a2e" stroke-width="1.5"/><path d="M-39-18H36M-20-4L-27 3L-20 10M16-4L23 3L16 10M3-7L-5 14" fill="none" stroke="#1f2a2e" stroke-width="1.5" stroke-linejoin="round"/><circle cx="-29" cy="-26" r="2" fill="#00beda"/></g>
+<path d="M104 90C121 90 119 112 139 112H153" fill="none" stroke="#00beda" stroke-width="8" stroke-linecap="round"/>
+<path d="M104 90C121 90 119 112 139 112H153" fill="none" stroke="#1f2a2e" stroke-width="1.4"/>
+<g transform="translate(177 78) rotate(8)"><ellipse cy="7" rx="31" ry="38" fill="#00beda"/><ellipse rx="31" ry="38" fill="white" stroke="#1f2a2e" stroke-width="1.5"/><path d="M-13-10H13M-13 9H13" fill="none" stroke="#1f2a2e" stroke-width="3" stroke-linecap="round"/></g>
+<text x="120" y="148" text-anchor="middle" font-size="12" fill="#006575">Local Workload API</text>
+</svg>
