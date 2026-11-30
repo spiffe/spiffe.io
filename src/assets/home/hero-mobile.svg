@@ -1,12 +1,15 @@
 <svg class="illus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 510" role="img" aria-labelledby="mobile-art-title mobile-art-desc">
-<title id="mobile-art-title">Workload identity across environments</title>
-<desc id="mobile-art-desc">A workload presents a signed SPIFFE credential. Another service verifies the credential and applies its own access policy.</desc>
-<path d="M26 80C45 40 137 43 155 96S151 185 97 187S4 132 26 80Z" fill="#f3f7cc"/>
-<path d="M203 352C231 315 316 322 332 369S312 452 261 454S175 404 203 352Z" fill="#e5f8fc"/>
-<path d="M75 252C90 207 249 202 279 244S266 322 195 328S62 298 75 252Z" fill="#e5f8fc"/>
-<path d="M98 147V184Q98 219 139 219H175V248M175 293V330Q175 370 237 370" fill="none" stroke="#b2eaf4" stroke-width="9" stroke-linecap="round"/>
-<path d="M98 147V184Q98 219 139 219H175V248M175 293V330Q175 370 237 370" fill="none" stroke="#1f2a2e" stroke-width="1.5"/>
-<g transform="translate(91 109) rotate(-8) scale(0.64)">
+<title id="mobile-art-title">A workload can present an X.509-SVID or a JWT-SVID</title>
+<desc id="mobile-art-desc">Two alternative paths carry the workload's SPIFFE identity: an X.509-SVID certificate or a JWT-SVID token. Another service verifies the presented credential and applies its own access policy.</desc>
+<path d="M26 60C45 20 137 23 155 76S151 165 97 167S4 112 26 60Z" fill="#f3f7cc"/>
+<path d="M203 378C231 341 316 348 332 395S312 478 261 480S175 430 203 378Z" fill="#e5f8fc"/>
+<path d="M20 246C37 189 104 204 170 208S317 196 335 252S298 337 223 324S104 345 49 315S9 279 20 246Z" fill="#e5f8fc"/>
+<g fill="none" stroke-linecap="round">
+<path d="M97 132V159Q97 180 121 180H175M175 180H249Q260 180 260 195V225M175 180H94Q84 180 84 195V220M84 309V327Q84 344 103 344H241Q264 344 264 359V365M260 301V327Q260 344 241 344" stroke="#b2eaf4" stroke-width="8"/>
+<path d="M97 132V159Q97 180 121 180H175M175 180H249Q260 180 260 195V225M175 180H94Q84 180 84 195V220M84 309V327Q84 344 103 344H241Q264 344 264 359V365M260 301V327Q260 344 241 344" stroke="#1f2a2e" stroke-width="1.5"/>
+<path d="M258 357L264 365L270 357" stroke="#1f2a2e" stroke-width="1.7" stroke-linejoin="round"/>
+</g>
+<g transform="translate(91 89) rotate(-8) scale(0.64)">
 <path d="M-76-57H69Q81-57 81-45V56Q81 68 69 68H-76Q-88 68-88 56V-45Q-88-57-76-57Z" fill="#beda00"/>
 <rect x="-78" y="-72" width="168" height="126" rx="11" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
 <path d="M-77-44H89" stroke="#1f2a2e" stroke-width="1.5"/>
@@ -18,19 +21,30 @@
 <circle cx="63" cy="28" r="10" fill="#e4ee8c"/>
 <path d="M59 28L62 31L68 25" fill="none" stroke="#1f2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="191" y="103" class="mobile-label" >Your workload</text>
-<text x="191" y="125" class="mobile-note" >Service, job, or agent</text>
-<g transform="translate(174 263) rotate(-4) scale(0.93)">
-<path d="M-139-52H126L145-32V58Q145 70 133 70H-139Q-151 70-151 58V-40Q-151-52-139-52Z" fill="#00beda"/>
-<path d="M-139-64H126L145-44V45Q145 57 133 57H-139Q-151 57-151 45V-52Q-151-64-139-64Z" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
-<path d="M126-64V-44H145" fill="#e5f8fc" stroke="#1f2a2e" stroke-width="1.5"/>
-<circle cx="-124" cy="-36" r="8" fill="#00beda"/>
-<text x="-105" y="-31" class="credential-label" >SIGNED IDENTITY</text>
-<text x="-129" y="1" class="id-code" >spiffe://example.org/orders</text>
-<path d="M-128 31H-95M-86 31H-66M-57 31H-19" stroke="#b2eaf4" stroke-width="4" stroke-linecap="round"/>
-<path d="M75 25C84 9 80 40 92 24S100 42 111 25" fill="none" stroke="#1f2a2e" stroke-width="2" stroke-linecap="round"/>
+<text x="191" y="83" class="mobile-label">Your workload</text>
+<text x="191" y="105" class="mobile-note">Service, job, or agent</text>
+<rect x="54" y="166" width="242" height="28" rx="14" fill="white" stroke="#cddce0" stroke-width="1"/>
+<text x="175" y="184" text-anchor="middle" font-family="monospace" font-size="12" fill="#006575">spiffe://example.org/orders</text>
+<g transform="translate(85 265) rotate(-6)">
+<path d="M-58-38H43L63-18V57H-58Z" fill="#00beda"/>
+<path d="M-63-45H38L58-25V50H-63Z" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
+<path d="M38-45V-25H58" fill="#e5f8fc" stroke="#1f2a2e" stroke-width="1.5"/>
+<text x="-49" y="-6" font-size="14" font-weight="600" fill="#1f2a2e">X.509-SVID</text>
+<path d="M-48 7H25M-48 17H-6" stroke="#cddce0" stroke-width="3" stroke-linecap="round"/>
+<circle cx="-40" cy="34" r="8" fill="#beda00"/>
+<path d="M-44 34L-41 37L-35 30M13 35C19 18 19 44 28 32S35 43 44 29" fill="none" stroke="#1f2a2e" stroke-width="1.5"/>
 </g>
-<g transform="translate(264 385) rotate(7) scale(0.63)">
+<text x="175" y="269" text-anchor="middle" font-size="12" fill="#566366">or</text>
+<g transform="translate(260 265) rotate(6)">
+<rect x="-62" y="-31" width="127" height="77" rx="34" fill="#beda00"/>
+<rect x="-66" y="-38" width="127" height="77" rx="34" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
+<text x="-2" y="-11" text-anchor="middle" font-size="14" font-weight="600" fill="#1f2a2e">JWT-SVID</text>
+<rect x="-43" y="1" width="24" height="20" rx="8" fill="#00beda"/>
+<rect x="-14" y="1" width="24" height="20" rx="8" fill="#beda00"/>
+<rect x="15" y="1" width="24" height="20" rx="8" fill="#cddce0"/>
+<circle cx="-16.5" cy="15" r="1.2"/><circle cx="12.5" cy="15" r="1.2"/>
+</g>
+<g transform="translate(264 411) rotate(7) scale(0.63)">
 <path d="M-60-80H58Q70-80 70-68V78Q70 90 58 90H-60Q-72 90-72 78V-68Q-72-80-60-80Z" fill="#00beda"/>
 <rect x="-60" y="-91" width="142" height="170" rx="13" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
 <rect x="-43" y="-72" width="109" height="62" rx="7" fill="#e5f8fc"/>
@@ -40,7 +54,6 @@
 <circle cx="54" cy="19" r="13" fill="#00beda"/>
 <path d="M49 19L53 23L60 15" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
-<text x="15" y="385" class="mobile-label" >Another service</text>
-<text x="15" y="407" class="mobile-note" >Its own access policy</text>
-<text x="175" y="492" class="note" text-anchor="middle">X.509-SVID or JWT-SVID</text>
+<text x="15" y="411" class="mobile-label">Another service</text>
+<text x="15" y="433" class="mobile-note">Its own access policy</text>
 </svg>
