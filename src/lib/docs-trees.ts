@@ -9,16 +9,16 @@ export type DocsTree = {
   groups: [label: string | null, dirs: string[]][];
 };
 
-// Horizontal logos at the header's 38px height.
+// Horizontal logos at the header's 130px width.
 export const spiffeLogo: Logo = {
   src: "/img/logos/spiffe/horizontal/color/spiffe-horizontal-color.svg",
-  width: 134,
-  height: 38,
+  width: 130,
+  height: 37,
 };
 const spireLogo: Logo = {
   src: "/img/logos/spire/horizontal/color/spire-horizontal-color.svg",
-  width: 104,
-  height: 38,
+  width: 130,
+  height: 47,
 };
 
 export const docsTrees: DocsTree[] = [

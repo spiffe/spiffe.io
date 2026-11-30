@@ -32,8 +32,8 @@
   }
   .brand img {
     display: block;
-    width: auto;
-    height: 38px;
+    width: 130px;
+    height: auto;
   }
   .primary-nav {
     display: flex;
