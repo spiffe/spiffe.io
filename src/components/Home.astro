@@ -2,20 +2,41 @@
 import YAML from "yaml";
 import usersYaml from "../data/users.yaml?raw";
 const users = YAML.parse(usersYaml);
+
+// Announcement banner shown at the top of the landing page.
+// Set to `null` to hide it. Example:
+//
+// const announcement: Announcement | null = {
+//   lead: "10 Years of SPIFFE!",
+//   text: "Register for",
+//   link: { href: "/community-day-2026/", label: "Community Day 2026 &rarr;" },
+//   suffix: "- 27 October, London &amp; Online",
+// };
+type Announcement = {
+  lead: string;
+  text: string;
+  link: { href: string; label: string };
+  suffix?: string;
+};
+const announcement = null as Announcement | null;
 ---
 
 <div class="home not-content" data-pagefind-body>
-  <section class="news is-medium">
-    <div class="has-text-centered">
-      <div class="container">
-        <p class="is-size-5 is-size-5-mobile">
-          <strong>10 Years of SPIFFE!</strong> Register for{" "}
-          <a href="/community-day-2026/">Community Day 2026 &rarr;</a> - 27
-          October, London &amp; Online
-        </p>
-      </div>
-    </div>
-  </section>
+  {
+    announcement && (
+      <section class="news is-medium">
+        <div class="has-text-centered">
+          <div class="container">
+            <p class="is-size-5 is-size-5-mobile">
+              <strong>{announcement.lead}</strong> {announcement.text}{" "}
+              <a href={announcement.link.href} set:html={announcement.link.label} />
+              {announcement.suffix && <Fragment set:html={` ${announcement.suffix}`} />}
+            </p>
+          </div>
+        </div>
+      </section>
+    )
+  }
 
   <section class="hero is-medium is-light">
     <div class="hero-body is-flex is-align-items-center is-columns-centered p-3 flex-column-mobile-reverse">
