@@ -1,10 +1,12 @@
 ---
 import Search from "@astrojs/starlight/components/Search.astro";
 import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+import { docsTree, docsTrees } from "../lib/docs-trees";
 const path = Astro.url.pathname;
 const docs = path.startsWith("/docs/");
+const tree = docs ? docsTree(path) : undefined;
 const links = docs
-  ? [["Blog", "/blog/"]]
+  ? [...docsTrees.map(({ name, href }) => [name, href]), ["Blog", "/blog/"]]
   : [
       ["Get SPIRE", "/downloads/"],
       ["Documentation", "/docs/latest/spiffe-about/overview/"],
@@ -30,7 +32,14 @@ const social = [
   </a>
   <nav class="primary-nav" aria-label="Main navigation">
     {links.map(([label, href]) => (
-      <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
+      <a
+        href={href}
+        aria-current={
+          (docs ? tree?.name === label : path.startsWith(href))
+            ? "page"
+            : undefined
+        }
+      >
         {label}
       </a>
     ))}
