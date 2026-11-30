@@ -1,9 +1,17 @@
 ---
 import Default from "@astrojs/starlight/components/Sidebar.astro";
+import { docsTree, docsTrees } from "../lib/docs-trees";
+const current = docsTree(Astro.url.pathname)?.name;
 ---
 
 <nav class="mobile-site-links" aria-label="Site links">
+  {docsTrees.map(({ name, href }) => (
+    <a href={href} aria-current={name === current ? "page" : undefined}>
+      {name}
+    </a>
+  ))}
   <a href="/blog/">Blog</a>
+  <a href="/downloads/">Get SPIRE</a>
   <a href="https://x.com/SPIFFEio">X (formerly Twitter)</a>
   <a href="https://github.com/spiffe">GitHub</a>
   <a href="https://slack.spiffe.io/">Slack</a>
@@ -26,6 +34,10 @@ import Default from "@astrojs/starlight/components/Sidebar.astro";
       padding-bottom: 1rem;
       border-bottom: 1px solid var(--sl-color-hairline);
       font-size: 0.875rem;
+    }
+    .mobile-site-links a[aria-current] {
+      font-weight: 600;
+      color: var(--site-chrome-text);
     }
   }
 </style>

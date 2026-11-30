@@ -9,6 +9,12 @@ import {
   route as pageRoute,
   type Page,
 } from "./lib/content";
+import {
+  docsTree,
+  docsTrees,
+  singlePages,
+  type DocsTree,
+} from "./lib/docs-trees";
 
 const imageOrigin =
   process.env.CONTEXT === "deploy-preview" && process.env.DEPLOY_PRIME_URL
@@ -16,15 +22,6 @@ const imageOrigin =
     : "https://spiffe.io";
 const imageCache = new Map<string, ReturnType<typeof imageMetadata>>();
 
-const sidebarGroups: [string, string[]][] = [
-  ["SPIFFE", ["spiffe-about", "spiffe-specs"]],
-  ["SPIRE", ["spire-about", "try", "planning", "deploying", "maintenance"]],
-  [
-    "Helm Charts Hardened",
-    ["spire-helm-charts-hardened-about", "spire-helm-charts-hardened-advanced"],
-  ],
-  ["Integrate SPIRE", ["microservices", "keyless", "architecture"]],
-];
 type SidebarEntry = ReturnType<typeof link> | ReturnType<typeof group>;
 const link = (
   page: Page,
@@ -45,26 +42,36 @@ const group = (label: string, entries: SidebarEntry[]) => ({
   badge: undefined,
 });
 // Each directory is a group headed by its index page, like the Hugo navgroups.
-async function buildSidebar() {
+// Pages listed in a tree on their own are left out of their directory.
+async function buildSidebar(tree: DocsTree) {
   const pages = await getPages();
-  return sidebarGroups.map(([label, dirs]) =>
-    group(
-      label,
-      dirs.flatMap((dir) => {
-        const id = `docs/latest/${dir}`;
-        const members = pages
-          .filter((p) => p.id.startsWith(id + "/"))
-          .sort(pageOrder)
-          .map((p) => link(p));
-        const section = pages.find((p) => p.id === id);
-        if (!section) return members;
-        const sectionLabel = section.data.sidebar.label || section.data.title;
-        return [group(sectionLabel, [link(section, "Overview"), ...members])];
-      }),
-    ),
+  const sections = (entries: string[]) =>
+    entries.flatMap((entry): SidebarEntry[] => {
+      const id = `docs/latest/${entry}`;
+      if (singlePages.has(id)) {
+        const page = pages.find((p) => p.id === id);
+        return page ? [link(page)] : [];
+      }
+      const members = pages
+        .filter((p) => p.id.startsWith(id + "/") && !singlePages.has(p.id))
+        .sort(pageOrder)
+        .map((p) => link(p));
+      const section = pages.find((p) => p.id === id);
+      if (!section) return members;
+      const sectionLabel = section.data.sidebar.label || section.data.title;
+      return [group(sectionLabel, [link(section, "Overview"), ...members])];
+    });
+  return tree.groups.flatMap(([label, entries]) =>
+    label ? [group(label, sections(entries))] : sections(entries),
   );
 }
-let sidebar: ReturnType<typeof buildSidebar> | undefined;
+const sidebars = new Map<string, ReturnType<typeof buildSidebar>>();
+function sidebarFor(tree: DocsTree) {
+  // Rebuilt per request in dev so new and renamed pages show up.
+  if (!sidebars.has(tree.name) || import.meta.env.DEV)
+    sidebars.set(tree.name, buildSidebar(tree));
+  return sidebars.get(tree.name)!;
+}
 const markCurrent = (entries: SidebarEntry[], path: string): SidebarEntry[] =>
   entries.map((e) =>
     e.type === "link"
@@ -101,9 +108,8 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     route.hasSidebar = false;
     route.toc = undefined;
   } else {
-    // Rebuilt per request in dev so new and renamed pages show up.
-    if (!sidebar || import.meta.env.DEV) sidebar = buildSidebar();
-    route.sidebar = markCurrent(await sidebar, path);
+    const tree = docsTree(path) || docsTrees[0];
+    route.sidebar = markCurrent(await sidebarFor(tree), path);
   }
   route.pagination = { prev: undefined, next: undefined };
   // Netlify serves the 404 page for every missing URL; keep it out of the
