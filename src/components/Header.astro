@@ -1,11 +1,14 @@
 ---
 import Search from "@astrojs/starlight/components/Search.astro";
 import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
-import { docsTree, docsTrees } from "../lib/docs-trees";
+import { docsTree, docsTrees, spiffeLogo } from "../lib/docs-trees";
 const path = Astro.url.pathname;
 const docs = path.startsWith("/docs/");
 const tree = docs ? docsTree(path) : undefined;
 const blog = path.startsWith("/blog/");
+// Docs pages show their project's logo; everything else shows SPIFFE's.
+const logo = tree?.logo || spiffeLogo;
+const logoAlt = tree?.name || "SPIFFE";
 const getSpire = ["Get SPIRE", "/downloads/"];
 const social = [
   ["X (formerly Twitter)", "https://x.com/SPIFFEio"],
@@ -19,10 +22,10 @@ const social = [
 <div class="site-header">
   <a href="/" class="brand" aria-label="SPIFFE home">
     <img
-      src="/img/logos/spiffe/horizontal/color/spiffe-horizontal-color.svg"
-      width="131"
-      height="38"
-      alt="SPIFFE"
+      src={logo.src}
+      width={logo.width}
+      height={logo.height}
+      alt={logoAlt}
     />
   </a>
   <nav class="primary-nav" aria-label="Main navigation">
