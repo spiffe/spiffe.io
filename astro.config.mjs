@@ -5,7 +5,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { spawn } from "node:child_process";
-import { headingAttributes, spireLatest } from "./scripts/markdown.mjs";
+import {
+  headingAttributes,
+  redirectedLinks,
+  spireLatest,
+} from "./scripts/markdown.mjs";
 
 // In dev, re-pull the external docs when their descriptor changes.
 const pullExternalOnChange = {
@@ -46,7 +50,7 @@ export default defineConfig({
   markdown: {
     processor: unified({
       smartypants: { dashes: "oldschool" },
-      remarkPlugins: [headingAttributes, spireLatest],
+      remarkPlugins: [headingAttributes, spireLatest, redirectedLinks],
     }),
   },
   integrations: [
@@ -110,6 +114,20 @@ export default defineConfig({
             title: "SPIFFE Blog",
             href: "/blog/index.xml",
           },
+        },
+        {
+          tag: "script",
+          attrs: {
+            async: true,
+            src: "https://www.googletagmanager.com/gtag/js?id=G-SC8WXCFW6M",
+          },
+        },
+        {
+          tag: "script",
+          content: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-SC8WXCFW6M');`,
         },
       ],
     }),
