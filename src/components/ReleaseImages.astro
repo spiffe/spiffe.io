@@ -1,0 +1,25 @@
+---
+import { Code } from "astro:components";
+import { readReleases, sortReleases } from "../lib/releases";
+const data = readReleases();
+const releases = sortReleases(data.all);
+const pull = (version: string) =>
+  ["spire-server", "spire-agent"]
+    .map((image) => `$ docker pull ghcr.io/spiffe/${image}:${version}`)
+    .join("\n");
+---
+
+{
+  releases.length > 0 ? (
+    releases.map((r) => (
+      <div
+        data-release={r.tag_name}
+        hidden={r.tag_name !== data.latest.tag_name}
+      >
+        <Code code={pull(r.tag_name.replace(/^v/, ""))} lang="bash" />
+      </div>
+    ))
+  ) : (
+    <Code code={pull("X.Y.Z")} lang="bash" />
+  )
+}

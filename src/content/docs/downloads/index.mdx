@@ -5,6 +5,8 @@ scarf: high-interest
 section: true
 ---
 
+import ReleaseImages from "../../../components/ReleaseImages.astro";
+import ReleasePicker from "../../../components/ReleasePicker.astro";
 import Releases from "../../../components/Releases.astro";
 
 <div class="install-options">
@@ -13,7 +15,7 @@ import Releases from "../../../components/Releases.astro";
     <span>Deploy the full SPIRE stack with the hardened Helm charts.</span>
     <span class="install-option-link">Helm charts</span>
   </a>
-  <a class="install-option" href="#container-images">
+  <a class="install-option" href="#spire-releases">
     <span class="install-option-title">Containers</span>
     <span>Official server, agent and OIDC images on ghcr.io.</span>
     <span class="install-option-link">Container images</span>
@@ -38,7 +40,13 @@ $ helm repo update
 
 See [About SPIRE Helm Charts Hardened](/docs/latest/spire-helm-charts-hardened-about/) for installation and configuration instructions.
 
-# Container Images
+# SPIRE Releases
+
+Pick a [SPIRE](/docs/latest/spire-about/) release to see its container images and binaries.
+
+<ReleasePicker />
+
+## Container Images
 
 Official SPIRE container images are published to the GitHub Container Registry with each release:
 
@@ -46,16 +54,13 @@ Official SPIRE container images are published to the GitHub Container Registry w
 * [`ghcr.io/spiffe/spire-agent`](https://github.com/spiffe/spire/pkgs/container/spire-agent)
 * [`ghcr.io/spiffe/oidc-discovery-provider`](https://github.com/spiffe/spire/pkgs/container/oidc-discovery-provider)
 
-Images are tagged with the release version number, without the leading `v`. For example, to pull the SPIRE Server and SPIRE Agent images for the latest release (SPIRE_LATEST_TAG):
+Images are tagged with the release version number, without the leading `v`. To pull the SPIRE Server and SPIRE Agent images:
 
-```bash
-$ docker pull ghcr.io/spiffe/spire-server:SPIRE_LATEST_VERSION
-$ docker pull ghcr.io/spiffe/spire-agent:SPIRE_LATEST_VERSION
-```
+<ReleaseImages />
 
-# Download SPIRE Binaries
+## Binaries
 
-The table [below](#spire-releases) lists the available releases for [SPIRE](/docs/latest/spire-about/). The following is available for each release:
+The following is available for each release:
 
 * A tarball for Linux x86_64 operating systems containing:
   * The `spire-agent` and `spire-server` binaries
@@ -67,8 +72,6 @@ The table [below](#spire-releases) lists the available releases for [SPIRE](/doc
 Starting with SPIRE v0.10.0, a `spire-extras` tarball is available that contains the following binaries for Linux x86_64 operating systems:
 
 * [OIDC Discovery Provider](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/support/oidc-discovery-provider/README.md)
-
-## SPIRE Releases
 
 <Releases />
 
