@@ -16,3 +16,7 @@ export function readReleases(): { latest: Partial<Release>; all: Release[] } {
     return { latest: {}, all: [] };
   return YAML.parse(fs.readFileSync(file, "utf8"));
 }
+
+export function sortReleases(releases: Release[]): Release[] {
+  return [...releases].sort((a, b) => b.created_at.localeCompare(a.created_at));
+}
