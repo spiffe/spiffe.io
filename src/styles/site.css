@@ -485,6 +485,46 @@
     font-size: 0.875rem;
     color: var(--site-chrome-text);
   }
+  .install-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: 1rem;
+  }
+  .install-option {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--site-chrome-line);
+    border-top: 3px solid var(--sl-color-accent);
+    border-radius: 6px;
+    color: var(--site-chrome-muted);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .install-option:hover {
+    border-color: var(--sl-color-accent);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 0.06);
+  }
+  .install-option:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+  .install-option-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--site-chrome-text);
+  }
+  .install-option-link {
+    margin-top: auto;
+    font-weight: 600;
+    color: var(--sl-color-accent-high);
+  }
+  .install-option-link::after {
+    content: " \2192";
+  }
   .releases td > a {
     display: block;
     margin-block: 0.35rem;
@@ -544,7 +584,8 @@
     color: var(--sl-color-accent-high);
     background: #cceaec;
   }
-  .releases button[data-copied] {
+  .releases :is(button, td:last-child > a)[data-copied],
+  .releases :is(button, td:last-child > a)[data-copied]:hover {
     color: #191919;
     background: #bcd918;
     border-color: transparent;
