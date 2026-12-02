@@ -2,12 +2,28 @@
 import { escape } from "../lib/content";
 import { readReleases, type Release } from "../lib/releases";
 const data = readReleases();
+const releases = data.all.sort((a, b) =>
+  b.created_at.localeCompare(a.created_at),
+);
+const isLatest = (r: Release) => r.tag_name === data.latest.tag_name;
+// Hidden until the script runs, so all rows stay visible without JS.
+const picker =
+  '<div class="release-picker not-content" hidden><label for="release-select">Version</label><select id="release-select">' +
+  releases
+    .map(
+      (r) =>
+        `<option value="${escape(r.tag_name)}" data-url="${escape(r.html_url)}"${isLatest(r) ? " data-latest selected" : ""}>${escape(r.tag_name)}${isLatest(r) ? " (latest)" : ""}</option>`,
+    )
+    .join("") +
+  '</select><span class="release-latest">LATEST</span><a class="release-notes" href="' +
+  escape(data.latest.html_url) +
+  '">Release notes</a></div>';
 const html =
   process.env.HIDE_RELEASES === "true"
     ? ""
-    : '<table class="releases"><thead><tr><th>Version</th><th>Click to copy link to clipboard</th><th>Click to trigger download</th></tr></thead><tbody>' +
-      data.all
-        .sort((a, b) => b.created_at.localeCompare(a.created_at))
+    : picker +
+      '<table class="releases"><thead><tr><th>Version</th><th>Click to copy link to clipboard</th><th>Click to trigger download</th></tr></thead><tbody>' +
+      releases
         .map((r: Release) => {
           const links: [string, string, boolean?][] = [];
           for (const [platform, label, checksumLabel] of [
@@ -49,10 +65,32 @@ const html =
               true,
             ],
           );
-          return `<tr><td><a href="${escape(r.html_url)}">${escape(r.tag_name)}</a>${r.tag_name === data.latest.tag_name ? '<span class="release-latest">LATEST</span>' : ""}</td><td>${links.map(([label, url, source]) => `<button${source ? ' class="release-source"' : ""} data-copy-url="${escape(url)}">${label}</button>`).join(" ")}</td><td>${links.map(([label, url, source]) => `<a${source ? ' class="release-source"' : ""} href="${escape(url)}">${label}</a>`).join(" ")}</td></tr>`;
+          return `<tr data-release="${escape(r.tag_name)}"><td><a href="${escape(r.html_url)}">${escape(r.tag_name)}</a>${isLatest(r) ? '<span class="release-latest">LATEST</span>' : ""}</td><td>${links.map(([label, url, source]) => `<button${source ? ' class="release-source"' : ""} data-copy-url="${escape(url)}">${label}</button>`).join(" ")}</td><td>${links.map(([label, url, source]) => `<a${source ? ' class="release-source"' : ""} href="${escape(url)}">${label}</a>`).join(" ")}</td></tr>`;
         })
         .join("") +
       "</tbody></table>";
 ---
 
 <Fragment set:html={html} />
+
+<script>
+  const select = document.querySelector<HTMLSelectElement>("#release-select");
+  if (select) {
+    const rows = document.querySelectorAll<HTMLTableRowElement>(
+      ".releases tr[data-release]",
+    );
+    const picker = select.parentElement!;
+    const latest = picker.querySelector<HTMLElement>(".release-latest")!;
+    const notes = picker.querySelector<HTMLAnchorElement>(".release-notes")!;
+    const show = () => {
+      const option = select.selectedOptions[0];
+      rows.forEach((row) => (row.hidden = row.dataset.release !== select.value));
+      latest.hidden = !("latest" in option.dataset);
+      notes.href = option.dataset.url!;
+    };
+    select.addEventListener("change", show);
+    picker.hidden = false;
+    document.querySelector(".releases")!.classList.add("is-filtered");
+    show();
+  }
+</script>

@@ -525,6 +525,44 @@
   .install-option-link::after {
     content: " \2192";
   }
+  .release-picker {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .release-picker[hidden] {
+    display: none;
+  }
+  .release-picker label {
+    font-weight: 600;
+    color: var(--site-chrome-text);
+  }
+  .release-picker select {
+    font: inherit;
+    font-weight: 600;
+    color: var(--site-chrome-text);
+    background: #fff;
+    border: 1px solid var(--site-chrome-line);
+    border-radius: 4px;
+    padding: 0.4rem 0.75rem;
+    cursor: pointer;
+  }
+  .release-picker select:hover {
+    border-color: var(--sl-color-accent);
+  }
+  .release-picker select:focus-visible {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 2px;
+  }
+  .release-picker .release-latest[hidden] {
+    display: none;
+  }
+  .release-notes {
+    font-weight: 600;
+  }
+  .releases.is-filtered :is(th, td):first-child {
+    display: none;
+  }
   .releases td > a {
     display: block;
     margin-block: 0.35rem;
