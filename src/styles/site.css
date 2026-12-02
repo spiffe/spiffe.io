@@ -813,7 +813,6 @@
     body:has(#starlight__sidebar:popover-open) .section-tabs .caret {
       rotate: 180deg;
     }
-  }
     .home .logo-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
