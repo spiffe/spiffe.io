@@ -40,8 +40,7 @@
     align-items: center;
     gap: 1.5rem;
   }
-  .primary-nav a,
-  .site-menu a {
+  .primary-nav a {
     color: var(--site-chrome-muted);
     text-decoration: none;
   }
@@ -97,60 +96,13 @@
   .header-social a:hover {
     color: var(--sl-color-accent-high);
   }
-  :is(.site-header, .site-footer, .mobile-site-links)
-    :is(a, button, summary):focus-visible {
+  :is(.site-header, .site-footer)
+    :is(a, button):focus-visible {
     outline: 2px solid var(--sl-color-accent);
     outline-offset: 4px;
   }
-  .site-menu {
+  .section-tabs {
     display: none;
-    position: relative;
-    font-size: 0.875rem;
-  }
-  .site-menu summary {
-    cursor: pointer;
-    padding: 0.35rem 0.5rem;
-    border: 1px solid var(--site-chrome-line);
-    border-radius: 4px;
-    color: var(--site-chrome-text);
-  }
-  .dropdown-panel {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 0.75rem);
-    min-width: 13rem;
-    max-width: calc(100vw - 2rem);
-    background: white;
-    border: 1px solid var(--site-chrome-line);
-    border-radius: 4px;
-    padding: 0.5rem;
-    display: grid;
-    gap: 0.15rem;
-  }
-  .dropdown-panel a {
-    display: flex;
-    align-items: center;
-    padding: 0.5rem 0.75rem;
-    min-height: 2.75rem;
-    font-size: 0.875rem;
-    color: var(--site-chrome-muted);
-    text-decoration: none;
-  }
-  .dropdown-panel a:hover {
-    color: var(--sl-color-accent-high);
-    background: var(--sl-color-accent-low);
-  }
-  .dropdown-panel a[aria-current] {
-    color: var(--site-chrome-text);
-    font-weight: 600;
-  }
-  .mobile-site-links a {
-    color: var(--site-chrome-muted);
-    text-decoration: none;
-  }
-  .mobile-site-links a:hover {
-    color: var(--sl-color-accent-high);
-    text-decoration: underline;
   }
   .page-description {
     font-size: 1.15rem;
@@ -238,7 +190,6 @@
     text-underline-offset: 0.2em;
   }
   @media (pointer: coarse) {
-    .site-menu summary,
     .footer-links a {
       min-height: 44px;
     }
@@ -950,16 +901,89 @@
     min-width: 0;
   }
   @media (max-width: 60rem) {
+    /* The section links move to a tab row under the logo. */
+    :root {
+      --site-bar-height: 4.5rem;
+      --sl-nav-height: calc(var(--site-bar-height) + 2.75rem);
+    }
+    .header {
+      padding-block: 0;
+      background:
+        linear-gradient(var(--site-chrome-line), var(--site-chrome-line)) 0
+          var(--site-bar-height) / 100% 1px no-repeat,
+        var(--sl-color-bg-nav);
+    }
+    .site-header {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      grid-template-rows: var(--site-bar-height) 2.75rem;
+      row-gap: 0;
+      column-gap: 1rem;
+    }
     .primary-nav,
-    .get-spire,
     .header-social {
       display: none;
     }
-    .site-menu {
-      display: block;
+    .header-end .get-spire {
+      padding: 0.45rem 0.7rem;
+      font-size: 0.8rem;
+    }
+    .section-tabs {
+      grid-column: 1 / -1;
+      align-self: stretch;
+      display: flex;
+      gap: min(1.5rem, 5vw);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .section-tabs :is(a, button) {
+      display: flex;
+      gap: 0.15rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      font-family: inherit;
+      cursor: pointer;
+      align-items: center;
+      white-space: nowrap;
+      font-size: 0.9rem;
+      font-weight: 550;
+      color: var(--site-chrome-muted);
+      text-decoration: none;
+    }
+    .section-tabs [aria-current] {
+      color: var(--site-chrome-text);
+      box-shadow: inset 0 -2px 0 var(--sl-color-accent);
+    }
+    .section-tabs .caret {
+      font-size: 1rem;
+      transition: rotate 0.15s;
+    }
+    body:has(#starlight__sidebar:popover-open) .section-tabs .caret {
+      rotate: 180deg;
     }
     .home .logo-grid {
       grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  /* The sidebar is a popover only below 50rem; above it the tab is a plain link. */
+  @media (min-width: 50rem) {
+    .section-tabs button {
+      display: none;
+    }
+  }
+  @media (max-width: 50rem) {
+    .section-tabs .desktop-tab,
+    .header-end .get-spire,
+    .sl-menu-button {
+      display: none;
+    }
+    [data-has-sidebar] .header {
+      padding-inline-end: var(--sl-nav-pad-x);
+    }
+    .header-search button[data-open-modal] {
+      justify-content: center;
+      width: 2.5rem;
     }
   }
   @media (max-width: 48rem) {
@@ -984,7 +1008,7 @@
   }
   @media (max-width: 40rem) {
     :root {
-      --sl-nav-height: 4rem;
+      --site-bar-height: 4rem;
     }
     .site-footer {
       flex-direction: column;
@@ -992,7 +1016,7 @@
       gap: 1.5rem;
     }
     .site-header {
-      gap: 1rem;
+      column-gap: 1rem;
     }
     .header-social {
       display: none;
