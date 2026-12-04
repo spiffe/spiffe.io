@@ -92,6 +92,8 @@
   .homepage .hp-concept-grid dt span { color: var(--hp-link); font-size: 14px; padding-left: 8px; }
   .homepage .hp-concept-grid dd { color: var(--hp-muted); font-size: 14px; line-height: 1.7; padding-top: 12px; }
   .homepage .hp-concept-grid code { display: block; margin-top: 18px; color: var(--hp-link); background: transparent; font-size: 11px; overflow-wrap: anywhere; }
+  .homepage .hp-concept-example { display: block; margin-top: 18px; color: var(--hp-link); }
+  .homepage .hp-projects .hp-section-intro { margin-top: 12px; }
   .homepage .hp-projects { padding-top: 30px; }
   .homepage .hp-project-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; }
   .homepage .hp-project-grid article { padding: 38px; border-radius: 16px; }
@@ -114,26 +116,21 @@
   .homepage .hp-ecosystem { padding-top: 15px; }
   .homepage .hp-section-intro { max-width: 675px; color: var(--hp-muted); font-size: 15px; }
   .homepage .hp-ecosystem-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; margin-top: 35px; }
-  .homepage .hp-ecosystem-groups > section + section { border-left: 1px solid var(--hp-line); padding-left: 45px; }
+  .homepage .hp-ecosystem-groups > section { border-top: 1px solid var(--hp-line); padding-top: 24px; }
   .homepage .hp-ecosystem-groups h3 { font-size: 20px; margin-bottom: 8px; }
   .homepage .hp-ecosystem-groups section > p { font-size: 14px; color: var(--hp-muted); margin-bottom: 28px; }
   .homepage .hp-project-logos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 18px; }
   .homepage .hp-project-logos a { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; padding: 10px 0; height: 100%; font-size: 14px; line-height: 1.4; font-weight: 520; }
-  .homepage .hp-project-logos img { width: 64px; height: 56px; object-fit: contain; margin-bottom: 10px; }
+  .homepage .hp-project-logos img { width: 112px; max-width: 85%; height: 48px; object-fit: contain; margin-bottom: 10px; transform: scale(var(--logo-scale)); }
   .homepage .hp-project-logos small { color: var(--hp-muted); font-size: 11px; font-weight: 400; }
-  .homepage .hp-commercial { padding-top: 0; }
-  .homepage .hp-commercial h2 { font-size: 26px; }
-  .homepage .hp-commercial .hp-section-intro { margin-top: 12px; }
-  .homepage .hp-commercial-logos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px 28px; }
-  .homepage .hp-commercial-logos a { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; height: 110px; gap: 14px; font-size: 12px; }
-  .homepage .hp-commercial-logos img { width: 112px; height: 36px; object-fit: contain; transform: scale(var(--logo-scale)); }
   .homepage .hp-resources { padding-top: 35px; }
-  .homepage .hp-resource-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px; }
+  .homepage .hp-resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
   .homepage .hp-resource { display: block; }
   .homepage .hp-resource:hover h3 { color: var(--hp-link); }
   .homepage .hp-resource-art { height: 176px; border-radius: 12px; margin-bottom: 23px; display: flex; align-items: center; justify-content: center; }
   .homepage .hp-video .hp-resource-art { background: #f3f7cc; }
   .homepage .hp-book .hp-resource-art { background: #e5f8fc; }
+  .homepage .hp-presentations .hp-resource-art { background: #f3f7cc; }
   .homepage .hp-community .hp-resource-art { background: #e5f8fc; }
   .homepage .hp-resource-art svg { width: 230px; height: 135px; }
   .homepage .hp-resource-art img { object-fit: contain; width: 100px; height: 135px; transform: rotate(-6deg); }
@@ -168,9 +165,7 @@
     .homepage .hp-project-grid article { padding: 30px; }
     .homepage .hp-concept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
     .homepage .hp-resource-grid { gap: 24px; }
-    .homepage .hp-commercial-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .homepage .hp-ecosystem-groups { gap: 28px; }
-    .homepage .hp-ecosystem-groups > section + section { padding-left: 28px; }
   }
   @media (max-width: 1000px) {
     .homepage .hp-issuance-wide { display: none; }
@@ -236,14 +231,9 @@
     .homepage .hp-project-grid article > p:not(.hp-eyebrow) { font-size: 14px; }
     .homepage .hp-issuance figcaption { flex-direction: column; gap: 15px; }
     .homepage .hp-ecosystem-groups { grid-template-columns: 1fr; gap: 30px; }
-    .homepage .hp-ecosystem-groups > section + section { border-left: 0; border-top: 1px solid var(--hp-line); padding: 28px 0 0; }
-    .homepage .hp-project-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .homepage .hp-commercial-logos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 15px; }
-    .homepage .hp-commercial-logos img { width: 88px; height: 31px; }
-    .homepage .hp-commercial-logos a { font-size: 11px; height: 90px; }
-    .homepage .hp-commercial h2 { font-size: 25px; }
+    .homepage .hp-project-logos { gap: 20px 12px; }
     .homepage .hp-section-intro { font-size: 14px; }
-    .homepage .hp-resource-grid { grid-template-columns: 1fr; gap: 33px; }
+    .homepage .hp-resource-grid { gap: 33px; }
     .homepage .hp-resource-art { height: 185px; }
     .homepage .hp-training { grid-template-columns: 1fr; gap: 27px; margin-top: 35px; }
     .homepage .hp-training .hp-actions { margin-top: 0; }
@@ -251,5 +241,8 @@
     .homepage .hp-cncf img { width: 150px; height: 52px; }
     .homepage .hp-cncf p { flex: 1; min-width: 135px; }
     .homepage .hp-cncf .hp-text-link { margin-left: 0; }
+  }
+  @media (max-width: 540px) {
+    .homepage .hp-resource-grid { grid-template-columns: 1fr; }
   }
 }

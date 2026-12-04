@@ -1,10 +1,29 @@
 ---
 import { projects, organizations } from '../../data/homepage-ecosystem.json';
+import ecosystemYaml from '../../data/ecosystem.yaml?raw';
+import { parseYaml } from '../../lib/content';
 
+type Entry = { name: string; link: string; logo?: string; logoScale?: number; status?: string };
+const catalog = new Map<string, Entry>([...projects, ...organizations].map(entry => [entry.name, entry]));
+const canonical: { projects: Entry[] }[] = parseYaml(ecosystemYaml).categories;
+for (const category of canonical) {
+  for (const entry of category.projects) {
+    catalog.set(entry.name, { ...catalog.get(entry.name), ...entry });
+  }
+}
+const logos: Record<string, string> = { SPIKE: 'spike.png', 'HashiCorp Vault': 'HashiCorp-logo.svg' };
+// A homepage selection; the directory and supporting records retain the full roster.
 const groups = [
-  { title: 'Identity issuers', description: 'Issue SPIFFE identity credentials.', projects: projects.filter(project => project.roles.includes('Identity issuer')) },
-  { title: 'Integrations and identity-aware services', description: 'Use identities in applications and infrastructure.', projects: projects.filter(project => !project.roles.includes('Identity issuer')) },
-];
+  { title: 'SPIFFE issuers', description: 'Issue SPIFFE identity credentials.', names: ['SPIRE', 'Athenz', 'Cofide'] },
+  { title: 'Cloud, SaaS and AI APIs', description: 'Authenticate to hosted APIs using workload identities.', names: ['Amazon Web Services', 'Anthropic', 'OpenAI'] },
+  { title: 'Secrets managers', description: 'Use workload identities to retrieve secrets.', names: ['SPIKE', 'HashiCorp Vault', 'Infisical'] },
+  { title: 'Service meshes, proxies and runtimes', description: 'Authenticate connections between workloads.', names: ['Envoy', 'Istio', 'Traefik Proxy'] },
+].map(group => ({ ...group, entries: group.names.map(name => {
+  const entry = catalog.get(name);
+  const logo = entry?.logo || logos[name];
+  if (!entry || !logo) throw new Error(`Missing homepage ecosystem entry or logo: ${name}`);
+  return { ...entry, logo };
+}) }));
 ---
 <section class="hp-ecosystem hp-wrap hp-section" aria-labelledby="ecosystem-heading">
   <div class="hp-section-heading">
@@ -15,23 +34,12 @@ const groups = [
     {groups.map(group => <section>
       <h3>{group.title}</h3><p>{group.description}</p>
       <ul class="hp-project-logos" role="list">
-        {group.projects.map(project => <li><a href={project.link}>
-          <img src={`/img/logos/${project.logo}`} width="64" height="56" alt="" loading="lazy" />
-          <span>{project.name}</span><small>{project.roles.join(' · ')}</small>
+        {group.entries.map(project => <li><a href={project.link}>
+          <img src={`/img/logos/${project.logo}`} width="112" height="48" alt="" loading="lazy" style={`--logo-scale: ${project.logoScale || 1}`} />
+          <span>{project.name}</span>
           {project.status && <small>{project.status}</small>}
         </a></li>)}
       </ul>
     </section>)}
   </div>
-</section>
-<section class="hp-commercial hp-wrap hp-section" aria-labelledby="commercial-heading">
-  <div class="hp-section-heading">
-    <div><h2 id="commercial-heading">Commercial products and services</h2><p class="hp-section-intro">Commercial offerings that issue or work with SPIFFE identities.</p></div>
-  </div>
-  <ul class="hp-commercial-logos" role="list">
-    {organizations.map(organization => <li><a href={organization.link}>
-      <img src={`/img/logos/${organization.logo}`} width="112" height="36" alt="" loading="lazy" style={`--logo-scale: ${organization.logoScale || 1}`} />
-      <span>{organization.name}</span>
-    </a></li>)}
-  </ul>
 </section>
