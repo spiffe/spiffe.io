@@ -1,0 +1,13 @@
+<svg class="illus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 160" role="img" aria-labelledby="concept-id-title concept-id-desc">
+  <title id="concept-id-title">The workload's name</title>
+  <desc id="concept-id-desc">The example SPIFFE ID combines the example.org trust domain with the workload path /orders.</desc>
+  <path d="M29 75C35 25 109 20 151 38S217 58 205 107S115 139 77 131S21 114 29 75Z" fill="#f3f7cc"/>
+  <g transform="translate(119 78) rotate(-7)">
+    <path d="M-80-21H76L94 7L76 35H-80Q-87 35-87 28V-14Q-87-21-80-21Z" fill="#beda00"/>
+    <path d="M-80-31H76L94-3L76 25H-80Q-87 25-87 18V-24Q-87-31-80-31Z" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
+    <circle cx="75" cy="-3" r="4" fill="#e5f8fc" stroke="#1f2a2e" stroke-width="1.2"/>
+    <text x="-73" y="-10" font-family="monospace" font-size="12" fill="#006575">spiffe://</text>
+    <text x="-73" y="10" font-family="monospace" font-size="12" fill="#1f2a2e">example.org/orders</text>
+  </g>
+  <path d="M42 128H133M142 128H190" stroke-width="3" stroke-linecap="round" stroke="#00beda"/>
+</svg>

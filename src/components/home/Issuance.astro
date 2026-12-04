@@ -1,0 +1,14 @@
+---
+import IssuanceDiagram from './IssuanceDiagram.astro';
+---
+<section class="hp-issuance hp-wrap hp-section" aria-labelledby="issuance-heading">
+  <div class="hp-section-heading">
+    <div><p class="hp-eyebrow">Credential issuance</p><h2 id="issuance-heading">How SPIRE issues credentials</h2></div>
+    <p>SPIFFE supports <a class="hp-text-link" href="/docs/latest/spiffe-about/ecosystem/">multiple implementations</a>. This example uses SPIRE to show how X.509-SVIDs are issued and renewed.</p>
+  </div>
+  <figure>
+    <div class="hp-issuance-wide" data-pagefind-ignore="all"><IssuanceDiagram /></div>
+    <div class="hp-issuance-compact" data-pagefind-ignore="all"><IssuanceDiagram compact /></div>
+    <figcaption><p>X.509-SVID example. The agent matches the caller to registration entries. TLS peers verify each other and apply their own access policies. Credential renewal runs independently of application connections.</p><a class="hp-text-link" href="/docs/latest/spire-about/spire-concepts/">SPIRE attestation and issuance <span aria-hidden="true">↗</span></a></figcaption>
+  </figure>
+</section>

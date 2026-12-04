@@ -1,0 +1,22 @@
+<svg class="illus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-labelledby="auth-decision-title auth-decision-desc">
+  <title id="auth-decision-title">The receiving service verifies identity and applies policy</title>
+  <desc id="auth-decision-desc">A service receives a signed credential. Identity verification and the service's access policy are separate checks.</desc>
+  <path d="M60 104C44 53 127 20 184 39S283 28 302 77S265 152 209 150S75 155 60 104Z" fill="#f3f7cc"/>
+  <path d="M112 88H180M169 82L176 88L169 94" fill="none" stroke="#1f2a2e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(83 84) rotate(-9)">
+    <rect x="-38" y="-27" width="78" height="62" rx="7" fill="#00beda"/>
+    <path d="M-40-34H25L40-19V20Q40 27 33 27H-33Q-40 27-40 20Z" fill="white" stroke="#1f2a2e" stroke-width="1.4"/>
+    <path d="M25-34V-19H40M-26-10H17M-26 0H6" fill="none" stroke="#1f2a2e" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M1 14C7 0 8 24 17 12S23 22 29 12" fill="none" stroke="#1f2a2e" stroke-width="1.3"/>
+  </g>
+  <g transform="translate(235 88) rotate(5)">
+    <rect x="-60" y="-50" width="120" height="116" rx="12" fill="#00beda"/>
+    <rect x="-66" y="-58" width="120" height="116" rx="12" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
+    <path d="M-65-32H53" stroke="#1f2a2e" stroke-width="1.5"/>
+    <circle cx="-51" cy="-45" r="3" fill="#00beda"/><circle cx="-41" cy="-45" r="3" fill="#beda00"/>
+    <circle cx="-42" cy="-7" r="9" fill="#00beda"/><path d="M-46-7L-43-4L-37-11" fill="none" stroke="#1f2a2e" stroke-width="1.5"/>
+    <text x="-24" y="-2" font-size="13" fill="#1f2a2e">Identity</text>
+    <circle cx="-42" cy="29" r="9" fill="#beda00"/><path d="M-46 29L-43 32L-37 25" fill="none" stroke="#1f2a2e" stroke-width="1.5"/>
+    <text x="-24" y="34" font-size="13" fill="#1f2a2e">Policy</text>
+  </g>
+</svg>

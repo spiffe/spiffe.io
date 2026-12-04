@@ -1,0 +1,24 @@
+---
+import hero from '../../assets/home/hero.svg?raw';
+import mobile from '../../assets/home/hero-mobile.svg?raw';
+import services from '../../assets/home/services.svg?raw';
+import platforms from '../../assets/home/platforms.svg?raw';
+import federation from '../../assets/home/federation.svg?raw';
+import authQuestion from '../../assets/home/auth-question.svg?raw';
+import authCredential from '../../assets/home/auth-credential.svg?raw';
+import authDecision from '../../assets/home/auth-decision.svg?raw';
+import conceptId from '../../assets/home/concept-id.svg?raw';
+import conceptSvid from '../../assets/home/concept-svid.svg?raw';
+import conceptApi from '../../assets/home/concept-api.svg?raw';
+import conceptDomain from '../../assets/home/concept-domain.svg?raw';
+const illustrations = { services, platforms, federation, authQuestion, authCredential, authDecision, conceptId, conceptSvid, conceptApi, conceptDomain };
+interface Props { variant: 'hero' | keyof typeof illustrations }
+const { variant } = Astro.props;
+const artClass = variant.startsWith('auth') ? 'hp-foundation-art' : variant.startsWith('concept') ? 'hp-concept-art' : 'hp-application-art';
+---
+{variant === 'hero' ? (
+  <>
+    <div class="hp-art-desktop" data-pagefind-ignore="all" set:html={hero} />
+    <div class="hp-art-mobile" data-pagefind-ignore="all" set:html={mobile} />
+  </>
+) : <div class={artClass} data-pagefind-ignore="all" set:html={illustrations[variant]} />}
