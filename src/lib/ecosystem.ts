@@ -30,43 +30,95 @@ export const formatLabels: Record<string, string> = {
   jwt: "JWT-SVID",
 };
 
-const issuerCapabilities = [
+export const issuerCapabilities = [
   {
     group: "Formats",
     columns: [
-      { id: "x509", label: "X.509-SVID" },
-      { id: "jwt", label: "JWT-SVID" },
-      { id: "wit", label: "WIT-SVID" },
+      {
+        id: "x509",
+        label: "X.509-SVID",
+        description: "Issues X.509-SVIDs to workloads.",
+      },
+      {
+        id: "jwt",
+        label: "JWT-SVID",
+        description: "Issues JWT-SVIDs to workloads.",
+      },
+      {
+        id: "wit",
+        label: "WIT-SVID",
+        description: "Issues WIT-SVIDs to workloads.",
+      },
     ],
   },
   {
     group: "Delivery",
     columns: [
-      { id: "workload-api", label: "Workload API" },
-      { id: "sds", label: "Envoy SDS" },
+      {
+        id: "workload-api",
+        label: "Workload API",
+        description: "Serves the SPIFFE Workload API, so workloads receive and rotate SVIDs automatically.",
+      },
+      {
+        id: "sds",
+        label: "Envoy SDS",
+        description: "Serves the Envoy SDS API.",
+      },
     ],
   },
   {
     group: "Trust distribution",
     columns: [
-      { id: "bundle-endpoint", label: "Serves bundle endpoint" },
-      { id: "federation", label: "Consumes federated bundles" },
-      { id: "oidc-discovery", label: "OIDC discovery" },
+      {
+        id: "bundle-endpoint",
+        label: "Serves bundle endpoint",
+        description: "Serves a SPIFFE bundle endpoint, so other trust domains can federate with it.",
+      },
+      {
+        id: "federation",
+        label: "Consumes federated bundles",
+        description: "Fetches other trust domains' bundles and gives them to workloads.",
+      },
+      {
+        id: "oidc-discovery",
+        label: "OIDC discovery",
+        description: "Serves OIDC discovery, so OIDC relying parties such as cloud providers can validate its JWT-SVIDs.",
+      },
     ],
   },
   {
     group: "Issuance",
     columns: [
-      { id: "attestation", label: "Attestation" },
-      { id: "upstream-ca", label: "Upstream CA" },
+      {
+        id: "attestation",
+        label: "Attestation",
+        description: "Uses node or workload attestation to decide which SVIDs to issue.",
+      },
+      {
+        id: "upstream-ca",
+        label: "Upstream CA",
+        description: "Can chain X.509-SVIDs to an existing or external PKI.",
+      },
     ],
   },
   {
     group: "Environments",
     columns: [
-      { id: "kubernetes", label: "Kubernetes" },
-      { id: "vm", label: "VMs and bare metal" },
-      { id: "serverless", label: "Serverless" },
+      {
+        id: "kubernetes",
+        label: "Kubernetes",
+        description: "Supports workloads running in Kubernetes.",
+      },
+      {
+        id: "vm",
+        label: "VMs and bare metal",
+        description: "Supports workloads running in VMs or on bare metal.",
+      },
+      {
+        id: "serverless",
+        label: "Serverless",
+        description: "Supports workloads running in serverless environments.",
+      },
     ],
   },
 ];

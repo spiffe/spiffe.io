@@ -2,6 +2,7 @@
 import {
   entries,
   entryId,
+  issuerCapabilities,
   issuerTables,
   sorted,
 } from "../lib/ecosystem";
@@ -92,4 +93,20 @@ const tables = issuerTables.map((groups) => {
       ))}
     </ol>
   )
+}
+<h3>What the columns mean</h3>
+{
+  issuerCapabilities.map((g) => (
+    <>
+      <h4>{g.group}</h4>
+      <dl>
+        {g.columns.map((c) => (
+          <>
+            <dt>{c.label}</dt>
+            <dd>{c.description}</dd>
+          </>
+        ))}
+      </dl>
+    </>
+  ))
 }
