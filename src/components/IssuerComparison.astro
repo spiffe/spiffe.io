@@ -99,14 +99,13 @@ const tables = issuerTables.map((groups) => {
   issuerCapabilities.map((g) => (
     <>
       <h4>{g.group}</h4>
-      <dl>
+      <ul>
         {g.columns.map((c) => (
-          <>
-            <dt>{c.label}</dt>
-            <dd>{c.description}</dd>
-          </>
+          <li>
+            <strong>{c.label}</strong>: {c.description}
+          </li>
         ))}
-      </dl>
+      </ul>
     </>
   ))
 }
