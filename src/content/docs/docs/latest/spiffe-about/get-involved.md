@@ -16,7 +16,7 @@ SPIFFE is guided by a small but very active community of passionate software eng
 
 * **Special Interest Groups and Working Groups** --- The broader SPIFFE community is self-organized into Special Interest Groups (SIGs) that coordinate to manage specific aspects of SPIFFE’s design, and Working Groups (WGs) that focus on short-term cross-SIG initiatives. A list of active SIGs and WGs can be found [here](https://github.com/spiffe/spiffe/tree/main/community).
 
-* **Social media** --- Follow us on [Twitter](https://twitter.com/SPIFFEio).
+* **Social media** --- Follow us on [LinkedIn](https://www.linkedin.com/company/spiffe-secure-production-identity-framework-for-everyone).
 
 ## Contribute to the Project
 

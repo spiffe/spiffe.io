@@ -1,0 +1,51 @@
+---
+import { readReleases, sortReleases } from "../lib/releases";
+const data = readReleases();
+const releases = sortReleases(data.all);
+---
+
+{
+  releases.length > 0 && (
+    <div class="release-picker not-content" hidden>
+      <label for="release-select">Version</label>
+      <select id="release-select">
+        {releases.map((r) => (
+          <option
+            value={r.tag_name}
+            data-url={r.html_url}
+            data-latest={r.tag_name === data.latest.tag_name ? "" : undefined}
+            selected={r.tag_name === data.latest.tag_name}
+          >
+            {r.tag_name}
+            {r.tag_name === data.latest.tag_name && " (latest)"}
+          </option>
+        ))}
+      </select>
+      <span class="release-latest">LATEST</span>
+      <a class="release-notes" href={data.latest.html_url}>
+        Release notes
+      </a>
+    </div>
+  )
+}
+
+<script>
+  // Hidden until this runs, so the page stays usable without JS.
+  const select = document.querySelector<HTMLSelectElement>("#release-select");
+  if (select) {
+    const picker = select.parentElement!;
+    const latest = picker.querySelector<HTMLElement>(".release-latest")!;
+    const notes = picker.querySelector<HTMLAnchorElement>(".release-notes")!;
+    const targets = document.querySelectorAll<HTMLElement>("[data-release]");
+    const show = () => {
+      const option = select.selectedOptions[0];
+      targets.forEach((el) => (el.hidden = el.dataset.release !== select.value));
+      latest.hidden = !("latest" in option.dataset);
+      notes.href = option.dataset.url!;
+    };
+    select.addEventListener("change", show);
+    picker.hidden = false;
+    document.querySelector(".releases")?.classList.add("is-filtered");
+    show();
+  }
+</script>
