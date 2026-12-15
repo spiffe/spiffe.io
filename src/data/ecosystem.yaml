@@ -361,6 +361,12 @@ entries:
     provenance: spiffe
     link: https://github.com/spiffe/k8s-spiffe-workload-auth-config
     description: Keeps the SPIFFE trust bundle in the Kubernetes API server's authentication configuration, so it can trust a SPIFFE OIDC discovery provider.
+  - name: Nodecode SPIFFE skill
+    kind: workload-helpers
+    provenance: open-source
+    link: https://nodecode.ai
+    docs: https://github.com/nodecode-ai/spiffe
+    description: Skill for a terminal coding agent that fetches X.509 and JWT SVIDs from the Workload API, so the agent can identify itself by its SPIFFE ID and call services that accept SVIDs.
 
   # SPIRE extensions and tooling
   - name: SPIRE Controller Manager
