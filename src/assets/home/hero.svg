@@ -1,0 +1,61 @@
+<svg class="illus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="hero-art-title hero-art-desc">
+<title id="hero-art-title">A workload can present an X.509-SVID or a JWT-SVID</title>
+<desc id="hero-art-desc">Two alternative paths carry the workload's SPIFFE identity: an X.509-SVID certificate or a JWT-SVID token. Another service verifies the presented credential and applies its own access policy. Workloads can be services, jobs, or agents running across different environments.</desc>
+<path d="M96 145C123 75 245 65 295 122S311 255 236 289S73 267 78 215Z" fill="#f3f7cc"/>
+<path d="M890 149C908 78 1032 69 1087 131S1115 259 1041 288S869 253 890 149Z" fill="#e5f8fc"/>
+<path d="M495 112C504 61 602 55 653 73S711 132 676 166S547 192 513 166S486 139 495 112Z" fill="#e5f8fc"/>
+<path d="M501 271C513 228 605 220 651 238S715 289 678 320S547 340 512 315S492 293 501 271Z" fill="#f3f7cc"/>
+<g fill="none" stroke-linecap="round">
+<path d="M280 185H350Q390 185 390 145V145Q390 126 414 126H525M350 185Q390 185 390 225V257Q390 277 414 277H522M676 126H800Q840 126 840 166V185H908M677 277H800Q840 277 840 237V185" stroke="#b2eaf4" stroke-width="10"/>
+<path d="M280 185H350Q390 185 390 145V145Q390 126 414 126H525M350 185Q390 185 390 225V257Q390 277 414 277H522M676 126H800Q840 126 840 166V185H908M677 277H800Q840 277 840 237V185" stroke="#1f2a2e" stroke-width="1.8"/>
+<path d="M898 179L907 185L898 191" stroke="#1f2a2e" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<rect x="440" y="23" width="320" height="32" rx="16" fill="white" stroke="#cddce0" stroke-width="1"/>
+<text x="600" y="44" text-anchor="middle" font-family="monospace" font-size="15" fill="#006575">spiffe://example.org/orders</text>
+<g transform="translate(195 185) rotate(-9) scale(1)">
+<path d="M-76-57H69Q81-57 81-45V56Q81 68 69 68H-76Q-88 68-88 56V-45Q-88-57-76-57Z" fill="#beda00"/>
+<rect x="-78" y="-72" width="168" height="126" rx="11" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
+<path d="M-77-44H89" stroke="#1f2a2e" stroke-width="1.5"/>
+<circle cx="-62" cy="-58" r="3.2" fill="#00beda"/>
+<circle cx="-50" cy="-58" r="3.2" fill="#beda00"/>
+<circle cx="-38" cy="-58" r="3.2" fill="#beda00"/>
+<path d="M-45-15L-59-3L-45 9M-26-20L-35 15" fill="none" stroke="#1f2a2e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-7-12H51M-7 2H32M-57 29H7" stroke="#beda00" stroke-width="7" stroke-linecap="round"/>
+<circle cx="63" cy="28" r="10" fill="#e4ee8c"/>
+<path d="M59 28L62 31L68 25" fill="none" stroke="#1f2a2e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g transform="translate(600 126) rotate(-6) scale(1.2)">
+<path d="M-58-38H43L63-18V57H-58Z" fill="#00beda"/>
+<path d="M-63-45H38L58-25V50H-63Z" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
+<path d="M38-45V-25H58" fill="#e5f8fc" stroke="#1f2a2e" stroke-width="1.5"/>
+<text x="-49" y="-6" font-size="16" font-weight="600" fill="#1f2a2e">X.509-SVID</text>
+<path d="M-48 7H25M-48 17H-6" stroke="#cddce0" stroke-width="3" stroke-linecap="round"/>
+<circle cx="-40" cy="34" r="8" fill="#beda00"/>
+<path d="M-44 34L-41 37L-35 30M13 35C19 18 19 44 28 32S35 43 44 29" fill="none" stroke="#1f2a2e" stroke-width="1.5"/>
+</g>
+<text x="600" y="211" text-anchor="middle" font-size="15" fill="#566366">or</text>
+<g transform="translate(600 277) rotate(6) scale(1.2)">
+<rect x="-62" y="-31" width="127" height="77" rx="34" fill="#beda00"/>
+<rect x="-66" y="-38" width="127" height="77" rx="34" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
+<text x="-2" y="-11" text-anchor="middle" font-size="16" font-weight="600" fill="#1f2a2e">JWT-SVID</text>
+<rect x="-43" y="1" width="24" height="20" rx="8" fill="#00beda"/>
+<rect x="-14" y="1" width="24" height="20" rx="8" fill="#beda00"/>
+<rect x="15" y="1" width="24" height="20" rx="8" fill="#cddce0"/>
+<circle cx="-16.5" cy="15" r="1.2"/><circle cx="12.5" cy="15" r="1.2"/>
+</g>
+<g transform="translate(988 185) rotate(8) scale(1)">
+<path d="M-60-80H58Q70-80 70-68V78Q70 90 58 90H-60Q-72 90-72 78V-68Q-72-80-60-80Z" fill="#00beda"/>
+<rect x="-60" y="-91" width="142" height="170" rx="13" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
+<rect x="-43" y="-72" width="109" height="62" rx="7" fill="#e5f8fc"/>
+<path d="M-21-52L-31-42L-21-32M37-52L47-42L37-32M15-57L4-27" fill="none" stroke="#1f2a2e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-41 12H25M-41 28H9" fill="none" stroke="#cddce0" stroke-width="6" stroke-linecap="round"/>
+<path d="M-41 53H63" stroke="#cddce0" stroke-width="1.5"/>
+<circle cx="54" cy="19" r="13" fill="#00beda"/>
+<path d="M49 19L53 23L60 15" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<text x="195" y="370" class="scene-label" text-anchor="middle">Your workload</text>
+<text x="195" y="396" class="note" text-anchor="middle">A service, job, or agent</text>
+<text x="600" y="370" class="scene-label" text-anchor="middle">Verifiable identity</text>
+<text x="988" y="370" class="scene-label" text-anchor="middle">Another service</text>
+<text x="988" y="396" class="note" text-anchor="middle">Its own access policy</text>
+</svg>
