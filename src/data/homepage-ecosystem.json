@@ -119,7 +119,7 @@
     {
       "name": "Anthropic",
       "link": "https://platform.claude.com/docs/en/manage-claude/wif-providers/spiffe",
-      "logo": "anthropic.svg"
+      "logo": "anthropic-name-logo.svg"
     },
     {
       "name": "Cofide",
@@ -129,7 +129,7 @@
     {
       "name": "Defakto",
       "link": "https://www.defakto.security/",
-      "logo": "defakto.svg"
+      "logo": "defakto-name-logo.svg"
     },
     {
       "name": "Edera",

@@ -1,15 +1,13 @@
 ---
 import { projects, organizations } from '../../data/homepage-ecosystem.json';
-import ecosystemYaml from '../../data/ecosystem.yaml?raw';
-import { parseYaml } from '../../lib/content';
+import { entries } from '../../lib/ecosystem';
 
 type Entry = { name: string; link: string; logo?: string; logoScale?: number; status?: string };
 const catalog = new Map<string, Entry>([...projects, ...organizations].map(entry => [entry.name, entry]));
-const canonical: { projects: Entry[] }[] = parseYaml(ecosystemYaml).categories;
-for (const category of canonical) {
-  for (const entry of category.projects) {
-    catalog.set(entry.name, { ...catalog.get(entry.name), ...entry });
-  }
+for (const entry of entries) {
+  const existing = catalog.get(entry.name);
+  // The ecosystem page's logos are square; the homepage uses its own wide ones.
+  catalog.set(entry.name, { ...existing, ...entry, link: entry.docs ?? entry.link, logo: existing?.logo });
 }
 const logos: Record<string, string> = { SPIKE: 'spike.png', 'HashiCorp Vault': 'HashiCorp-logo.svg' };
 // A homepage selection; the directory and supporting records retain the full roster.
