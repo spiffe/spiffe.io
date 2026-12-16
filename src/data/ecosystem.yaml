@@ -49,6 +49,15 @@ entries:
     logo: aembit.png
     description: Workload identity and access platform that issues SPIFFE identities to workloads.
     issues: [x509, jwt, oidc-discovery, attestation, kubernetes, vm, serverless]
+  - name: AWS IAM agent and workload identity
+    short-name: AWS IAM
+    kind: issuers
+    provenance: commercial
+    link: https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html
+    logo: Amazon-Web-Services-logo.svg
+    description: Issues SPIFFE identities to workloads and AI agents on Amazon EKS and Amazon Bedrock AgentCore, after AWS attests where they run.
+    issues: [x509, jwt, workload-api, sds, bundle-endpoint, oidc-discovery, attestation, kubernetes]
+    issues-notes: {workload-api: Amazon EKS only, sds: Amazon EKS only}
   - name: Cofide
     kind: issuers
     provenance: commercial
