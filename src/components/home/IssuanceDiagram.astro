@@ -4,7 +4,7 @@ const { compact = false } = Astro.props;
 const id = compact ? 'issuance-mobile' : 'issuance-desktop';
 const nodes = compact
   ? [{ icon: 'server', x: 82, y: 85 }, { icon: 'agent', x: 82, y: 300 }, { icon: 'workload', x: 82, y: 515 }, { icon: 'peer', x: 82, y: 730 }]
-  : [{ icon: 'server', x: 135, y: 160 }, { icon: 'agent', x: 435, y: 160 }, { icon: 'workload', x: 765, y: 160 }, { icon: 'peer', x: 1085, y: 160 }];
+  : [{ icon: 'server', x: 135, y: 160 }, { icon: 'agent', x: 465, y: 160 }, { icon: 'workload', x: 765, y: 160 }, { icon: 'peer', x: 1085, y: 160 }];
 ---
 <svg class="hp-issuance-diagram" xmlns="http://www.w3.org/2000/svg" viewBox={compact ? '0 0 400 810' : '0 0 1200 355'} role="img" aria-labelledby={`${id}-title ${id}-desc`}>
   <title id={`${id}-title`}>SPIRE credential flow and application traffic</title>
@@ -53,14 +53,14 @@ const nodes = compact
     <path d="M337 94Q337 50 385 50H822Q883 50 883 105V291Q883 330 841 330H384Q337 330 337 285Z" fill="#f8fbeb" stroke="#c6d49a" stroke-width="1.2" stroke-dasharray="4 6"/>
     <text x="610" y="79" text-anchor="middle" class="hp-flow-note">Same node · local Workload API</text>
     <g fill="none" stroke="#1f2a2e" stroke-width="1.7" marker-end={`url(#${id}-arrow)`}>
-      <path d="M381 141H192"/><path d="M192 181H381"/>
-      <path d="M706 141H490"/><path d="M490 181H706"/>
+      <path d="M411 141H192"/><path d="M192 181H411"/>
+      <path d="M706 141H520"/><path d="M520 181H706"/>
     </g>
     <path d="M825 160H1032" stroke="#beda00" stroke-width="9"/>
     <path d="M825 160H1032" stroke="#1f2a2e" stroke-width="1.7" marker-start={`url(#${id}-arrow)`} marker-end={`url(#${id}-arrow)`}/>
-    <g class="hp-flow-note" text-anchor="middle"><text x="286" y="126">Signing requests</text><text x="286" y="207">Signed SVIDs</text><text x="599" y="126">Workload API request</text><text x="599" y="207">SVID · key · bundles</text><text x="929" y="133">Mutual TLS</text><text x="929" y="195">Application traffic</text></g>
-    <g class="hp-flow-name" text-anchor="middle"><text x="135" y="259">SPIRE Server</text><text x="435" y="259">SPIRE Agent</text><text x="765" y="259">Your workload</text><text x="1085" y="259">Peer service</text></g>
-    <g class="hp-flow-note" text-anchor="middle"><text x="135" y="284">Attests nodes · signs SVIDs</text><text x="435" y="284">Attests callers</text><text x="435" y="306">Caches and renews SVIDs</text><text x="765" y="284">Uses its credential</text><text x="1085" y="284">Verifies identity</text><text x="1085" y="306">Applies access policy</text></g>
+    <g class="hp-flow-note" text-anchor="middle"><text x="264" y="126">Signing requests</text><text x="264" y="207">Signed SVIDs</text><text x="613" y="126">Workload API request</text><text x="613" y="207">SVID · key · bundles</text><text x="958" y="133">Mutual TLS</text><text x="958" y="195">Application traffic</text></g>
+    <g class="hp-flow-name" text-anchor="middle"><text x="135" y="259">SPIRE Server</text><text x="465" y="259">SPIRE Agent</text><text x="765" y="259">Your workload</text><text x="1085" y="259">Peer service</text></g>
+    <g class="hp-flow-note" text-anchor="middle"><text x="135" y="284">Attests nodes · signs SVIDs</text><text x="465" y="284">Attests callers</text><text x="465" y="306">Caches and renews SVIDs</text><text x="765" y="284">Uses its credential</text><text x="1085" y="284">Verifies identity</text><text x="1085" y="306">Applies access policy</text></g>
   </>}
   {nodes.map(({ icon, x, y }) => <use href={`#${id}-${icon}`} transform={`translate(${x} ${y})`} />)}
 </svg>
