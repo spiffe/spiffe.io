@@ -73,3 +73,29 @@ test("links that hit a redirect point at its destination, keeping query and frag
   for (const href of ["/other/", "spire/", "../spire/", "//spiffe.io/spire/", "https://example.com/spire/", "#spire"])
     assert.equal(currentLink(href, routes), href);
 });
+
+test("page links get the trailing slash the site serves them at", () => {
+  const routes = redirectMap({});
+  for (const [href, expected] of [
+    ["/docs/latest/keyless", "/docs/latest/keyless/"],
+    ["/downloads?x=1#get", "/downloads/?x=1#get"],
+    ["../../about/exposing", "../../about/exposing/"],
+    ["exposing#ingress", "exposing/#ingress"],
+    ["https://spiffe.io/docs", "https://spiffe.io/docs/"],
+    ["https://spiffe.io", "https://spiffe.io/"],
+  ])
+    assert.equal(currentLink(href, routes), expected);
+  for (const href of [
+    "/blog/index.xml",
+    "/img/logo.png",
+    "README.md",
+    "..",
+    ".",
+    "#anchor",
+    "?q=1",
+    "//example.com/a",
+    "https://example.com/a",
+    "mailto:a@b.c",
+  ])
+    assert.equal(currentLink(href, routes), href);
+});

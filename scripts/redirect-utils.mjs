@@ -34,16 +34,39 @@ export function resolveRedirect(target, incoming) {
   return destination;
 }
 
+// Pages are served at trailing-slash URLs, so a page link without one costs a
+// 301. Adds the slash to site links (absolute or relative) whose last segment
+// is not a file name; external, protocol-relative and fragment links are kept.
+export function withTrailingSlash(href) {
+  const site = /^https:\/\/spiffe\.io(?=\/|$)/.exec(href)?.[0] || "";
+  const rest = href.slice(site.length);
+  if (!site && /^(?:[a-z][a-z\d+.-]*:|\/\/)/i.test(rest)) return href;
+  const [, pathname, suffix] = /^([^?#]*)(.*)$/s.exec(rest);
+  const last = pathname.split("/").pop();
+  if (
+    (!pathname && !site) ||
+    pathname.endsWith("/") ||
+    last === "." ||
+    last === ".." ||
+    /\.[a-z\d]+$/i.test(last)
+  )
+    return href;
+  return site + pathname + "/" + suffix;
+}
+
 // Rewrites a site link that hits a redirect to its destination, so pages link
-// straight to content. Other links, including relative ones, are unchanged.
+// straight to content, and adds a missing trailing slash to other page links.
 export function currentLink(href, routes) {
-  if (!/^(?:\/(?!\/)|https:\/\/spiffe\.io\/)/.test(href)) return href;
-  const url = new URL(href, "https://spiffe.io");
-  const target = routes.get(normalizeRoute(url.pathname));
-  if (!target) return href;
-  const to = resolveRedirect(target, url.href);
-  const origin = href.startsWith("/") ? "" : to.origin;
-  return origin + to.pathname + to.search + to.hash;
+  if (/^(?:\/(?!\/)|https:\/\/spiffe\.io\/)/.test(href)) {
+    const url = new URL(href, "https://spiffe.io");
+    const target = routes.get(normalizeRoute(url.pathname));
+    if (target) {
+      const to = resolveRedirect(target, url.href);
+      const origin = href.startsWith("/") ? "" : to.origin;
+      return origin + to.pathname + to.search + to.hash;
+    }
+  }
+  return withTrailingSlash(href);
 }
 
 // Netlify serves these as HTTP 301s ahead of the static stub pages ("!" forces

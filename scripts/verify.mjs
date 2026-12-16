@@ -85,6 +85,13 @@ function check(ref, route, allowRedirect = false) {
     errors.add(`${route}: missing file ${ref}`);
     return;
   }
+  if (
+    !allowRedirect &&
+    !url.pathname.endsWith("/") &&
+    path.basename(original) === "index.html" &&
+    path.basename(url.pathname) !== "index.html"
+  )
+    errors.add(`${route}: links to ${ref} without its trailing slash`);
   const target = destination(url);
   const file = routeFile(target.pathname);
   if (!existing.has(file))

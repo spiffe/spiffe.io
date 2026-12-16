@@ -1,15 +1,16 @@
 ---
 import { escape } from "../lib/content";
-import { readReleases, type Release } from "../lib/releases";
+import { readReleases, sortReleases, type Release } from "../lib/releases";
 const data = readReleases();
+const releases = sortReleases(data.all);
+const isLatest = (r: Release) => r.tag_name === data.latest.tag_name;
 const html =
   process.env.HIDE_RELEASES === "true"
     ? ""
     : '<table class="releases"><thead><tr><th>Version</th><th>Click to copy link to clipboard</th><th>Click to trigger download</th></tr></thead><tbody>' +
-      data.all
-        .sort((a, b) => b.created_at.localeCompare(a.created_at))
+      releases
         .map((r: Release) => {
-          const links: [string, string][] = [];
+          const links: [string, string, boolean?][] = [];
           for (const [platform, label, checksumLabel] of [
             [
               "linux-amd64",
@@ -41,13 +42,15 @@ const html =
             [
               "Source (.zip)",
               `https://github.com/spiffe/spire/archive/${r.tag_name}.zip`,
+              true,
             ],
             [
               "Source (.tar.gz)",
               `https://github.com/spiffe/spire/archive/${r.tag_name}.tar.gz`,
+              true,
             ],
           );
-          return `<tr><td><a href="${escape(r.html_url)}">${escape(r.tag_name)}</a>${r.tag_name === data.latest.tag_name ? " <strong>LATEST</strong>" : ""}</td><td>${links.map(([label, url]) => `<button data-copy-url="${escape(url)}">${label}</button>`).join(" ")}</td><td>${links.map(([label, url]) => `<a href="${escape(url)}">${label}</a>`).join(" ")}</td></tr>`;
+          return `<tr data-release="${escape(r.tag_name)}"><td><a href="${escape(r.html_url)}">${escape(r.tag_name)}</a>${isLatest(r) ? '<span class="release-latest">LATEST</span>' : ""}</td><td>${links.map(([label, url, source]) => `<button${source ? ' class="release-source"' : ""} data-copy-url="${escape(url)}">${label}</button>`).join(" ")}</td><td>${links.map(([label, url, source]) => `<a${source ? ' class="release-source"' : ""} href="${escape(url)}">${label}</a>`).join(" ")}</td></tr>`;
         })
         .join("") +
       "</tbody></table>";

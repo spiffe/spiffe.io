@@ -29,9 +29,19 @@ import ScrollableContent from "./ScrollableContent.astro";
   document
     .querySelectorAll<HTMLButtonElement>("[data-copy-url]")
     .forEach((button) => {
+      const label = button.textContent!;
+      let timer: number | undefined;
       button.addEventListener("click", async () => {
         await navigator.clipboard.writeText(button.dataset.copyUrl!);
-        button.setAttribute("aria-label", `Copied ${button.textContent}`);
+        // Lock width so the shorter text doesn't shrink the button
+        button.style.minWidth = `${button.offsetWidth}px`;
+        button.textContent = "Copied!";
+        button.dataset.copied = "";
+        clearTimeout(timer);
+        timer = window.setTimeout(() => {
+          button.textContent = label;
+          delete button.dataset.copied;
+        }, 1500);
       });
     });
 </script>

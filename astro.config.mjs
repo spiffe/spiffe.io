@@ -62,9 +62,9 @@ export default defineConfig({
         "A universal identity control plane for distributed systems.",
       social: [
         {
-          icon: "x.com",
-          label: "X (formerly Twitter)",
-          href: "https://x.com/SPIFFEio",
+          icon: "linkedin",
+          label: "LinkedIn",
+          href: "https://www.linkedin.com/company/spiffe-secure-production-identity-framework-for-everyone",
         },
         { icon: "github", label: "GitHub", href: "https://github.com/spiffe" },
         { icon: "slack", label: "Slack", href: "https://slack.spiffe.io/" },
@@ -114,6 +114,20 @@ export default defineConfig({
             title: "SPIFFE Blog",
             href: "/blog/index.xml",
           },
+        },
+        {
+          tag: "script",
+          attrs: {
+            async: true,
+            src: "https://www.googletagmanager.com/gtag/js?id=G-SC8WXCFW6M",
+          },
+        },
+        {
+          tag: "script",
+          content: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-SC8WXCFW6M');`,
         },
       ],
     }),
