@@ -1,11 +1,8 @@
 ---
 import YAML from 'yaml';
 import usersYaml from '../../data/users.yaml?raw';
-import { additionalAdopters } from '../../data/homepage-ecosystem.json';
 interface Adopter { name: string; logo: string; link: string }
-const maintained: Adopter[] = YAML.parse(usersYaml).adopters;
-const adopters = [...maintained, ...additionalAdopters.filter(extra => !maintained.some(adopter => adopter.name === extra.name))]
-  .sort((a, b) => a.name.localeCompare(b.name));
+const adopters: Adopter[] = YAML.parse(usersYaml).adopters;
 // Compensate for whitespace and differing proportions in the upstream artwork.
 const opticalScale: Record<string, number> = {
   Bloomberg: 1.8, 'Cisco Systems': 1.2, 'Duke Energy': 0.85,
