@@ -40,8 +40,6 @@ const announcement = null as Announcement | null;
 
   <div class="hp-wrap"><Adopters /></div>
 
-  <Issuance />
-
   <section class="hp-concepts hp-wrap hp-section" aria-labelledby="concepts-heading">
     <div class="hp-section-heading"><div><p class="hp-eyebrow">Concepts</p><h2 id="concepts-heading">SPIFFE concepts</h2></div><a class="hp-text-link" href={concepts}>Read the concepts <span aria-hidden="true">↗</span></a></div>
     <dl class="hp-concept-grid">
@@ -51,6 +49,8 @@ const announcement = null as Announcement | null;
       <div><dt><Illustration variant="conceptDomain" /><a href={concepts + '#trust-domain'}>Trust domain <span aria-hidden="true">↗</span></a></dt><dd>An administrative boundary with its own issuing authority.<code>example.org</code></dd></div>
     </dl>
   </section>
+
+  <Issuance />
 
   <section class="hp-applications hp-wrap hp-section" aria-labelledby="applications-heading">
     <div class="hp-section-heading"><div><p class="hp-eyebrow">Applications</p><h2 id="applications-heading">Workload authentication</h2></div><p>Workloads, including AI agents, can use SPIFFE credentials to authenticate to other software.</p></div>

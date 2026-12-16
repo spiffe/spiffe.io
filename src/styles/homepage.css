@@ -82,6 +82,7 @@
   .homepage .hp-application-grid .hp-eyebrow { color: var(--hp-link); margin-bottom: 12px; }
   .homepage .hp-application-grid h3 { margin-bottom: 13px; }
   .homepage .hp-application-grid article > p:not(.hp-eyebrow) { color: var(--hp-muted); font-size: 14px; line-height: 1.7; margin-bottom: 20px; }
+  .homepage .hp-concepts { padding-top: 65px; }
   .homepage .hp-concept-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 27px; }
   .homepage .hp-concept-grid dt { font-size: 20px; font-weight: 550; letter-spacing: -.025em; }
   .homepage .hp-concept-grid dt span { color: var(--hp-link); font-size: 14px; padding-left: 8px; }
@@ -96,7 +97,6 @@
   .homepage .hp-project-grid .hp-eyebrow { margin-bottom: 12px; }
   .homepage .hp-project-grid h3 { margin-bottom: 15px; }
   .homepage .hp-project-grid article > p:not(.hp-eyebrow) { color: var(--hp-muted); font-size: 15px; line-height: 1.75; margin-bottom: 24px; }
-  .homepage .hp-issuance { padding-top: 65px; }
   .homepage .hp-issuance-diagram { display: block; width: 100%; height: auto; overflow: visible; }
   .homepage .hp-issuance-wide { margin-block: 10px 24px; }
   .homepage .hp-issuance-compact { display: none; }
