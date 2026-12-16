@@ -107,6 +107,9 @@ adopters:
     link: https://www.linkedin.com/
     source: https://www.linkedin.com/blog/engineering/infrastructure/securing-every-kubernetes-workload-at-scale
     logoSource: https://brand.linkedin.com/downloads
+  - name: Messier 42
+    logo: messier42.png
+    link: https://messier42.com/
   - name: Netflix
     logo: Netflix-logo.svg
     link: https://www.netflix.com/
