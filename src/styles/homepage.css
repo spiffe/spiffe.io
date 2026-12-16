@@ -18,7 +18,7 @@
   .homepage :is(a, button, summary):focus-visible { outline: 2px solid var(--hp-link); outline-offset: 5px; }
   .homepage .hp-wrap { width: min(1240px, calc(100% - 104px)); margin-inline: auto; }
   .homepage .hp-section { padding-block: 65px; }
-  .homepage .hp-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--hp-muted); font-size: 11px; line-height: 1.5; font-weight: 550; letter-spacing: .075em; text-transform: uppercase; }
+  .homepage .hp-eyebrow { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; color: var(--hp-muted); font-size: 12px; line-height: 1.5; font-weight: 550; letter-spacing: .075em; text-transform: uppercase; }
   .homepage .hp-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--hp-cyan); }
   .homepage h1 { font-size: clamp(48px, 5.65vw, 80px); line-height: 1.04; font-weight: 570; letter-spacing: -.06em; }
   .homepage h1 span { box-shadow: inset 0 -.12em 0 var(--hp-lime); }
@@ -46,7 +46,7 @@
   .homepage .illus .credential-label { font-size: 10px; letter-spacing: 1.1px; fill: var(--hp-link); font-weight: 650; }
   .homepage .illus .id-code { font-family: var(--sl-font-mono), monospace; font-size: 14px; fill: var(--hp-ink); font-weight: 500; }
   .homepage .illus .mobile-label { font-size: 16px; fill: var(--hp-ink); font-weight: 560; letter-spacing: -.4px; }
-  .homepage .illus .mobile-note { font-size: 10px; fill: var(--hp-muted); }
+  .homepage .illus .mobile-note { font-size: 12px; fill: var(--hp-muted); }
   .homepage .hp-hero-figure figcaption { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 22px 0 29px; }
   .homepage .hp-hero-figure figcaption p { font-size: 14px; line-height: 1.55; letter-spacing: -.015em; }
   .homepage .hp-environments { display: flex; gap: 18px; flex-wrap: wrap; padding: 0; list-style: none; color: var(--hp-muted); font-size: 12px; }
@@ -75,6 +75,7 @@
   .homepage .hp-section-heading { display: flex; justify-content: space-between; align-items: end; gap: 45px; margin-bottom: 28px; }
   .homepage .hp-section-heading .hp-eyebrow { margin-bottom: 12px; }
   .homepage .hp-section-heading > p { max-width: 355px; color: var(--hp-muted); font-size: 15px; line-height: 1.65; }
+  .homepage .hp-section-heading > p a { font-size: inherit; }
   .homepage .hp-application-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px; }
   .homepage .hp-application-art { height: 230px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
   .homepage .hp-application-art svg { max-height: 100%; }
@@ -86,8 +87,7 @@
   .homepage .hp-concept-grid dt { font-size: 20px; font-weight: 550; letter-spacing: -.025em; }
   .homepage .hp-concept-grid dt span { color: var(--hp-link); font-size: 14px; padding-left: 8px; }
   .homepage .hp-concept-grid dd { color: var(--hp-muted); font-size: 14px; line-height: 1.7; padding-top: 12px; }
-  .homepage .hp-concept-grid code { display: block; margin-top: 18px; color: var(--hp-link); background: transparent; font-size: 11px; overflow-wrap: anywhere; }
-  .homepage .hp-concept-example { display: block; margin-top: 18px; color: var(--hp-link); }
+  .homepage .hp-concept-grid code { display: block; margin-top: 18px; color: var(--hp-link); background: transparent; font-size: 12px; overflow-wrap: anywhere; }
   .homepage .hp-section-heading .hp-section-intro { margin-top: 12px; }
   .homepage .hp-projects { padding-top: 30px; }
   .homepage .hp-project-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; }
@@ -95,7 +95,7 @@
   .homepage .hp-standard { background: #f3f7cc; }
   .homepage .hp-implementation { background: #e5f8fc; }
   .homepage .hp-project-grid img { width: 150px; height: 52px; object-fit: contain; object-position: left; margin-bottom: 31px; }
-  .homepage .hp-project-grid .hp-eyebrow { margin-bottom: 12px; font-size: 10px; }
+  .homepage .hp-project-grid .hp-eyebrow { margin-bottom: 12px; }
   .homepage .hp-project-grid h3 { margin-bottom: 15px; }
   .homepage .hp-project-grid article > p:not(.hp-eyebrow) { color: var(--hp-muted); font-size: 15px; line-height: 1.75; margin-bottom: 24px; }
   .homepage .hp-issuance { padding-bottom: 35px; }
@@ -106,7 +106,7 @@
   .homepage .hp-flow-note { font-size: 16px; font-weight: 400; fill: var(--hp-muted); }
   .homepage .hp-issuance figcaption p { max-width: 720px; }
   .homepage .hp-issuance figcaption a { flex-shrink: 0; }
-  .homepage .hp-issuance figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 30px; padding-top: 20px; border-top: 1px solid var(--hp-line); color: var(--hp-muted); font-size: 12px; }
+  .homepage .hp-issuance figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 30px; padding-top: 20px; border-top: 1px solid var(--hp-line); color: var(--hp-muted); font-size: 13px; }
   .homepage .hp-issuance figcaption a { flex-shrink: 0; }
   .homepage .hp-ecosystem { padding-top: 35px; }
   .homepage .hp-ecosystem .hp-section-heading { margin-bottom: 0; }
@@ -122,12 +122,12 @@
   .homepage .hp-community .hp-resource-art { background: #e5f8fc; }
   .homepage .hp-resource-art svg { width: 230px; height: 135px; }
   .homepage .hp-resource-art img { object-fit: contain; width: 100px; height: 135px; transform: rotate(-6deg); }
-  .homepage .hp-resource .hp-eyebrow { font-size: 10px; margin-bottom: 12px; }
+  .homepage .hp-resource .hp-eyebrow { margin-bottom: 12px; }
   .homepage .hp-resource h3 { font-size: 22px; margin-bottom: 12px; }
   .homepage .hp-resource > p:not(.hp-eyebrow) { color: var(--hp-muted); font-size: 14px; margin-bottom: 18px; }
   .homepage .hp-training { display: grid; grid-template-columns: .7fr 1fr 1fr; gap: 40px; border-top: 1px solid var(--hp-line); margin-top: 46px; padding-top: 30px; }
   .homepage .hp-training > h3 { font-size: 19px; }
-  .homepage .hp-training .hp-eyebrow { font-size: 10px; margin-bottom: 10px; }
+  .homepage .hp-training .hp-eyebrow { margin-bottom: 10px; }
   .homepage .hp-training h4 { margin-bottom: 12px; }
   .homepage .hp-training p:not(.hp-eyebrow) { color: var(--hp-muted); font-size: 13px; margin-bottom: 13px; }
   .homepage .hp-training .hp-actions { margin-top: 0; }
@@ -145,7 +145,7 @@
     .homepage .hp-primary { font-size: 12px; gap: 16px; }
     .homepage .hp-art-desktop .scene-label { font-size: 24px; }
     .homepage .hp-art-desktop .note { font-size: 17px; }
-    .homepage .hp-environments { gap: 12px; max-width: 300px; font-size: 11px; }
+    .homepage .hp-environments { gap: 12px; max-width: 300px; }
     .homepage .hp-application-grid { gap: 27px; }
     .homepage .hp-application-art { height: 185px; }
     .homepage .hp-application-grid h3 { font-size: 21px; }
@@ -176,7 +176,6 @@
     .homepage .hp-section { padding-block: 40px; }
     .homepage .hp-hero { padding-top: 35px; }
     .homepage .hp-hero-intro { display: block; }
-    .homepage .hp-eyebrow { font-size: 10px; margin-bottom: 18px; }
     .homepage h1 { font-size: clamp(40px, 12vw, 56px); }
     .homepage h2 { font-size: 31px; }
     .homepage .hp-hero-copy { margin-top: 26px; padding: 0; max-width: 480px; }
@@ -202,7 +201,6 @@
     .homepage .hp-concept-grid { gap: 24px; }
     .homepage .hp-concept-grid dt { font-size: 18px; }
     .homepage .hp-concept-grid dd { font-size: 13px; }
-    .homepage .hp-concept-grid code { font-size: 10px; }
     .homepage .hp-project-grid { grid-template-columns: 1fr; gap: 18px; }
     .homepage .hp-project-grid article { padding: 27px; }
     .homepage .hp-project-grid article > p:not(.hp-eyebrow) { font-size: 14px; }
