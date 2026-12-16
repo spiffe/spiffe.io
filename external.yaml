@@ -40,6 +40,7 @@ deploying:
     - doc/using_spire.md
     - doc/spire_agent.md
     - doc/spire_server.md
+    - doc/logging.md
     - doc/telemetry/telemetry_config.md
     transform:
         using_spire.md:
@@ -62,6 +63,13 @@ deploying:
                 description: Command line options, server.conf settings, and built-in plugins for SPIRE Server
                 sidebar:
                     order: 400
+                scarf: high-interest
+        logging.md:
+            frontMatter:
+                title: SPIRE Logging
+                description: Logging, audit records, and alert markers for SPIRE Server and Agent
+                sidebar:
+                    order: 450
                 scarf: high-interest
         telemetry_config.md:
             frontMatter:
