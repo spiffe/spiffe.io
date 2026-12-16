@@ -115,16 +115,10 @@ adopters:
     link: https://github.com/NianticLabs
     source: https://github.com/spiffe/spire/blob/main/ADOPTERS.md
     logoSource: https://github.com/NianticLabs
-  - name: Palo Alto Networks
-    link: https://paloaltonetworks.com/
-    logo: PANW-horizontal-logo.svg
   - name: Pinterest
     logo: pinterest.png
     link: https://www.pinterest.com/
     source: https://github.com/spiffe/spire/blob/main/ADOPTERS.md
-  - name: Riptides
-    logo: Riptides-logo.svg
-    link: https://riptides.io/
   - name: SAP
     logo: SAP-SE-logo.svg
     link: https://www.sap.com/
