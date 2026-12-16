@@ -1,64 +1,63 @@
 ---
 import Search from "@astrojs/starlight/components/Search.astro";
 import SocialIcons from "@astrojs/starlight/components/SocialIcons.astro";
+import { Icon } from "@astrojs/starlight/components";
+import { docsTree, docsTrees, spiffeLogo } from "../lib/docs-trees";
 const path = Astro.url.pathname;
 const docs = path.startsWith("/docs/");
-const links = docs
-  ? [["Blog", "/blog/"]]
-  : [
-      ["Get SPIRE", "/downloads/"],
-      ["Documentation", "/docs/latest/"],
-      ["Blog", "/blog/"],
-    ];
-const social = [
-  ["X (formerly Twitter)", "https://x.com/SPIFFEio"],
-  ["GitHub", "https://github.com/spiffe"],
-  ["Slack", "https://slack.spiffe.io/"],
-  ["Stack Overflow", "https://stackoverflow.com/questions/tagged/spiffe"],
-  ["YouTube", "https://www.youtube.com/channel/UCVzeW7j02FDNggkI5JKPvJg/f"],
-];
+const tree = docs ? docsTree(path) : undefined;
+const blog = path.startsWith("/blog/");
+// Docs pages show their project's logo; everything else shows SPIFFE's.
+const logo = tree?.logo || spiffeLogo;
+const logoAlt = tree?.name || "SPIFFE";
 ---
 
 <div class="site-header">
   <a href="/" class="brand" aria-label="SPIFFE home">
     <img
-      src="/img/logos/spiffe/horizontal/color/spiffe-horizontal-color.svg"
-      width="131"
-      height="38"
-      alt="SPIFFE"
+      src={logo.src}
+      width={logo.width}
+      height={logo.height}
+      alt={logoAlt}
     />
   </a>
   <nav class="primary-nav" aria-label="Main navigation">
-    {links.map(([label, href]) => (
-      <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>
-        {label}
+    {docsTrees.map(({ name, href }) => (
+      <a href={href} aria-current={tree?.name === name ? "page" : undefined}>
+        {name}
       </a>
     ))}
+    <a href="/blog/" aria-current={blog ? "page" : undefined}>Blog</a>
   </nav>
-  <div class="header-search">
-    <Search />
+  <div class="header-end">
+    <a class="get-spire" href="/downloads/">Get SPIRE</a>
+    <div class="header-search">
+      <Search />
+    </div>
   </div>
   <div class="header-social">
     <SocialIcons />
   </div>
-  {!docs && (
-    <details class="site-menu">
-      <summary>Menu</summary>
-      <nav aria-label="Site navigation">
-        {[...links, ...social].map(([label, href]) => (
-          <a href={href}>{label}</a>
-        ))}
-      </nav>
-    </details>
-  )}
+  <nav class="section-tabs" aria-label="Sections">
+    {docsTrees.map(({ name, href }) =>
+      tree?.name === name ? (
+        <>
+          <a href={href} aria-current="page" class="desktop-tab">
+            {name}
+          </a>
+          <button
+            popovertarget="starlight__sidebar"
+            aria-current="page"
+            aria-label={`${name} pages`}
+          >
+            {name}
+            <Icon name="down-caret" class="caret" />
+          </button>
+        </>
+      ) : (
+        <a href={href}>{name}</a>
+      ),
+    )}
+    <a href="/blog/" aria-current={blog ? "page" : undefined}>Blog</a>
+  </nav>
 </div>
-<script>
-  document.querySelectorAll<HTMLDetailsElement>(".site-menu").forEach((menu) =>
-    menu.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menu.open) {
-        menu.open = false;
-        menu.querySelector("summary")?.focus();
-      }
-    }),
-  );
-</script>
