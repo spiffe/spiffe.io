@@ -183,6 +183,14 @@ entries:
     docs: https://www.keycloak.org/docs/latest/server_admin/index.html#_identity_broker_spiffe
     description: Identity and access management server whose SPIFFE identity provider (in preview) lets OAuth clients authenticate with JWT-SVIDs.
     accepts: [jwt]
+  - name: Okta
+    kind: identity-providers
+    provenance: commercial
+    link: https://www.okta.com/
+    logo: okta.svg
+    docs: https://developer.okta.com/docs/guides/spiffe-jwt-client-auth/main/
+    description: Identity provider whose SPIFFE client authentication lets OAuth clients authenticate with JWT-SVIDs in place of a client secret.
+    accepts: [jwt]
 
   # Secrets managers
   - name: SPIKE
