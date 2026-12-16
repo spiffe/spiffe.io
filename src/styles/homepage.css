@@ -93,7 +93,7 @@
   .homepage .hp-concept-grid dd { color: var(--hp-muted); font-size: 14px; line-height: 1.7; padding-top: 12px; }
   .homepage .hp-concept-grid code { display: block; margin-top: 18px; color: var(--hp-link); background: transparent; font-size: 11px; overflow-wrap: anywhere; }
   .homepage .hp-concept-example { display: block; margin-top: 18px; color: var(--hp-link); }
-  .homepage .hp-projects .hp-section-intro { margin-top: 12px; }
+  .homepage .hp-section-heading .hp-section-intro { margin-top: 12px; }
   .homepage .hp-projects { padding-top: 30px; }
   .homepage .hp-project-grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 22px; }
   .homepage .hp-project-grid article { padding: 38px; border-radius: 16px; }
@@ -115,14 +115,6 @@
   .homepage .hp-issuance figcaption a { flex-shrink: 0; }
   .homepage .hp-ecosystem { padding-top: 15px; }
   .homepage .hp-section-intro { max-width: 675px; color: var(--hp-muted); font-size: 15px; }
-  .homepage .hp-ecosystem-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; margin-top: 35px; }
-  .homepage .hp-ecosystem-groups > section { border-top: 1px solid var(--hp-line); padding-top: 24px; }
-  .homepage .hp-ecosystem-groups h3 { font-size: 20px; margin-bottom: 8px; }
-  .homepage .hp-ecosystem-groups section > p { font-size: 14px; color: var(--hp-muted); margin-bottom: 28px; }
-  .homepage .hp-project-logos { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 18px; }
-  .homepage .hp-project-logos a { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; padding: 10px 0; height: 100%; font-size: 14px; line-height: 1.4; font-weight: 520; }
-  .homepage .hp-project-logos img { width: 112px; max-width: 85%; height: 48px; object-fit: contain; margin-bottom: 10px; transform: scale(var(--logo-scale)); }
-  .homepage .hp-project-logos small { color: var(--hp-muted); font-size: 11px; font-weight: 400; }
   .homepage .hp-resources { padding-top: 35px; }
   .homepage .hp-resource-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 34px; }
   .homepage .hp-resource { display: block; }
@@ -165,7 +157,6 @@
     .homepage .hp-project-grid article { padding: 30px; }
     .homepage .hp-concept-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
     .homepage .hp-resource-grid { gap: 24px; }
-    .homepage .hp-ecosystem-groups { gap: 28px; }
   }
   @media (max-width: 1000px) {
     .homepage .hp-issuance-wide { display: none; }
@@ -230,8 +221,6 @@
     .homepage .hp-project-grid article { padding: 27px; }
     .homepage .hp-project-grid article > p:not(.hp-eyebrow) { font-size: 14px; }
     .homepage .hp-issuance figcaption { flex-direction: column; gap: 15px; }
-    .homepage .hp-ecosystem-groups { grid-template-columns: 1fr; gap: 30px; }
-    .homepage .hp-project-logos { gap: 20px 12px; }
     .homepage .hp-section-intro { font-size: 14px; }
     .homepage .hp-resource-grid { gap: 33px; }
     .homepage .hp-resource-art { height: 185px; }
