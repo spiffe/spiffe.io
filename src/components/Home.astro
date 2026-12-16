@@ -40,12 +40,6 @@ const announcement = null as Announcement | null;
 
   <div class="hp-wrap"><Adopters /></div>
 
-  <section class="hp-foundation hp-wrap" aria-label="The identity model">
-    <div><Illustration variant="authQuestion" /><div class="hp-foundation-copy"><p class="hp-eyebrow">Workload authentication</p><h2 id="workload-authentication">How does a service know who is calling?</h2><p>When a workload makes a request, the receiving service needs to establish its identity. An IP address or hostname alone does not authenticate the caller. Passwords and API keys copied into deployments must be distributed and rotated wherever they are used.</p></div></div>
-    <div><Illustration variant="authCredential" /><div class="hp-foundation-copy"><p class="hp-eyebrow">The model</p><h2 id="identity-model">SPIFFE IDs and SVIDs</h2><p>A SPIFFE ID names a workload within a trust domain. An SVID provides verifiable evidence of that identity. Applications can obtain SVIDs and trust bundles through the SPIFFE Workload API.</p></div></div>
-    <div><Illustration variant="authDecision" /><div class="hp-foundation-copy"><p class="hp-eyebrow">The result</p><h2 id="access-decisions">Authentication between services</h2><p>Services verify the identity presented by a caller and use it in their access decisions. Operators choose how SPIFFE IDs map to their workloads and environments.</p></div></div>
-  </section>
-
   <Issuance />
 
   <section class="hp-concepts hp-wrap hp-section" aria-labelledby="concepts-heading">
