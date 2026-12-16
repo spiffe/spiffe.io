@@ -83,10 +83,10 @@ global:
     trustDomain: a-org.local
 
 spire-server:
-  ca_subject:
+  caSubject:
     country: US
     organization: A
-    common_name: a.local
+    commonName: a.local
   federation:
     enabled: true
     ingress:
@@ -113,11 +113,12 @@ spiffe-oidc-discovery-provider:
 Install on Cluster A
 
 ```shell
-helm upgrade --install --create-namespace -n spire-server spire-crds spire-crds \
+helm upgrade --install --create-namespace -n spire-mgmt spire-crds spire-crds \
  --repo https://spiffe.github.io/helm-charts-hardened/
 
-helm upgrade --install -n spire-server spire spire \
- --repo https://spiffe.github.io/helm-charts-hardened/
+helm upgrade --install -n spire-mgmt spire spire \
+ --repo https://spiffe.github.io/helm-charts-hardened/ \
+ -f your-values.yaml
 ```
 
 ## Kubernetes Cluster B
@@ -136,10 +137,10 @@ global:
     trustDomain: b-org.local
 
 spire-server:
-  ca_subject:
+  caSubject:
     country: US
     organization: B
-    common_name: b.local
+    commonName: b.local
   federation:
     enabled: true
     ingress:
@@ -166,11 +167,12 @@ spiffe-oidc-discovery-provider:
 Install on Cluster B
 
 ```shell
-helm upgrade --install --create-namespace -n spire-server spire-crds spire-crds \
+helm upgrade --install --create-namespace -n spire-mgmt spire-crds spire-crds \
  --repo https://spiffe.github.io/helm-charts-hardened/
 
-helm upgrade --install -n spire-server spire spire \
- --repo https://spiffe.github.io/helm-charts-hardened/
+helm upgrade --install -n spire-mgmt spire spire \
+ --repo https://spiffe.github.io/helm-charts-hardened/ \
+ -f your-values.yaml
 ```
 
 ## DNS
