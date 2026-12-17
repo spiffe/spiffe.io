@@ -89,6 +89,14 @@ entries:
     description: Issues SVIDs to workloads and AI agents. Its secrets manager also accepts SVIDs.
     issues: [x509, jwt, workload-api, oidc-discovery, attestation, kubernetes, vm, serverless]
     accepts: [x509, jwt]
+  - name: Messier 42 Quantum Helix
+    short-name: Messier 42
+    kind: issuers
+    provenance: commercial
+    link: https://messier42.com/quantum-helix/
+    docs: https://messier42.com/engineering/identity/
+    description: Issues X.509-SVIDs to Kubernetes workloads through the Workload API. Operators can require TPM-backed node attestation and select ML-DSA for the issuing authority.
+    issues: [x509, workload-api, federation, attestation, kubernetes]
   - name: Red Hat Zero Trust Workload Identity Manager
     short-name: Red Hat
     kind: issuers
