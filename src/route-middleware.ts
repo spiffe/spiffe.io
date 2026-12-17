@@ -179,21 +179,18 @@ export const onRequest = defineRouteMiddleware(async (context) => {
         attrs: { property: "article:tag", content: tag },
       })),
     );
-    // Preserve the existing summary card for posts without their own image.
-    if (!image) {
-      route.head.push({
-        tag: "meta",
-        attrs: { name: "twitter:card", content: "summary" },
-      });
-      return;
-    }
   }
+  // Keep the compact summary for articles without a cover and for docs.
+  const compact = path.startsWith("/docs/") || (path.startsWith("/blog/") && !!date);
   const imageUrl = new URL(
-    image?.src ||
-      "/img/logos/spiffe/horizontal/color/spiffe-horizontal-color.png",
+    image?.src || (compact ? "/social-docs-v1.png" : "/social-wide-v2.png"),
     imageOrigin,
   );
-  const alt = image ? imageAlt || title : "SPIFFE logo.";
+  const alt = image
+    ? imageAlt || title
+    : compact
+      ? "SPIFFE logo."
+      : "SPIFFE: Identity workloads can prove.";
   if (image) imageCache.set(imageUrl.href, Promise.resolve(image));
   else if (!imageCache.has(imageUrl.href)) {
     imageCache.set(
