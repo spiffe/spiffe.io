@@ -1,5 +1,6 @@
 ---
 title: About SPIRE
+description: Run SPIRE locally or on Kubernetes, then configure it to issue identities to your workloads.
 sidebar:
   label: About
 scarf: medium-interest
@@ -7,6 +8,26 @@ scarf: medium-interest
 
 import SectionToc from "../../../../../components/SectionToc.astro";
 
-SPIRE is a production-ready implementation of the [SPIFFE](https://github.com/spiffe/spiffe) APIs that performs node and workload attestation in order to securely issue SVIDs to workloads, and verify the SVIDs of other workloads, based on a predefined set of conditions. 
+SPIRE is an open source implementation of [SPIFFE](/docs/latest/spiffe-about/overview/).
+The SPIRE Server attests each node and issues credentials for its workloads.
+On the node, a SPIRE Agent identifies the process calling the Workload API.
+It uses the registration entries it received from the server to determine
+which identities that process may use.
+
+## Try SPIRE
+
+* **Linux or macOS:** [Run a server and an agent locally](/docs/latest/try/getting-started-linux-macos-x/) and inspect your first X.509-SVID.
+* **Docker:** [Run SPIRE with Docker Compose](/docs/latest/try/spire101/).
+* **Kubernetes:** [Install SPIRE with Helm](/docs/latest/spire-helm-charts-hardened-about/installation/#quick-start) in a test cluster.
+
+## Deploy and operate SPIRE
+
+[Plan your deployment](/docs/latest/planning/) and [register workloads](/docs/latest/deploying/registering/)
+to associate SPIFFE IDs with the processes that should receive them.
+For Kubernetes, follow the [production deployment instructions](/docs/latest/spire-helm-charts-hardened-about/installation/#production-deployment).
+
+Already running SPIRE? See [configuration](/docs/latest/deploying/configuring/) and [upgrades](/docs/latest/maintenance/).
+
+## Learn more about SPIRE
 
 <SectionToc />

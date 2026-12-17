@@ -6,7 +6,7 @@ sidebar:
 scarf: high-interest
 ---
 
-This tutorial builds on the [Kubernetes Quickstart](/docs/latest/spire/installing/getting-started-k8s/) guide to describe how a SPIRE identified workload can, using a JWT-SVID, authenticate to Amazon AWS APIs, assume an AWS IAM role, and retrieve data from an AWS S3 bucket. This avoids the need to create and deploy AWS IAM credentials with the workload itself.
+A workload in your Kubernetes cluster uses a JWT-SVID to assume an IAM role. It then reads an object from S3 with the temporary credentials AWS returns. You can run the workload without putting an AWS access key in the deployment.
 
 In this tutorial you will learn how to:
 
@@ -19,7 +19,7 @@ In this tutorial you will learn how to:
 
 Note the following required accounts, prerequisites, and limitations before starting this tutorial:
 
-* You'll need access to the Kubernetes environment that you configured when going through [Kubernetes Quickstart](/docs/latest/spire/installing/getting-started-k8s/). The Kubernetes environment must be able to expose an Ingress to the public internet. _Note: This is generally not true for local Kubernetes environments such as Minikube._
+* Start with the cluster you set up in [SPIRE from scratch on Kubernetes](/docs/latest/try/getting-started-k8s/). This tutorial uses those manifests. AWS needs to reach the OIDC discovery endpoint over the public internet, so a local cluster such as Minikube usually needs additional networking.
 * You'll need access to the AWS console with an account that has permissions to configure an identity provider, IAM policy, IAM role, and S3 bucket.
 * You'll need the ability to configure a DNS A record for the SPIRE OIDC Discovery document endpoint (see [Part 2](#part-2-configure-dns-for-the-oidc-discovery-ip-address))
 
@@ -290,7 +290,7 @@ To allow the workload from outside AWS to access AWS S3, add the workload's SPIF
 
 4. Click the **Trust relationships** tab near the middle of the page and then click **Edit trust relationship**.
 
-5. In the JSON access control policy, add a condition line at the end of the `StringEquals` attribute to restrict access to workloads matching the workload SPIFFE ID that was assigned in the [Kubernetes Quickstart](/docs/latest/spire/installing/getting-started-k8s/). The new line to add is:
+5. In the role’s trust policy, add the following condition to `StringEquals`. It limits access to the SPIFFE ID you registered in [SPIRE from scratch on Kubernetes](/docs/latest/try/getting-started-k8s/):
 
    ```json
    "MY_DISCOVERY_DOMAIN:sub": "spiffe://example.org/ns/default/sa/default"
@@ -417,7 +417,7 @@ When you are finished running this tutorial, you can use the following commands 
 
 ## Kubernetes Cleanup
 
-Keep in mind that these commands will also remove the setup that you configured in the [Kubernetes Quickstart](/docs/latest/spire/installing/getting-started-k8s/).
+These commands also remove the SPIRE installation from [SPIRE from scratch on Kubernetes](/docs/latest/try/getting-started-k8s/).
 
 1. Delete the workload container:
 
