@@ -1,11 +1,12 @@
 ---
 import ContentPanel from "@astrojs/starlight/components/ContentPanel.astro";
-const isBlog = Astro.url.pathname.startsWith("/blog/");
-const isHome = Astro.url.pathname === "/";
+const path = Astro.url.pathname;
+const isBlog = path.startsWith("/blog/");
+const landing = path === "/docs/latest/spiffe-about/get-involved/";
 ---
 
-{isHome ? (
-  <div class="content-panel">
+{path === "/" || landing ? (
+  <div class:list={["content-panel", { landing }]}>
     <slot />
   </div>
 ) : isBlog ? (
@@ -22,6 +23,11 @@ const isHome = Astro.url.pathname === "/";
 
 <style>
   @layer site {
+    .landing :global(footer) {
+      width: calc(100% - 2 * var(--sl-content-pad-x));
+      max-width: 77.5rem;
+      margin-inline: auto;
+    }
     .blog-panel {
       padding: 1.5rem var(--sl-content-pad-x);
       max-width: 64rem;
