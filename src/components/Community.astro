@@ -1,6 +1,10 @@
 ---
 import { latestSpireRelease } from "../../scripts/markdown.mjs";
 import conversation from "../assets/conversation.svg";
+import Specifications from "../assets/spots/specifications.svg";
+import Development from "../assets/spots/development.svg";
+import Writing from "../assets/spots/writing.svg";
+import MediaLibrary from "./MediaLibrary.astro";
 import "../styles/homepage.css";
 const spireRef = latestSpireRelease().tag_name || "main";
 ---
@@ -28,6 +32,7 @@ const spireRef = latestSpireRelease().tag_name || "main";
       </div>
       <div>
         <a href="/docs/latest/spiffe-about/community-presentations/">Talks and presentations →</a>
+        <a href="#spiffe-and-spire-branding-media-library">Media library ↓</a>
         <a href="https://www.linkedin.com/company/spiffe-secure-production-identity-framework-for-everyone">LinkedIn ↗</a>
       </div>
     </nav>
@@ -39,39 +44,19 @@ const spireRef = latestSpireRelease().tag_name || "main";
       </div>
       <div class="contributions">
         <article>
-          <svg viewBox="0 0 96 72" aria-hidden="true" fill="white" stroke="#1f2a2e" stroke-width="1.5" stroke-linejoin="round">
-            <g transform="rotate(-9 43 34)">
-              <rect x="21" y="11" width="45" height="55" rx="4" fill="#beda00" stroke="none"/>
-              <path d="M16 7H49L61 19V60H16Z"/><path d="M49 7V19H61M25 21H39M25 30H51M25 37H51M25 44H42"/>
-            </g>
-            <circle cx="62" cy="47" r="12" fill="#00beda"/><path d="m56 47 4 4 8-9" fill="none" stroke-width="2"/>
-          </svg>
+          <Specifications aria-hidden="true" />
           <h3>SPIFFE specifications</h3>
           <p>Found an ambiguity in the standard? Open an issue with the passage and an example of how you read it.</p>
           <a class="hp-text-link" href="https://github.com/spiffe/spiffe/blob/main/CONTRIBUTING.md">SPIFFE contribution guide <span aria-hidden="true">↗</span></a>
         </article>
         <article>
-          <svg viewBox="0 0 96 72" aria-hidden="true" fill="white" stroke="#1f2a2e" stroke-width="1.5" stroke-linejoin="round">
-            <g transform="rotate(6 44 36)">
-              <rect x="15" y="17" width="65" height="46" rx="6" fill="#00beda" stroke="none"/>
-              <rect x="9" y="11" width="65" height="46" rx="6"/><path d="M9 23H74"/>
-              <circle cx="16" cy="17" r="2.5" fill="#beda00" stroke="none"/>
-              <path d="m24 32 8 7-8 7m13 0h13" fill="none" stroke-width="2"/>
-            </g>
-          </svg>
+          <Development aria-hidden="true" />
           <h3>SPIRE development</h3>
           <p>Report a bug with steps to reproduce it, or send a pull request for a fix you’ve tested.</p>
           <a class="hp-text-link" href={`https://github.com/spiffe/spire/blob/${spireRef}/CONTRIBUTING.md`}>SPIRE contribution guide <span aria-hidden="true">↗</span></a>
         </article>
         <article>
-          <svg viewBox="0 0 96 72" aria-hidden="true" fill="white" stroke="#1f2a2e" stroke-width="1.5" stroke-linejoin="round">
-            <circle cx="36" cy="37" r="27" fill="#f3f7cc" stroke="none"/>
-            <g transform="rotate(-9 42 34)">
-              <path d="M9 15Q25 10 40 18Q56 10 71 15V55Q55 51 40 59Q25 51 9 55Z"/>
-              <path d="M40 18V59M16 26L32 27M16 33L32 34M16 40L26 41"/>
-            </g>
-            <path d="M47 49L50 37L73 9Q77 6 82 16L59 44Z" fill="#beda00"/><path d="M50 37L59 44L47 49Z"/>
-          </svg>
+          <Writing aria-hidden="true" />
           <h3>Docs and blog</h3>
           <p>Correct a step in a guide or write about how you use SPIFFE in your own infrastructure.</p>
           <div class="hp-actions">
@@ -95,11 +80,7 @@ const spireRef = latestSpireRelease().tag_name || "main";
       </div>
     </section>
 
-    <section id="spiffe-and-spire-branding-media-library" class="branding">
-      <h2>Project logos</h2>
-      <a href="https://branding.cncf.io/tree/master/projects/spiffe"><img src="/img/logos/spiffe/horizontal/color/spiffe-horizontal-color.svg" alt="SPIFFE" width="118" height="34" /> ↗</a>
-      <a href="https://branding.cncf.io/tree/master/projects/spire"><img src="/img/logos/spire/horizontal/color/spire-horizontal-color.svg" alt="SPIRE" width="112" height="41" /> ↗</a>
-    </section>
+    <MediaLibrary />
   </div>
 </div>
 <style>
@@ -108,7 +89,7 @@ const spireRef = latestSpireRelease().tag_name || "main";
     .intro { padding-block: clamp(34px, 4vw, 62px); }
     .intro img { width: 100%; height: auto; max-width: 540px; justify-self: center; }
     .intro .lead { margin-top: 28px; color: var(--hp-muted); font-size: clamp(18px, 1.55vw, 21px); line-height: 1.5; letter-spacing: -.02em; max-width: 44ch; }
-    .connections, .connections div, .branding, .branding a { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 26px; }
+    .connections, .connections div { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 26px; }
     .connections { border-block: 1px solid var(--hp-line); padding-block: 20px; justify-content: space-between; font-size: 14px; font-weight: 530; }
     .connections a, .integrate p a, .proposal a { color: var(--hp-link); }
     .connections a:hover, .integrate p a, .proposal a { text-decoration: underline; text-underline-offset: .2em; }
@@ -118,34 +99,28 @@ const spireRef = latestSpireRelease().tag_name || "main";
     .contributions p { color: var(--hp-muted); font-size: 15px; line-height: 1.65; margin-block: 12px 18px; }
     .contributions .hp-actions { gap: 6px 18px; }
     article { display: flex; flex-direction: column; }
-    article svg { width: 90px; margin: 0 0 18px -6px; }
+    article :global(svg) { width: 90px; margin: 0 0 18px -6px; }
     article .hp-actions, article > a { margin-top: auto; }
     .community .proposal { margin-top: 38px; border-left: 3px solid var(--hp-lime); padding-left: 18px; font-size: 15px; color: var(--hp-muted); max-width: 90ch; }
     .integrate { border-block: 1px solid var(--hp-line); padding-block: 52px; }
     .integrate h2 { max-width: 18ch; text-wrap: balance; }
     .integrate a.hp-text-link { display: inline-block; margin-top: 18px; }
     .integrate p + p { margin-top: 16px; }
-    .branding { padding-block: 38px; gap: 32px; }
-    .branding h2 { font-size: 24px; margin-right: auto; }
-    .branding a { gap: 10px; color: var(--hp-link); }
-    .branding a:hover { text-decoration: underline; }
     @media (max-width: 960px) {
       .contributions { grid-template-columns: 1fr; gap: 30px; }
       .contributions article { display: grid; grid-template-columns: 110px 1fr; }
-      article svg { grid-row: 1 / 4; }
+      article :global(svg) { grid-row: 1 / 4; }
       .contributions p { margin-block: 6px 10px; }
     }
     @media (max-width: 540px) {
       .contributions article { display: flex; }
-      article svg { width: 72px; margin-bottom: 12px; }
+      article :global(svg) { width: 72px; margin-bottom: 12px; }
     }
     @media (max-width: 760px) {
       .intro, .integrate { grid-template-columns: 1fr; gap: 24px; }
       .intro img { max-width: 380px; }
       .connections div { gap: 12px 18px; }
-      .connections strong, .branding h2 { width: 100%; }
-      .branding { gap: 22px; }
-      .branding img { max-width: 26vw; height: auto; }
+      .connections strong { width: 100%; }
       #contribute-to-the-project, .integrate { padding-block: 36px; }
     }
   }
