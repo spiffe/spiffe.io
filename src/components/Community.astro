@@ -4,6 +4,8 @@ import conversation from "../assets/conversation.svg";
 import Specifications from "../assets/spots/specifications.svg";
 import Development from "../assets/spots/development.svg";
 import Writing from "../assets/spots/writing.svg";
+import Platforms from "../assets/home/platforms.svg";
+import Talks from "../assets/spots/talks.svg";
 import MediaLibrary from "./MediaLibrary.astro";
 import "../styles/homepage.css";
 const spireRef = latestSpireRelease().tag_name || "main";
@@ -31,11 +33,25 @@ const spireRef = latestSpireRelease().tag_name || "main";
         <a href="https://groups.google.com/a/spiffe.io/forum/#!forum/dev-discussion">Developers</a>
       </div>
       <div>
-        <a href="/docs/latest/spiffe-about/community-presentations/">Talks and presentations →</a>
         <a href="#spiffe-and-spire-branding-media-library">Media library ↓</a>
         <a href="https://www.linkedin.com/company/spiffe-secure-production-identity-framework-for-everyone">LinkedIn ↗</a>
       </div>
     </nav>
+
+    <section class="hp-resource-grid discover" aria-label="Community projects and talks">
+      <a class="hp-resource hp-community" href="/docs/latest/spiffe-about/ecosystem/" aria-labelledby="ecosystem-title">
+        <div class="hp-resource-art" aria-hidden="true"><Platforms /></div>
+        <h2 id="ecosystem-title">Ecosystem</h2>
+        <p>Find software that issues SPIFFE identities and services your workloads can authenticate to.</p>
+        <span class="hp-text-link">Browse the ecosystem <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="hp-resource hp-presentations" href="/docs/latest/spiffe-about/community-presentations/" aria-labelledby="talks-title">
+        <div class="hp-resource-art" aria-hidden="true"><Talks /></div>
+        <h2 id="talks-title">Talks and presentations</h2>
+        <p>Hear from teams running SPIRE in production and see how they use SPIFFE in their own systems.</p>
+        <span class="hp-text-link">Browse presentations <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
 
     <section id="contribute-to-the-project">
       <div class="hp-section-heading">
@@ -72,7 +88,6 @@ const spireRef = latestSpireRelease().tag_name || "main";
       <div>
         <p class="hp-eyebrow"><span class="hp-dot"></span> Ecosystem</p>
         <h2>Add SPIFFE support to your project</h2>
-        <a class="hp-text-link" href="/docs/latest/spiffe-about/ecosystem/">Explore the ecosystem <span aria-hidden="true">↗</span></a>
       </div>
       <div>
         <p>Use an SDK to fetch credentials from the <a href="/docs/latest/spiffe-about/spiffe-concepts/#spiffe-workload-api">SPIFFE Workload API</a>. If you maintain a service, you can let callers authenticate with an X.509-SVID or a JWT-SVID.</p>
@@ -93,7 +108,12 @@ const spireRef = latestSpireRelease().tag_name || "main";
     .connections { border-block: 1px solid var(--hp-line); padding-block: 20px; justify-content: space-between; font-size: 14px; font-weight: 530; }
     .connections a, .integrate p a, .proposal a { color: var(--hp-link); }
     .connections a:hover, .integrate p a, .proposal a { text-decoration: underline; text-underline-offset: .2em; }
-    #contribute-to-the-project { padding-block: 56px; }
+    .discover, #contribute-to-the-project { padding-block: clamp(36px, 5vw, 56px); }
+    .discover { border-bottom: 1px solid var(--hp-line); }
+    .discover .hp-resource { display: flex; flex-direction: column; }
+    .discover h2 { font-size: 26px; margin-bottom: 10px; }
+    .discover a:hover h2 { color: var(--hp-link); }
+    .discover .hp-text-link { margin-top: auto; }
     .contributions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
     .contributions h3 { font-size: clamp(21px, 2.1vw, 24px); }
     .contributions p { color: var(--hp-muted); font-size: 15px; line-height: 1.65; margin-block: 12px 18px; }
@@ -104,7 +124,6 @@ const spireRef = latestSpireRelease().tag_name || "main";
     .community .proposal { margin-top: 38px; border-left: 3px solid var(--hp-lime); padding-left: 18px; font-size: 15px; color: var(--hp-muted); max-width: 90ch; }
     .integrate { border-block: 1px solid var(--hp-line); padding-block: 52px; }
     .integrate h2 { max-width: 18ch; text-wrap: balance; }
-    .integrate a.hp-text-link { display: inline-block; margin-top: 18px; }
     .integrate p + p { margin-top: 16px; }
     @media (max-width: 960px) {
       .contributions { grid-template-columns: 1fr; gap: 30px; }
@@ -121,7 +140,7 @@ const spireRef = latestSpireRelease().tag_name || "main";
       .intro img { max-width: 380px; }
       .connections div { gap: 12px 18px; }
       .connections strong { width: 100%; }
-      #contribute-to-the-project, .integrate { padding-block: 36px; }
+      .integrate { padding-block: 36px; }
     }
   }
 </style>
