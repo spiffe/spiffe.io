@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+  <g stroke="#1f2a2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="white">
+    <path d="M39 113C67 70 100 124 68 148S39 185 107 146" fill="none" stroke="#00beda" stroke-width="6"/>
+    <g transform="translate(101 150) rotate(-34)">
+      <path d="M0-7H23V7H0Z" fill="#beda00"/>
+      <path d="M17-13L117-24V24L17 13Z"/>
+      <path d="M17 4L117 13V24L17 13Z" fill="#00beda" stroke="none"/>
+      <path d="M17-13L117-24V24L17 13ZM26-14V14" fill="none"/>
+      <rect x="61" y="-9" width="25" height="10" rx="5" fill="#beda00"/>
+      <circle cx="80" cy="-4" r="3" stroke="none" fill="#1f2a2e"/>
+      <circle cx="145" r="42"/>
+      <path d="M145-42A42 42 0 0 1 145 42Z" fill="#00beda"/>
+      <path d="M145-42C180-32 180 32 145 42M145-42C159-30 159 30 145 42M145-21H181M145 0H187M145 21H181" fill="none"/>
+      <rect x="137" y="-44" width="10" height="88" rx="5" fill="#beda00"/>
+    </g>
+    <path d="M273 58L294 47M278 77L313 78M273 98L293 110" fill="none" stroke="#00beda" stroke-width="3"/>
+    <path d="M88 55H108M98 45V65M214 149H228M221 142V156"/>
+    <circle cx="275" cy="146" r="6" fill="#beda00"/>
+  </g>
+</svg>
