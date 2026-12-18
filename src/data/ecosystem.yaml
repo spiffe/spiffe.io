@@ -198,7 +198,7 @@ entries:
     link: https://www.okta.com/
     logo: okta.svg
     docs: https://developer.okta.com/docs/guides/spiffe-jwt-client-auth/main/
-    description: Identity provider whose SPIFFE client authentication lets OAuth clients authenticate with JWT-SVIDs in place of a client secret.
+    description: Authenticates OAuth clients, including [AI agents](https://www.okta.com/blog/ai/authenticate-ai-agents-spiffe-okta/), with JWT-SVIDs instead of client secrets.
     accepts: [jwt]
 
   # Secrets managers
