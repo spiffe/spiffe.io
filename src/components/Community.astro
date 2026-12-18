@@ -1,0 +1,135 @@
+---
+import { latestSpireRelease } from "../../scripts/markdown.mjs";
+import conversation from "../assets/conversation.svg";
+import Specifications from "../assets/spots/specifications.svg";
+import Development from "../assets/spots/development.svg";
+import Writing from "../assets/spots/writing.svg";
+import Platforms from "../assets/home/platforms.svg";
+import Talks from "../assets/spots/talks.svg";
+import MediaLibrary from "./MediaLibrary.astro";
+import "../styles/homepage.css";
+const spireRef = latestSpireRelease().tag_name || "main";
+---
+<div class="homepage not-content community">
+  <div class="hp-wrap">
+    <section id="join-the-community" class="intro">
+      <div>
+        <p class="hp-eyebrow"><span class="hp-dot"></span> SPIFFE community</p>
+        <h1>Get <span>involved.</span></h1>
+        <p class="lead">Ask about running SPIRE or discuss a change to the SPIFFE standard with the maintainers.</p>
+        <div class="hp-actions">
+          <a class="hp-primary" href="https://slack.spiffe.io/">Join Slack <span aria-hidden="true">↗</span></a>
+          <a class="hp-text-link" href="https://github.com/spiffe/spiffe/tree/main/community">Find a working group <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <img src={conversation.src} width="540" height="330" alt="" />
+    </section>
+
+    <nav class="connections" aria-label="Community resources">
+      <a href="#spiffe-and-spire-branding-media-library">Media library ↓</a>
+      <a href="https://www.linkedin.com/company/spiffe-secure-production-identity-framework-for-everyone">LinkedIn ↗</a>
+    </nav>
+
+    <section class="hp-resource-grid discover" aria-label="Community projects and talks">
+      <a class="hp-resource hp-community" href="/docs/latest/spiffe-about/ecosystem/" aria-labelledby="ecosystem-title">
+        <div class="hp-resource-art" aria-hidden="true"><Platforms /></div>
+        <h2 id="ecosystem-title">Ecosystem</h2>
+        <p>Find software that issues SPIFFE identities and services your workloads can authenticate to.</p>
+        <span class="hp-text-link">Browse the ecosystem <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="hp-resource hp-presentations" href="/docs/latest/spiffe-about/community-presentations/" aria-labelledby="talks-title">
+        <div class="hp-resource-art" aria-hidden="true"><Talks /></div>
+        <h2 id="talks-title">Talks and presentations</h2>
+        <p>Hear from teams running SPIRE in production and see how they use SPIFFE in their own systems.</p>
+        <span class="hp-text-link">Browse presentations <span aria-hidden="true">→</span></span>
+      </a>
+    </section>
+
+    <section id="contribute-to-the-project">
+      <div class="hp-section-heading">
+        <h2>Contribute to the project</h2>
+        <a class="hp-text-link" href="https://github.com/spiffe/spiffe/blob/main/GOVERNANCE.md">Project governance <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="contributions">
+        <article>
+          <Specifications aria-hidden="true" />
+          <h3>SPIFFE specifications</h3>
+          <p>Found an ambiguity in the standard? Open an issue with the passage and an example of how you read it.</p>
+          <a class="hp-text-link" href="https://github.com/spiffe/spiffe/blob/main/CONTRIBUTING.md">SPIFFE contribution guide <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <Development aria-hidden="true" />
+          <h3>SPIRE development</h3>
+          <p>Report a bug with steps to reproduce it, or send a pull request for a fix you’ve tested.</p>
+          <a class="hp-text-link" href={`https://github.com/spiffe/spire/blob/${spireRef}/CONTRIBUTING.md`}>SPIRE contribution guide <span aria-hidden="true">↗</span></a>
+        </article>
+        <article>
+          <Writing aria-hidden="true" />
+          <h3>Docs and blog</h3>
+          <p>Correct a step in a guide or write about how you use SPIFFE in your own infrastructure.</p>
+          <div class="hp-actions">
+            <a class="hp-text-link" href="https://github.com/spiffe/spiffe.io">Website repository <span aria-hidden="true">↗</span></a>
+            <a class="hp-text-link" href="https://github.com/spiffe/spiffe.io/blob/master/README.md#writing-for-the-blog">Write a post <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      </div>
+      <p class="proposal">For larger changes, discuss the design with the relevant <a href="https://github.com/spiffe/spiffe/tree/main/community">special interest group or working group</a> before you start writing code. Maintainers review issues and pull requests.</p>
+    </section>
+
+    <section id="add-spiffe-support-to-other-projects" class="integrate">
+      <div>
+        <p class="hp-eyebrow"><span class="hp-dot"></span> Ecosystem</p>
+        <h2>Add SPIFFE support to your project</h2>
+      </div>
+      <div>
+        <p>Use an SDK to fetch credentials from the <a href="/docs/latest/spiffe-about/spiffe-concepts/#spiffe-workload-api">SPIFFE Workload API</a>. If you maintain a service, you can let callers authenticate with an X.509-SVID or a JWT-SVID.</p>
+        <p>Already support SPIFFE? Add your project to <a href="https://github.com/spiffe/spiffe.io/blob/master/src/data/ecosystem.yaml">src/data/ecosystem.yaml</a> and open a pull request. For help, ask in <a href="https://spiffe.slack.com">Slack</a>.</p>
+      </div>
+    </section>
+
+    <MediaLibrary />
+  </div>
+</div>
+<style>
+  @layer site {
+    .intro, .integrate { display: grid; grid-template-columns: 1fr 1fr; gap: 6%; align-items: center; }
+    .intro { padding-block: clamp(34px, 4vw, 62px); }
+    .intro img { width: 100%; height: auto; max-width: 540px; justify-self: center; }
+    .intro .lead { margin-top: 28px; color: var(--hp-muted); font-size: clamp(18px, 1.55vw, 21px); line-height: 1.5; letter-spacing: -.02em; max-width: 44ch; }
+    .connections { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 26px; border-block: 1px solid var(--hp-line); padding-block: 16px; font-size: 14px; font-weight: 530; }
+    .connections a, .integrate p a, .proposal a { color: var(--hp-link); }
+    .connections a:hover, .integrate p a, .proposal a { text-decoration: underline; text-underline-offset: .2em; }
+    .discover, #contribute-to-the-project { padding-block: clamp(36px, 5vw, 56px); }
+    .discover { border-bottom: 1px solid var(--hp-line); }
+    .discover .hp-resource { display: flex; flex-direction: column; }
+    .discover h2 { font-size: 26px; margin-bottom: 10px; }
+    .discover a:hover h2 { color: var(--hp-link); }
+    .discover .hp-text-link { margin-top: auto; }
+    .contributions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 40px); }
+    .contributions h3 { font-size: clamp(21px, 2.1vw, 24px); }
+    .contributions p { color: var(--hp-muted); font-size: 15px; line-height: 1.65; margin-block: 12px 18px; }
+    .contributions .hp-actions { gap: 6px 18px; }
+    article { display: flex; flex-direction: column; }
+    article :global(svg) { width: 90px; margin: 0 0 18px -6px; }
+    article .hp-actions, article > a { margin-top: auto; }
+    .community .proposal { margin-top: 38px; border-left: 3px solid var(--hp-lime); padding-left: 18px; font-size: 15px; color: var(--hp-muted); max-width: 90ch; }
+    .integrate { border-block: 1px solid var(--hp-line); padding-block: 52px; }
+    .integrate h2 { max-width: 18ch; text-wrap: balance; }
+    .integrate p + p { margin-top: 16px; }
+    @media (max-width: 960px) {
+      .contributions { grid-template-columns: 1fr; gap: 30px; }
+      .contributions article { display: grid; grid-template-columns: 110px 1fr; }
+      article :global(svg) { grid-row: 1 / 4; }
+      .contributions p { margin-block: 6px 10px; }
+    }
+    @media (max-width: 540px) {
+      .contributions article { display: flex; }
+      article :global(svg) { width: 72px; margin-bottom: 12px; }
+    }
+    @media (max-width: 760px) {
+      .intro, .integrate { grid-template-columns: 1fr; gap: 24px; }
+      .intro img { max-width: 380px; }
+      .integrate { padding-block: 36px; }
+    }
+  }
+</style>
