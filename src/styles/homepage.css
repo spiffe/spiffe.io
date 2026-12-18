@@ -36,7 +36,7 @@
   .homepage .hp-hero { padding-top: 68px; }
   .homepage .hp-hero-intro { display: grid; grid-template-columns: 1.18fr 1fr; align-items: end; gap: 78px; }
   .homepage .hp-hero-copy { max-width: 440px; padding-bottom: 3px; }
-  .homepage .hp-hero-copy .hp-lead { color: var(--hp-ink); font-size: 23px; line-height: 1.4; letter-spacing: -.028em; margin-bottom: 12px; }
+  .homepage .hp-hero-copy .hp-lead { text-wrap: balance; color: var(--hp-ink); font-size: 23px; line-height: 1.4; letter-spacing: -.028em; margin-bottom: 12px; }
   .homepage .hp-hero-copy > p { color: var(--hp-muted); font-size: 16px; line-height: 1.65; }
   .homepage .hp-hero-figure { margin-top: 30px; }
   .homepage .hp-art-mobile { display: none; }
