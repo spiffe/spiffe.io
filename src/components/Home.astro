@@ -11,11 +11,11 @@ const release = latestSpireRelease();
 const concepts = '/docs/latest/spiffe-about/spiffe-concepts/';
 // Optional project announcement, retained from the current upstream homepage.
 type Announcement = { lead: string; text: string; link: { href: string; label: string }; suffix?: string };
-const announcement: Announcement = {
+const announcement: Announcement | null = release.tag_name === 'v1.16.1' ? {
   lead: 'New in SPIRE 1.16.1:',
   text: 'Post-quantum signatures for workload credentials.',
   link: { href: '/docs/latest/planning/post-quantum/', label: 'Learn more <span aria-hidden="true">↗</span>' },
-};
+} : null;
 ---
 <div class="homepage not-content" data-pagefind-body>
   {announcement && <aside class="hp-announcement"><strong>{announcement.lead}</strong> {announcement.text} <a href={announcement.link.href} set:html={announcement.link.label} /> {announcement.suffix && <Fragment set:html={announcement.suffix} />}</aside>}
