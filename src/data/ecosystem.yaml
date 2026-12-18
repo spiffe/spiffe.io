@@ -196,6 +196,7 @@ entries:
     kind: identity-providers
     provenance: commercial
     link: https://developers.authlete.com/get-started/introduction-to-authlete
+    logo: authlete.png
     docs: https://developers.authlete.com/release-notes/server-v3/2026-03#oauth-spiffe-support
     description: OAuth and OpenID Connect server that, since 3.0.28, authenticates OAuth clients with JWT-SVIDs per [OAuth SPIFFE Client Authentication](https://datatracker.ietf.org/doc/draft-ietf-oauth-spiffe-client-auth/).
     accepts: [jwt]
