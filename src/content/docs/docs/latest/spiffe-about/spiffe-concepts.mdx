@@ -1,86 +1,66 @@
 ---
 title: SPIFFE Concepts
+description: How a workload gets a credential and how a peer checks the SPIFFE ID it carries.
 sidebar:
   label: Concepts
   order: 200
 scarf: medium-interest
 ---
 
-import Specs from "../../../../../components/Specs.astro";
+import domainDiagram from "../../../../../assets/home/concept-domain.svg?url";
 
-This section looks at some basic concepts in SPIFFE that we refer to frequently throughout this overview.
+Anyone can put `spiffe://example.org/orders` in a request header. How can the billing service tell whether it's really talking to the orders service?
 
 ## Workload
 
-A workload is a single piece of software, deployed with a particular configuration for a single purpose; it may comprise multiple running instances of software, all of which perform the same task. The term “workload” may encompass a range of different definitions of a software system, including:
+A workload is software running with a particular configuration and purpose. You choose how finely to distinguish workloads. Ten replicas of the orders service might share an identity across several machines. A build job running alongside one of those replicas might need a different identity.
 
-* A web server running a Python web application, running on a cluster of virtual machines with a load-balancer in front of it.  
-* An instance of a MySQL database.  
-* A worker program processing items on a queue.  
-* A collection of independently deployed systems that work together, such as a web application that uses a database service. The web application and database could also individually be considered workloads.
-
-For SPIFFE’s purposes, a workload may often be more fine-grained than a physical or virtual node -- often as fine grained as individual processes on the node. This is crucial for workloads that, for example, are hosted in a container orchestrator, where several workloads may be coexisting (yet be isolated from each other) on a single node.
-
-For SPIFFE’s purposes, a workload may also span many nodes -- for example, an elastically scaled web server that may be running on many machines simultaneously.
-
-While the granularity of what’s considered a workload will vary depending on context, for SPIFFE’s purposes it is _assumed_ that a workload is sufficiently well isolated from other workloads such that a malicious workload could not steal the credentials of another after they have been issued. The robustness of this isolation and the mechanism by which it is implemented is beyond the scope of SPIFFE.
+There is a practical limit to that distinction. If the build job can read the orders service's private key and certificate, it can impersonate that service. SPIFFE relies on the runtime to isolate workloads and protect their credentials.
 
 ## SPIFFE ID
 
-A SPIFFE ID is a string that uniquely and specifically identifies a workload. SPIFFE IDs may also be assigned to intermediate systems that a workload runs on (such as a group of virtual machines). For example, **spiffe://acme.com/billing/payments** is a valid SPIFFE ID.
+A [SPIFFE ID](/docs/latest/spiffe-specs/spiffe-id/) is a URI that names a workload. In `spiffe://example.org/orders`, `example.org` names the [trust domain](#trust-domain) and `/orders` is the path the operator chose for the service.
 
-SPIFFE IDs are a [Uniform Resource Identifier (URI)](https://tools.ietf.org/html/rfc3986) which takes the following format: **spiffe://_trust domain_/_workload identifier_**
-
-The _workload identifier_ uniquely identifies a specific workload within a [trust domain](#trust-domain).
-
-The [SPIFFE specification](/docs/latest/spiffe-specs/spiffe/) describes in detail the format and use of SPIFFE IDs.
+The path can reflect how you organize your workloads. For example, `/orders/worker` and `/orders` are distinct identities. A shared prefix gives the worker no privileges by itself.
 
 ## Trust Domain
 
-The trust domain corresponds to the trust root of a system. A trust domain could represent an individual, organization, environment or department running their own independent SPIFFE infrastructure. All workloads identified in the same trust domain are issued identity documents that can be verified against the root keys of the trust domain.
+A trust domain is a namespace backed by an issuing authority. The authority for `example.org` can issue credentials for both orders and billing. Although `example.org` looks like a DNS name, a DNS lookup won't tell you which keys to trust.
 
-It is generally advised to keep workloads that are in either different physical locations (such as different data centers or cloud regions) or environments where different security practices are applied (such as a staging or lab environment compared to a production environment) in distinct trust domains.
+<img src={domainDiagram} width="300" height="200" alt="The identities /orders, /billing and /build share the example.org trust domain." />
+
+If a staging administrator shouldn't be able to issue production credentials, use separate trust domains with independent signing keys. A staging instance named `spiffe://staging.example.org/orders` then has a different identity from `spiffe://example.org/orders`, even though both use the same path.
 
 ## SPIFFE Verifiable Identity Document (SVID)
 
-An SVID is the document with which a workload proves its identity to a resource or caller. An SVID is considered valid if it has been signed by an authority within the SPIFFE ID's trust domain. 
+An SVID is a signed document that carries a SPIFFE ID. How the recipient checks the caller's identity depends on the format.
 
-An SVID contains a single SPIFFE ID, which represents the identity of the service presenting it. It encodes the SPIFFE ID in a cryptographically-verifiable document, in one of two currently supported formats: an X.509 certificate or a JWT token. 
+- An [X.509-SVID](/docs/latest/spiffe-specs/x509-svid/) is a certificate with the SPIFFE ID in a URI subject alternative name. In mutual TLS, billing validates the certificate chain against the trust domain's authorities. The TLS handshake also proves that orders holds the corresponding private key. Copying the public certificate alone won't let another workload impersonate orders.
+- A [JWT-SVID](/docs/latest/spiffe-specs/jwt-svid/) is a bearer token. Its subject (`sub`) is the SPIFFE ID. Billing verifies the signature and checks that the token hasn't expired and that its audience (`aud`) includes billing. Anyone who copies the token can replay it to that audience while it's valid. Request a token for the specific recipient and keep it out of logs.
 
-As tokens are susceptible to _replay attacks_, in which an attacker that obtains the token in transit can use it to impersonate a workload, it is advised to use X.509-SVIDs whenever possible. However, there may be some situations in which the only option is the JWT token format, for example, when your architecture has an L7 proxy or load balancer between two workloads.
+A JWT-SVID can be useful when a proxy terminates TLS and the application needs to authenticate the original caller on each request. Protect the token on every hop.
 
-For detailed information on the SVID, see the [SVID specification](/docs/latest/spiffe-specs/x509-svid/).
+The [WIT-SVID](/docs/latest/spiffe-specs/wit-svid/) profile is incubating. It binds the identity to a public key and requires the presenter to prove possession of the corresponding private key.
 
 ## SPIFFE Workload API
 
-The workload API provides the following:
+How does an instance of orders obtain its first credential? It calls the [Workload API](/docs/latest/spiffe-specs/spiffe_workload_api/) without supplying a password or even knowing its SPIFFE ID.
 
-For identity documents in X.509 format (an X.509-SVID):
+The [Workload Endpoint](/docs/latest/spiffe-specs/spiffe_workload_endpoint/) identifies the caller using information outside the request. For example, an implementation can ask the operating system which process opened a local socket. The implementation decides which identities that process may receive. [SPIRE's attestation process](/docs/latest/spire-about/spire-concepts/) is one example.
 
-* Its identity, described as a SPIFFE ID.  
-* A private key tied to that ID that can be used to sign data on behalf of the workload. A corresponding short-lived X.509 certificate is also created, the X509-SVID. This can be used to establish TLS or otherwise authenticate to other workloads.  
-* A set of certificates -- known as a [trust bundle](#trust-bundle) -- that a workload can use to verify an X.509-SVID presented by another workload
+- `FetchX509SVID` streams certificate chains with their private keys and [trust bundles](#trust-bundle). Each response replaces the previous set. Keep the stream open and use the updated credentials for new connections.
+- `FetchJWTSVID` returns tokens for the requested audience. Request a fresh token before the current one expires. A recipient can call `ValidateJWTSVID` or use the keys streamed by `FetchJWTBundles` to validate tokens locally.
 
-For identity documents in JWT format (a JWT-SVID): 
+A [SPIFFE library](/docs/latest/spiffe-about/ecosystem/#sdks-and-libraries) can handle credential updates and the validation rules for each format.
 
-* Its identity, described as a SPIFFE ID  
-* The JWT token  
-* A set of certificates -- known as a [trust bundle](#trust-bundle) -- that a workload can use to verify the identity of other workloads.    
+## Trust Bundle
 
-In similar fashion to the [AWS EC2 Instance Metadata API](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html), and the [Google GCE Instance Metadata API](https://cloud.google.com/compute/docs/storing-retrieving-metadata), the Workload API does not require that a calling workload have any knowledge of its own identity, or possess any authentication token when calling the API. This means your application need not co-deploy any authentication secrets with the workload.
+A [trust bundle](/docs/latest/spiffe-specs/spiffe_trust_domain_and_bundle/) contains the public material used to verify credentials from a particular trust domain. For X.509-SVIDs, verifiers use certificate authority (CA) certificates. For JWT-SVIDs, they use public verification keys represented as JSON Web Keys.
 
-Unlike these other APIs however, the Workload API is platform agnostic, and can identify running services at a process level as well as a kernel level -- which makes it suitable for use with container schedulers such as Kubernetes.
+Billing must use the bundle it trusts for `example.org` to verify `spiffe://example.org/orders`. Accepting a signature from just any trusted domain would let a staging issuer vouch for a production identity.
 
-In order to minimize exposure from a key being leaked or compromised, all private keys (and corresponding certificates) are short lived, rotated frequently and automatically. Workloads can request new keys and trust bundles from the Workload API before the corresponding key(s) expire.
+Bundles change as authorities rotate keys. [SPIFFE federation](/docs/latest/spiffe-specs/spiffe_federation/) lets one domain obtain and refresh another domain's bundle. Billing can then authenticate a workload from that domain. Its own policy still decides whether to let the workload create an invoice.
 
-## Trust Bundle 
+## Further Reading \{#spec\}
 
-When using X.509-SVIDs, a trust bundle is used by a destination workload to verify the identity of a source workload. A trust bundle is a collection of one or more certificate authority (CA) root certificates that the workload should consider trustworthy. Trust bundles contain public key material for both X.509 and JWT SVIDs. 
-
-The public key material used to validate X.509 SVIDs is a set of certificates. The public key material for validating JWTs is a raw public key. Trust bundle contents are frequently rotated. A workload retrieves a trust bundle when it calls the Workload API.
-
-# Further Reading \{#spec\}
-
-SPIFFE is a specification described in the following documents (maintained in the [SPIFFE GitHub repo](https://github.com/spiffe/spiffe)):
-
-<Specs />
+The [standards index](/docs/latest/spiffe-specs/) groups the specifications by stability. The SPIFFE project maintains the [source documents on GitHub](https://github.com/spiffe/spiffe/tree/main/standards).
