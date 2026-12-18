@@ -183,14 +183,14 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   // Keep the compact summary for articles without a cover and for docs.
   const compact = path.startsWith("/docs/") || (path.startsWith("/blog/") && !!date);
   const imageUrl = new URL(
-    image?.src || (compact ? "/social-docs-v1.png" : "/social-wide-v2.png"),
+    image?.src || (compact ? "/social-docs-v1.png" : "/social-wide-v3.png"),
     imageOrigin,
   );
   const alt = image
     ? imageAlt || title
     : compact
       ? "SPIFFE logo."
-      : "Workload identity with SPIFFE.";
+      : "SPIFFE: Identity for software. A program tagged with the SPIFFE ID spiffe://example.org/orders.";
   if (image) imageCache.set(imageUrl.href, Promise.resolve(image));
   else if (!imageCache.has(imageUrl.href)) {
     imageCache.set(
