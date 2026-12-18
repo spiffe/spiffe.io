@@ -52,7 +52,7 @@ An ML-DSA-65 signature takes up 4,412 characters in a JWT-SVID. That’s just th
 [RFC 9964](https://www.rfc-editor.org/rfc/rfc9964.html#table-1) gives the signature sizes in bytes. Here’s what they cost after base64url encoding without padding.
 
 | Algorithm | Signature bytes | Encoded characters |
-| --- | --- | --- |
+| --- | ---: | ---: |
 | ML-DSA-44 | 2,420 | 3,227 |
 | ML-DSA-65 | 3,309 | 4,412 |
 | ML-DSA-87 | 4,627 | 6,170 |
