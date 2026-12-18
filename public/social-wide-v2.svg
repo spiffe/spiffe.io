@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
-  <title id="title">SPIFFE: Identity workloads can prove.</title>
-  <desc id="desc">The SPIFFE logo above the headline Identity workloads can prove, on a white background.</desc>
+  <title id="title">Workload identity with SPIFFE.</title>
+  <desc id="desc">The SPIFFE logo above the headline on a white background.</desc>
   <rect width="1200" height="630" fill="#ffffff" />
   <svg x="385" y="140" width="430" height="122" viewBox="0 0 360 102" aria-hidden="true">
     <style type="text/css">
@@ -40,8 +40,8 @@
     </g>
   </svg>
   <g fill="#1f2a2e" font-family="Helvetica, Arial, sans-serif" font-size="64" font-weight="600" letter-spacing="-2" text-anchor="middle">
-    <text x="600" y="365">Identity workloads</text>
-    <text x="600" y="440">can prove<tspan fill="#008d9c">.</tspan>
+    <text x="600" y="365">Workload identity</text>
+    <text x="600" y="440">with SPIFFE<tspan fill="#008d9c">.</tspan>
     </text>
   </g>
 </svg>

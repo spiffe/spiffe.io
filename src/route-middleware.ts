@@ -190,7 +190,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
     ? imageAlt || title
     : compact
       ? "SPIFFE logo."
-      : "SPIFFE: Identity workloads can prove.";
+      : "Workload identity with SPIFFE.";
   if (image) imageCache.set(imageUrl.href, Promise.resolve(image));
   else if (!imageCache.has(imageUrl.href)) {
     imageCache.set(
