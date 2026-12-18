@@ -26,16 +26,8 @@ const spireRef = latestSpireRelease().tag_name || "main";
     </section>
 
     <nav class="connections" aria-label="Community resources">
-      <div>
-        <strong>Mailing lists</strong>
-        <a href="https://groups.google.com/a/spiffe.io/forum/#!forum/announce">Announcements</a>
-        <a href="https://groups.google.com/a/spiffe.io/forum/#!forum/user-discussion">Users</a>
-        <a href="https://groups.google.com/a/spiffe.io/forum/#!forum/dev-discussion">Developers</a>
-      </div>
-      <div>
-        <a href="#spiffe-and-spire-branding-media-library">Media library ↓</a>
-        <a href="https://www.linkedin.com/company/spiffe-secure-production-identity-framework-for-everyone">LinkedIn ↗</a>
-      </div>
+      <a href="#spiffe-and-spire-branding-media-library">Media library ↓</a>
+      <a href="https://www.linkedin.com/company/spiffe-secure-production-identity-framework-for-everyone">LinkedIn ↗</a>
     </nav>
 
     <section class="hp-resource-grid discover" aria-label="Community projects and talks">
@@ -104,8 +96,7 @@ const spireRef = latestSpireRelease().tag_name || "main";
     .intro { padding-block: clamp(34px, 4vw, 62px); }
     .intro img { width: 100%; height: auto; max-width: 540px; justify-self: center; }
     .intro .lead { margin-top: 28px; color: var(--hp-muted); font-size: clamp(18px, 1.55vw, 21px); line-height: 1.5; letter-spacing: -.02em; max-width: 44ch; }
-    .connections, .connections div { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 26px; }
-    .connections { border-block: 1px solid var(--hp-line); padding-block: 20px; justify-content: space-between; font-size: 14px; font-weight: 530; }
+    .connections { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 26px; border-block: 1px solid var(--hp-line); padding-block: 16px; font-size: 14px; font-weight: 530; }
     .connections a, .integrate p a, .proposal a { color: var(--hp-link); }
     .connections a:hover, .integrate p a, .proposal a { text-decoration: underline; text-underline-offset: .2em; }
     .discover, #contribute-to-the-project { padding-block: clamp(36px, 5vw, 56px); }
@@ -138,8 +129,6 @@ const spireRef = latestSpireRelease().tag_name || "main";
     @media (max-width: 760px) {
       .intro, .integrate { grid-template-columns: 1fr; gap: 24px; }
       .intro img { max-width: 380px; }
-      .connections div { gap: 12px 18px; }
-      .connections strong { width: 100%; }
       .integrate { padding-block: 36px; }
     }
   }
