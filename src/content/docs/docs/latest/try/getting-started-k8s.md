@@ -1,6 +1,6 @@
 ---
-title: Quickstart for Kubernetes
-description: Quickly get SPIRE up and running on a Kubernetes cluster
+title: SPIRE from scratch on Kubernetes
+description: Deploy the SPIRE Server and Agent from individual manifests and fetch an X.509-SVID from a pod.
 sidebar:
   order: 50
 scarf: medium-interest
@@ -8,15 +8,21 @@ scarf: medium-interest
 
 # Overview
 
-This guide walks you through getting a SPIRE Server and SPIRE Agent running in a Kubernetes cluster, and configuring a workload container to access SPIRE.
+:::tip[Installing SPIRE on Kubernetes?]
+Use the [Helm quickstart](/docs/latest/spire-helm-charts-hardened-about/installation/#quick-start) for a test cluster.
+For production, follow the [production deployment instructions](/docs/latest/spire-helm-charts-hardened-about/installation/#production-deployment).
+:::
+
+This tutorial uses individual manifests so you can see how the SPIRE Server
+and Agent work together. Use a disposable cluster for this exercise.
 
 In this introduction to SPIRE on Kubernetes you will learn how to:
 
 * Create the appropriate Kubernetes namespaces and service accounts to deploy SPIRE
-* Deploy the SPIRE Server as a Kubernetes statefulset
-* Deploy the SPIRE Agent as a Kubernetes daemonset
+* Deploy the SPIRE Server as a Kubernetes StatefulSet
+* Deploy the SPIRE Agent as a Kubernetes DaemonSet
 * Configure a registration entry for a workload
-* Fetch an x509-SVID over the SPIFFE Workload API
+* Fetch an X.509-SVID over the SPIFFE Workload API
 * Learn where to find resources for more complex installations
 
 The steps in this guide have been tested using Kubernetes versions 1.29 through 1.34.
@@ -256,4 +262,5 @@ For Kubernetes versions prior to 1.17.0 the `apiserver.authorization-mode` can b
 
 # Next steps
 
-* [Review the SPIRE Documentation](/docs/latest/spire/using/) to learn how to configure SPIRE for your environment.
+* [Configure SPIRE for your environment](/docs/latest/deploying/configuring/).
+* [Install SPIRE with Helm](/docs/latest/spire-helm-charts-hardened-about/installation/) and manage upgrades through chart values.
