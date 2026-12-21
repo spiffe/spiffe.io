@@ -45,11 +45,38 @@ SPIRE comes with a set of built-in Key Manager plugins for the [Server](/docs/la
 
 Note that the Key Manager is **not** provided with contextual metadata about the signing operation that it is performing (e.g., X.509 Certificate Signing Request). The SPIRE Server performs any necessary policy evaluation on the signing request itself, and hands hashed data to the Key Manager plugin that is used as an input for creating a signature. This means that a Key Manager plugin cannot be developed to evaluate the request outside of the SPIRE Server (e.g., Certificate Authority (CA) service in the case of X.509). The Upstream Authority plugin is the single method of integration between SPIRE and external CAs.
 
+# Bundle Publisher plugins
+
+BundlePublisher plugins allow the SPIRE Server to publish its trust bundle to external systems, and keep it up to date whenever the bundle changes. This makes the trust bundle available to systems that need to validate SPIFFE identities but have no direct access to the SPIRE Server, such as a Kubernetes ConfigMap, an object storage bucket, or a cloud provider's trust anchor. Multiple BundlePublisher plugins can be enabled at the same time to publish the bundle to several destinations.
+
+SPIRE comes with a set of built-in BundlePublisher plugins for the [Server](/docs/latest/deploying/spire_server/). For details on configuring them, see [Configuring trust bundle publishing](/docs/latest/deploying/configuring/#configuring-trust-bundle-publishing).
+
+For example, the following configuration publishes the trust bundle to a Kubernetes ConfigMap:
+
+```hcl
+BundlePublisher "k8s_configmap" {
+	plugin_data {
+		clusters = {
+			"example-cluster" = {
+				configmap_name = "spire-bundle"
+				configmap_key = "bundle.spiffe"
+				namespace = "spire"
+				format = "spiffe"
+			}
+		}
+	}
+}
+```
+
 # Notifier plugins
+
+:::caution[Deprecated]
+Notifier plugins are deprecated and replaced by [BundlePublisher plugins](#bundle-publisher-plugins). Use the `k8s_configmap` BundlePublisher in place of the `k8sbundle` Notifier, and the `gcp_cloudstorage` BundlePublisher in place of the `gcs_bundle` Notifier.
+:::
 
 Notifier plugins allow actions to be triggered in other systems when certain events occur on the SPIRE Server, and in some cases interrupt the event itself. Notifier plugins can support a number of different use cases, such as when certificate rotation events occur.
 
-SPIRE comes with a set of built-in Notifier plugins for the [Server](/docs/latest/deploying/spire_server/) and [Agent](/docs/latest/deploying/spire_agent/).
+SPIRE comes with a set of built-in Notifier plugins for the [Server](/docs/latest/deploying/spire_server/).
 
 # Working with first-party plugins
 
