@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-labelledby="warehouse-title warehouse-desc" fill="none" stroke="#1f2a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <title id="warehouse-title">Warehouse scanning</title>
+  <desc id="warehouse-desc">A handheld scanner reads a tag attached to a program emerging from an open parcel.</desc>
+  <path d="M21 119C21 37 106-10 178 31C215 51 216 66 265 69C333 73 369 148 322 195C276 241 208 193 152 203C81 218 21 205 21 119Z" fill="#f3f7cc" stroke="none"/>
+  <g id="warehouse-parcel">
+    <path d="M29 145V202Q29 208 35 209L103 226L190 209V149Z" fill="#beda00" stroke="none"/>
+    <path d="M94 203V219Q94 228 107 226L191 208Q196 207 196 201V143Z" fill="#00beda" stroke="none"/>
+    <path d="M39 112L108 96L178 112L185 198Q185 202 181 203L106 218L43 203Q39 202 39 198Z" fill="white"/>
+    <path d="M39 112L108 96L178 112L106 126Z" fill="#e5f8fc"/>
+    <path d="M106 126V217"/>
+  </g>
+  <g id="warehouse-program" transform="translate(111 87) rotate(-9)">
+    <rect x="-53" y="-37" width="96" height="83" rx="9" fill="#e5f8fc"/>
+    <rect x="-49" y="-37" width="96" height="81" rx="9" fill="white"/>
+    <rect x="-41" y="-29" width="80" height="55" rx="4" fill="#1f2a2e" stroke="none"/>
+    <g fill="#00beda" stroke="none">
+      <circle cx="-31" cy="-20" r="3"/>
+      <circle cx="-21" cy="-20" r="3"/>
+      <circle cx="-11" cy="-20" r="3"/>
+    </g>
+    <path d="M-30-7L-19 3L-30 13" stroke="white" stroke-width="3.6"/>
+    <path d="M-8 12H22" stroke="#00beda" stroke-width="5.4"/>
+    <path d="M58-15L64-26M67-8L79-17M72 1L84-2" stroke-width="3"/>
+  </g>
+  <g id="warehouse-flaps" fill="white">
+    <path d="M39 112L106 126L80 161L15 144Z"/>
+    <path d="M106 126L178 112L196 151L125 169Z"/>
+  </g>
+  <g id="warehouse-tag" transform="translate(180 167) rotate(21)">
+    <path d="M-42 7L-32-8Q-29-12-24-12H33Q39-12 39-6V23Q39 29 33 29H-24Q-29 29-32 25L-42 10Z" fill="#beda00" stroke="none"/>
+    <path d="M-39-4L-28-19Q-26-21-22-21H35Q41-21 41-15V15Q41 21 35 21H-22Q-26 21-28 19L-39 4Q-42 0-39-4Z" fill="white"/>
+    <circle cx="-25" r="4.3" fill="#f3f7cc"/>
+  </g>
+  <path d="M157 158C122 138 145 189 106 191"/>
+  <g id="warehouse-scanner" transform="translate(264 80) rotate(-17)">
+    <path d="M-25 31Q-20 43-22 57Q-23 62-17 62H-11Q-5 62-6 55L-9 29Z" fill="#beda00"/>
+    <path d="M-28 23C-1 31-5 50-2 84C-1 94-10 94-10 101C-10 114 31 116 34 97C37 80 32 48 31 34Q30 26 41 19Z" fill="white"/>
+    <path d="M-13 34Q9 30 17 39C21 48 27 87 25 98Q23 107 12 109Q31 109 33 96C36 79 31 49 30 34Q29 26 40 19L-13 26Z" fill="#00beda" stroke="none"/>
+    <path d="M-53-7C-49-20-23-21-4-21H22C44-21 56-10 56 6C56 24 45 30 28 30H0C-12 38-37 34-48 14Q-56 1-53-7Z" fill="white"/>
+    <path d="M-50-3C-48-10-22 1-18 11Q-12 22-17 27C-29 26-46 14-50-3Z" fill="#00beda"/>
+    <path d="M-49-4Q-43-4-39 0C-36 11-26 19-16 23L-17 27Q-42 21-49-4Z" fill="#beda00" stroke="none"/>
+    <path d="M-7 6Q0 1 14 3Q40 1 55 6"/>
+  </g>
+  <path d="M218 116L192 130M226 123L206 143M235 129L224 149" stroke="#beda00" stroke-width="5"/>
+</svg>

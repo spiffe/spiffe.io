@@ -89,6 +89,15 @@ entries:
     description: Issues SVIDs to workloads and AI agents. Its secrets manager also accepts SVIDs.
     issues: [x509, jwt, workload-api, oidc-discovery, attestation, kubernetes, vm, serverless]
     accepts: [x509, jwt]
+  - name: Messier 42 Quantum Helix
+    short-name: Messier 42
+    kind: issuers
+    provenance: commercial
+    link: https://messier42.com/quantum-helix/
+    logo: messier42-square.png
+    docs: https://messier42.com/engineering/identity/
+    description: Issues X.509-SVIDs to Kubernetes workloads through the Workload API. Operators can require TPM-backed node attestation and select ML-DSA for the issuing authority.
+    issues: [x509, workload-api, federation, attestation, kubernetes]
   - name: Red Hat Zero Trust Workload Identity Manager
     short-name: Red Hat
     kind: issuers
@@ -189,7 +198,7 @@ entries:
     link: https://www.okta.com/
     logo: okta.svg
     docs: https://developer.okta.com/docs/guides/spiffe-jwt-client-auth/main/
-    description: Identity provider whose SPIFFE client authentication lets OAuth clients authenticate with JWT-SVIDs in place of a client secret.
+    description: Authenticates OAuth clients, including [AI agents](https://www.okta.com/blog/ai/authenticate-ai-agents-spiffe-okta/), with JWT-SVIDs instead of client secrets.
     accepts: [jwt]
 
   # Secrets managers
@@ -214,6 +223,14 @@ entries:
     logo: vsecm.png
     description: Kubernetes-native secrets manager that authenticates workloads with SVIDs.
     accepts: [x509]
+  - name: Warden
+    kind: secrets-managers
+    provenance: open-source
+    link: https://wardengateway.com
+    logo: warden.svg
+    docs: https://wardengateway.com/auth-methods/spiffe/
+    description: Gateway for AI agents and workloads that brokers their calls to cloud, SaaS and MCP APIs without handing them a credential. Its SPIFFE auth method authenticates them with X.509-SVIDs or JWT-SVIDs and grants roles by SPIFFE ID.
+    accepts: [x509, jwt]
   - name: HashiCorp Vault
     kind: secrets-managers
     provenance: commercial
