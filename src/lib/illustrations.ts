@@ -21,7 +21,7 @@ export async function illustrationGroups() {
       ["world/weather-station", "Remote weather station"],
       ["world/conveyor", "Software delivery conveyor"],
       ["world/satellite", "Satellite and ground station"],
-    ], "Workload identity in the physical world, from industrial equipment to software running at sea."),
+    ], "Illustrations of software identity across industry, science, and exploration."),
     group("Wind farm diagrams", [
       ["world/wind", "Wind data flow"],
       ["world/wind-mobile", "Wind data flow (vertical)"],
