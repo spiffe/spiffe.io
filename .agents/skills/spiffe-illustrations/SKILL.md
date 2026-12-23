@@ -21,6 +21,7 @@ below. Work from a copy; keep the original available for comparison.
 | Small concept | `home/concept-api.svg` | 240 × 160 |
 | Two parties | `home/services.svg` | 360 × 230 |
 | Labeled flow | `home/hero.svg` and `home/hero-mobile.svg` | 1200 × 420 and 350 × 510 |
+| Physical-world scene | `world/wind-farm.svg` and `world/sailboat.svg` | 360 × 240 |
 | Small icon | `spots/writing.svg` | 96 × 72 |
 
 ## Compose the scene
@@ -29,6 +30,27 @@ below. Work from a copy; keep the original available for comparison.
 - Check protocol claims against the relevant spec or implementation. Keep SPIFFE concepts distinct from SPIRE mechanics. Show a trust anchor when illustrating bootstrap. Reserve arrowheads for actual direction. Keep artifact issuance separate from application traffic.
 - For a card, omit text. The title sits beneath it. Start with a central silhouette occupying about three quarters of the width, with space around the edges. Tilt a secondary object by 5 to 9 degrees or offset its solid backing by 5 to 8 units. Add a short dotted path or a small cross only if it improves the composition.
 - For diagrams, name each actor once and label the exchange. Make a vertical composition for small displays if shrinking the wide version makes labels hard to read. Keep text upright and away from folds, arrowheads and paths.
+
+## Software in the physical world
+
+The nine illustrations in **A World of SPIFFE** are the canonical references
+for physical environments: `world/wind-farm.svg`, `world/warehouse.svg`,
+`world/observatory.svg`, `world/embedded-board.svg`, `world/sailboat.svg`,
+`world/robotic-arm.svg`, `world/weather-station.svg`, `world/conveyor.svg`
+and `world/satellite.svg`. Inspect the closest approved scene before extending
+this family. Reuse these assets verbatim; do not redraw, simplify or reinterpret
+them when placing them in a page or presentation.
+
+For a new scene, pair a recognizable physical silhouette with the software
+running on or beside it. Use a program window, terminal or service artifact to
+show the workload. Attach the identity tag to the software, not to the machinery.
+The scenes are illustrative scenarios, not claims about adopters.
+
+Match the approved collection's asymmetric geometry, pale flat backdrops,
+cyan and lime accents, negative space and 2.2-unit outlines on a 360 × 240
+canvas. Let the object supply the personality. Keep card art free of text.
+The four `world/wind*.svg` diagrams without the `wind-farm` name are separate
+labeled wide and vertical compositions; retain their existing dimensions.
 
 ## Draw the SVG
 

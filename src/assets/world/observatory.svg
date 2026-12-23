@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-labelledby="observatory-title observatory-desc" fill="none" stroke="#1f2a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <title id="observatory-title">Observatory software</title>
+  <desc id="observatory-desc">A telescope points into the night sky. A check mark in a connected window shows that the observation software has authenticated.</desc>
+  <path d="M22 180C-11 120 58 38 124 39C161 39 183 68 231 66C300 62 367 102 338 164C302 239 245 200 171 211Q52 228 22 180Z" fill="#e5f8fc" stroke="none"/>
+  <g id="observatory-sky">
+    <path d="M133 97C153 11 278-5 293 53"/>
+    <circle cx="221" cy="21" r="7" fill="#00beda" stroke="none"/>
+    <path d="M83 39Q84 48 92 49Q84 50 83 59Q82 50 74 49Q82 48 83 39ZM217 61Q218 68 224 69Q218 70 217 77Q216 70 210 69Q216 68 217 61ZM226 130Q227 137 233 138Q227 139 226 146Q225 139 219 138Q225 137 226 130Z" fill="white"/>
+  </g>
+  <g id="observatory-program" transform="translate(289 82) rotate(-11)">
+    <rect x="-48" y="-29" width="84" height="69" rx="8" stroke="none" fill="#00beda"/>
+    <rect x="-42" y="-35" width="84" height="69" rx="8" fill="white"/>
+    <path d="M-42-16H42"/>
+    <g fill="#00beda" stroke="none">
+      <circle cx="-30" cy="-25" r="3"/>
+      <circle cx="-20" cy="-25" r="3"/>
+      <circle cx="-10" cy="-25" r="3"/>
+    </g>
+    <circle cy="9" r="16" fill="#beda00" stroke="none"/>
+    <path d="M-7 8L-1 14L9 3M44-46L51-57M54-38L67-46M58-28L69-30" stroke-width="3"/>
+    <circle cx="30" cy="26" r="3.5"/>
+  </g>
+  <path d="M324 102C379 171 268 172 292 143C308 124 335 167 281 172C242 176 223 152 161 168"/>
+  <g id="observatory-dome" fill="white">
+    <path d="M55 153C55 70 167 59 168 153Z"/>
+    <path d="M86 150C84 112 107 86 121 87"/>
+    <path d="M108 149C108 84 151 76 163 148Z" fill="#1f2a2e"/>
+    <g transform="translate(135 123) rotate(-30)">
+      <path d="M-29-10H0V10H-37Q-33-1-29-10Z"/>
+      <path d="M0-17H61V17H0C-10 17-10-17 0-17Z"/>
+      <path d="M-3 14Q6 10 57 10L61 16H0Z" fill="#e5f8fc" stroke="none"/>
+      <ellipse cx="61" rx="9" ry="17" fill="#beda00"/>
+    </g>
+    <path d="M57 156H165L167 202H55Z"/>
+    <path d="M49 151Q49 147 53 147Q112 140 169 147Q173 147 173 151V158Q173 163 169 162Q110 156 53 162Q49 163 49 158Z"/>
+    <path d="M57 166V161Q109 156 165 161Q107 158 57 166Z" stroke="none" fill="#1f2a2e"/>
+    <path d="M99 185V174A4.5 4.5 0 0 1 108 174V185ZM121 185V174A4.5 4.5 0 0 1 130 174V185ZM143 185V174A4.5 4.5 0 0 1 152 174V185Z" fill="#00beda" stroke-width="1.7"/>
+  </g>
+  <g id="observatory-peaks">
+    <path d="M18 215L37 194Q42 188 61 196L76 189Q81 187 87 191L117 208L68 222Q37 207 18 215Z" fill="#00beda" stroke="none"/>
+    <path d="M18 215L37 194Q42 188 61 196L76 189Q81 187 87 191L117 208M52 201L61 196"/>
+    <path d="M182 204L229 178Q234 174 239 178L271 201L287 196Q292 194 298 199L343 225" fill="white"/>
+    <path d="M193 204L216 195L220 202L234 193L250 209L253 201L275 215L284 209L333 225H231Z" fill="#00beda" stroke="none"/>
+    <path d="M271 201L277 205M69 222Q113 198 132 203Q177 186 185 193L231 225" fill="white"/>
+    <path d="M130 220L140 214Q151 202 158 206L168 217L178 212L192 222"/>
+  </g>
+</svg>

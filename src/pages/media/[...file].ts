@@ -5,7 +5,7 @@ import { readFileSync } from "node:fs";
 import Issuance from "../../components/home/IssuanceDiagram.astro";
 import { illustrationGroups } from "../../lib/illustrations";
 
-const sources = import.meta.glob<string>(["../../assets/{home,spots,blog}/*.svg", "../../assets/conversation.svg"], {
+const sources = import.meta.glob<string>(["../../assets/{home,spots,blog,world}/*.svg", "../../assets/conversation.svg"], {
   eager: true, query: "?raw", import: "default",
 });
 
@@ -26,7 +26,13 @@ function standalone(svg: string, label: string) {
     "hp-flow-note": `font-size="${box[1] === "400" ? 15 : 16}" fill="#566366"`,
   };
   return svg.trim()
-    .replace("<svg ", `<svg width="${box[1]}" height="${box[2]}" font-family="Geist Sans, Arial, sans-serif" `)
+    .replace(/<svg\b[^>]*>/, (root) => {
+      const defaults = { width: box[1], height: box[2], "font-family": "Arial, sans-serif" };
+      const missing = Object.entries(defaults)
+        .filter(([name]) => !new RegExp(`\\s${name}\\s*=`).test(root))
+        .map(([name, value]) => ` ${name}="${value}"`).join("");
+      return root.replace(/>$/, missing + ">");
+    })
     .replace(/class="([^"]+)"/g, (attribute, name) => labels[name] ?? attribute);
 }
 
@@ -44,7 +50,8 @@ export async function getStaticPaths() {
     for (const { path, label } of items) {
       const svg = art[path] ?? sources[`../../assets/${path}`];
       if (!svg) throw new Error(`Missing illustration: ${path}`);
-      files[`assets/${path}`] = standalone(svg, label);
+      // The world collection contains approved, standalone download originals.
+      files[`assets/${path}`] = path.startsWith("world/") ? svg : standalone(svg, label);
     }
   }
   return [
