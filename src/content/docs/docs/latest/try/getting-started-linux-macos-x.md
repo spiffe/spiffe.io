@@ -13,8 +13,10 @@ register it with SPIRE, then check that its certificate contains the SPIFFE ID
 you assigned to it.
 
 Use a test machine without another SPIRE installation running. The example
-configuration is for local use. In particular, the Linux archive enables
+configuration is for local use. The Linux archive enables
 insecure bootstrap so the agent can connect without a preconfigured trust bundle.
+On macOS, the example server uses a test upstream CA whose private key is
+included in the SPIRE repository.
 
 ## Prerequisites
 
@@ -87,8 +89,9 @@ again after a few seconds. Check `server.log` if the server doesn't start.
 
 ## Creating a join token to attest the agent to the server
 
-A join token lets an agent authenticate to the server once. Generate a token
-and save its value to a file in the private directory:
+SPIRE supports several [node attestation methods](/docs/latest/deploying/registering/#1-defining-the-spiffe-id-of-the-agent).
+This example uses a join token that lets the agent authenticate to the server
+once. Generate a token and save it in the private directory:
 
 ```sh
 bin/spire-server token generate -spiffeID spiffe://example.org/myagent |
@@ -164,7 +167,7 @@ exported private key and the local datastore.
 ```sh
 kill "$agent_pid" "$server_pid"
 wait "$agent_pid" "$server_pid"
-cd "$HOME" && rm -r "$demo_dir"
+cd "$HOME" && rm -rf "$demo_dir"
 ```
 
 ## Next steps
