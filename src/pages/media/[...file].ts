@@ -48,6 +48,7 @@ export async function getStaticPaths() {
     }
   }
   return [
+    { params: { file: "LICENSE.txt" }, props: { content: files.LICENSE } },
     ...Object.entries(files).map(([file, content]) => ({
       params: { file }, props: { content },
     })),

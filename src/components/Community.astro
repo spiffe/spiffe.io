@@ -6,7 +6,6 @@ import Development from "../assets/spots/development.svg";
 import Writing from "../assets/spots/writing.svg";
 import Platforms from "../assets/home/platforms.svg";
 import Talks from "../assets/spots/talks.svg";
-import MediaLibrary from "./MediaLibrary.astro";
 import "../styles/homepage.css";
 const spireRef = latestSpireRelease().tag_name || "main";
 ---
@@ -26,7 +25,7 @@ const spireRef = latestSpireRelease().tag_name || "main";
     </section>
 
     <nav class="connections" aria-label="Community resources">
-      <a href="#spiffe-and-spire-branding-media-library">Media library ↓</a>
+      <a id="spiffe-and-spire-branding-media-library" href="/media/">Media library ↗</a>
       <a href="https://www.linkedin.com/company/spiffe-secure-production-identity-framework-for-everyone">LinkedIn ↗</a>
     </nav>
 
@@ -87,8 +86,7 @@ const spireRef = latestSpireRelease().tag_name || "main";
       </div>
     </section>
 
-    <MediaLibrary />
-  </div>
+    </div>
 </div>
 <style>
   @layer site {

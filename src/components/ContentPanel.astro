@@ -2,7 +2,7 @@
 import ContentPanel from "@astrojs/starlight/components/ContentPanel.astro";
 const path = Astro.url.pathname;
 const isBlog = path.startsWith("/blog/");
-const landing = path === "/blog/" || path === "/docs/latest/spiffe-about/get-involved/";
+const landing = path === "/media/" || path === "/blog/" || path === "/docs/latest/spiffe-about/get-involved/";
 ---
 
 {path === "/" || landing ? (
