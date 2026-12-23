@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+  <g fill="white" stroke="#1f2a2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M90 62Q176 2 270 65M90 135Q181 201 270 135" stroke="#006575" stroke-dasharray="1 6" fill="none"/>
+    <path d="M142 86h76m-8-7 8 7-8 7" fill="none" stroke="#00beda" stroke-width="3"/>
+    <path d="M218 114h-76m8-7-8 7 8 7" fill="none" stroke="#1f2a2e" stroke-width="2.3"/>
+    <defs><g id="rack">
+      <path d="M62 60l55-16 30 12v88l-54 17-31-13Z"/>
+      <path d="M62 60l31 13v88l-31-13Z" fill="currentColor"/>
+      <path d="M93 73l54-17"/>
+      <g id="drive" transform="matrix(1 -.3 0 1 100 79)">
+        <rect width="40" height="14" rx="3" fill="#f1f5f5"/>
+        <path d="M6 7h13"/><circle cx="32" cy="7" r="3" fill="currentColor" stroke="none"/>
+      </g>
+      <use href="#drive" y="22"/><use href="#drive" y="44"/>
+      <path d="M70 126v13m6-10v13m6-10v12"/>
+    </g>
+    </defs><use href="#rack" color="#00beda"/>
+    <use href="#rack" transform="translate(360) scale(-1 1)" color="#beda00"/>
+    <path d="M176 15v21m-10-11h20M317 139v15m-7-8h14"/>
+    <circle cx="58" cy="40" r="5" fill="#beda00"/><circle cx="171" cy="165" r="4.5" fill="#00beda"/>
+  </g>
+</svg>

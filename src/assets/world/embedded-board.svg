@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke="#1f2a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img">
+  <title>Embedded software</title>
+  <desc>A code window with an identity tag floats over the processor on a circuit board.</desc>
+  <path fill="#f3f7cc" stroke="none" d="M18 130C18 78 81 61 132 66S219 17 298 47C361 71 345 152 305 187S198 201 144 198C86 195 14 205 18 130Z"/>
+  <g id="embedded-board">
+    <path fill="#00beda" stroke="none" d="M41 141L43 129L211 99L276 169L275 179Q274 184 267 186L117 224Q109 226 103 219L44 150Q40 146 41 141Z"/>
+    <path fill="white" d="M46 138Q38 128 51 125L194 92Q200 91 205 96L273 160Q282 169 269 172L119 211Q110 213 104 206Z"/>
+    <g fill="#1f2a2e" stroke="none">
+      <ellipse cx="62" cy="134" rx="6" ry="4.5"/>
+      <ellipse cx="116" cy="196" rx="6" ry="4.5"/>
+      <ellipse cx="256" cy="162" rx="6" ry="4.5"/>
+    </g>
+    <path d="M74 144L112 177L125 174L143 195L175 187M83 155L115 147L130 164M171 188L183 185L187 179L215 172M198 114L225 147L243 143L229 125"/>
+    <circle cx="86" cy="154" r="4.5" fill="#beda00"/>
+    <ellipse cx="109" cy="175" rx="8" ry="6" fill="#00beda"/>
+    <ellipse cx="114" cy="182" rx="8" ry="6" fill="#e5f8fc"/>
+    <ellipse cx="243" cy="143" rx="6" ry="4.5" fill="#00beda"/>
+    <path fill="#e5f8fc" d="M80 126L105 120L116 132V140L91 146L80 134Z"/>
+    <path fill="#beda00" d="M80 126L105 120L116 132L91 138Z"/>
+    <path d="M91 138V146"/>
+    <path fill="#beda00" d="M200 124L207 122L218 135L212 137ZM216 169L237 164L241 169L219 175Z"/>
+    <path fill="#e5f8fc" d="M221 120L228 118L239 130L232 132Z"/>
+    <g id="embedded-processor" transform="matrix(1 -.23 .68 .82 140 144)">
+      <path stroke-width="3" d="M9 -5V43M19 -5V43M29 -5V43M39 -5V43M-6 8H54M-6 19H54M-6 30H54"/>
+      <rect x="-4" y="6" width="48" height="37" rx="2" fill="#00beda"/>
+      <rect width="48" height="37" rx="2" fill="white"/>
+      <path fill="#beda00" stroke="none" d="M4 4H44V33H4Z"/>
+    </g>
+  </g>
+  <path d="M82 28L93 39M67 40L83 48M64 59L79 60" stroke-width="3"/>
+  <g id="embedded-code" transform="translate(97 39) rotate(-10)">
+    <rect x="-6" y="8" width="154" height="94" rx="10" fill="#00beda" stroke="none"/>
+    <rect width="154" height="94" rx="10" fill="white"/>
+    <path d="M0 25H154"/>
+    <g fill="#00beda" stroke="none">
+      <circle cx="16" cy="13" r="3.7"/>
+      <circle cx="29" cy="13" r="3.7"/>
+      <circle cx="42" cy="13" r="3.7"/>
+    </g>
+    <path d="M30 45L18 56L30 67M46 43L38 69M54 45L66 56L54 67" stroke-width="3.1"/>
+    <path d="M85 48H131M85 65H115" stroke="#00beda" stroke-width="7.5"/>
+    <circle cx="141" cy="80" r="4.5"/>
+  </g>
+  <g id="embedded-tag" transform="translate(302 93) rotate(55)">
+    <path fill="#beda00" stroke="none" d="M5 4H52Q58 4 58 10V40Q58 45 52 45H5Q1 45 -1 42L-10 28Q-12 25 -10 22L-1 7Q1 4 5 4Z"/>
+    <path fill="white" d="M8 0H56Q62 0 62 6V35Q62 41 56 41H8Q4 41 2 38L-7 24Q-9 21 -7 17L2 3Q4 0 8 0Z"/>
+    <circle cx="5" cy="20.5" r="4" fill="#f3f7cc"/>
+  </g>
+  <path d="M250 93C291 33 343 92 308 112C303 98 291 95 288 109"/>
+</svg>
