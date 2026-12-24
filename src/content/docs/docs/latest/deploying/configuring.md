@@ -381,8 +381,33 @@ SPIRE supports publishing trust bundles to various destinations:
 
 * **GCP Cloud Storage**: Publishes the trust bundle to a Google Cloud Storage bucket, making it accessible to workloads that can read from GCS. This is managed by enabling and configuring the `gcp_cloudstorage` BundlePublisher plugin for the [SPIRE Server](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_bundlepublisher_gcp_cloudstorage.md).
 
+* **Azure Blob Storage**: Publishes the trust bundle to an Azure Blob Storage container, making it accessible to workloads that can read from Azure Storage. This is managed by enabling and configuring the `azure_blob` BundlePublisher plugin for the [SPIRE Server](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_bundlepublisher_azure_blob.md).
+
+For example, the following `server.conf` snippet publishes the trust bundle in SPIFFE format to the `spire-bundle` ConfigMap in the `spire` namespace of the cluster the server runs in:
+
+```hcl
+plugins {
+    BundlePublisher "k8s_configmap" {
+        plugin_data {
+            clusters = {
+                "local" = {
+                    configmap_name = "spire-bundle"
+                    configmap_key = "bundle.spiffe"
+                    namespace = "spire"
+                    format = "spiffe"
+                }
+            }
+        }
+    }
+}
+```
+
+:::caution[Notifier plugins are deprecated]
+Earlier versions of SPIRE published the trust bundle with Notifier plugins. The `k8sbundle` and `gcs_bundle` Notifier plugins are deprecated: migrate to the `k8s_configmap` and `gcp_cloudstorage` BundlePublisher plugins.
+:::
+
 :::note
-Trust bundles can be published in different formats (SPIFFE, JWKS, or PEM) depending on the requirements of the consuming system. Refer to the individual plugin documentation for supported formats.
+Trust bundles can be published in different formats (SPIFFE, JWKS, OIDC JWKS, or PEM) depending on the requirements of the consuming system. Refer to the individual plugin documentation for supported formats.
 :::
 
 # Export Metrics for Monitoring
