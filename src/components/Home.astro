@@ -3,6 +3,7 @@ import Illustration from './home/Illustration.astro';
 import Adopters from './home/Adopters.astro';
 import Ecosystem from './home/Ecosystem.astro';
 import Issuance from './home/Issuance.astro';
+import PostQuantum from './home/PostQuantum.astro';
 import { latestSpireRelease } from '../../scripts/markdown.mjs';
 import Video from '../assets/spots/video.svg';
 import ConversationSmall from '../assets/spots/conversation-small.svg';
@@ -13,7 +14,11 @@ const release = latestSpireRelease();
 const concepts = '/docs/latest/spiffe-about/spiffe-concepts/';
 // Optional project announcement, retained from the current upstream homepage.
 type Announcement = { lead: string; text: string; link: { href: string; label: string }; suffix?: string };
-const announcement = null as Announcement | null;
+const announcement: Announcement | null = {
+  lead: 'Post-quantum cryptography in SPIRE.',
+  text: '',
+  link: { href: '/docs/latest/planning/post-quantum/', label: 'Plan your migration <span aria-hidden="true">→</span>' },
+};
 ---
 <div class="homepage not-content" data-pagefind-body>
   {announcement && <aside class="hp-announcement"><strong>{announcement.lead}</strong> {announcement.text} <a href={announcement.link.href} set:html={announcement.link.label} /> {announcement.suffix && <Fragment set:html={announcement.suffix} />}</aside>}
@@ -54,6 +59,7 @@ const announcement = null as Announcement | null;
   </section>
 
   <Issuance />
+  <PostQuantum />
 
   <section class="hp-applications hp-wrap hp-section" aria-labelledby="applications-heading">
     <div class="hp-section-heading"><div><p class="hp-eyebrow">Applications</p><h2 id="applications-heading">Workload authentication</h2></div><p>Workloads, including AI agents, can use SPIFFE credentials to authenticate to other software.</p></div>
