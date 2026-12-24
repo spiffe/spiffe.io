@@ -1,34 +1,101 @@
 ---
+import type { ImageMetadata } from "astro";
 import { getPosts } from "../data/blog";
-import BlogTags from "./BlogTags.astro";
 import { readingTime } from "../lib/content";
-const posts = (await getPosts()).map((entry) => ({
-  ...entry,
-  minutes: readingTime(entry),
-}));
+import fallback from "../assets/conversation.svg";
+import "../styles/homepage.css";
+
+// Optional card illustrations match the post's path under blog/.
+const covers = import.meta.glob<ImageMetadata>("../assets/blog/*.svg", {
+  eager: true, import: "default",
+});
+const posts = await getPosts();
+const format = new Intl.DateTimeFormat("en-US", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+});
 ---
 
-{posts.map(({ id, data: post, minutes }) => (
-  <article class="blog-row">
-    <h2>
-      <a href={`/${id}/`}>{post.title}</a>
-    </h2>
-    <p class="post-meta">
-      {post.author && `By ${post.author} · `}
-      <time datetime={post.date!.toISOString()}>
-        {post.date!.toLocaleDateString("en-US", {
-          year: "numeric",
-          month: "long",
-          day: "numeric",
-          timeZone: "UTC",
-        })}
-      </time>{" "}
-      · {minutes} min read
-    </p>
-    <p>{post.description}</p>
-    <BlogTags tags={post.tags} />
-    <a class="read-more" href={`/${id}/`}>
-      Read more →
-    </a>
-  </article>
-))}
+<div class="homepage not-content journal">
+  <div class="hp-wrap">
+    <div class="masthead">
+      <h1>SPIFFE <span>blog.</span></h1>
+      <div class="hp-actions">
+        <a class="hp-text-link" href="https://github.com/spiffe/spiffe.io/blob/master/README.md#writing-for-the-blog">Write a post <span aria-hidden="true">↗</span></a>
+        <a class="hp-text-link feed" href="/blog/index.xml">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="3" cy="15" r="1" fill="currentColor"/><path d="M2 8a8 8 0 0 1 8 8M2 2a14 14 0 0 1 14 14"/>
+          </svg>RSS
+        </a>
+      </div>
+    </div>
+    <div class="posts">
+      {posts.map((entry, index) => {
+        const { id, data } = entry;
+        const art = covers[`../assets/${id}.svg`] ?? data.image ?? fallback;
+        return (
+          <article>
+            <img src={art.src} alt="" width={art.width} height={art.height} loading={index < 2 ? "eager" : "lazy"} />
+            <div class="copy">
+              <p class="details">
+                <time datetime={data.date!.toISOString()}>{format.format(data.date)}</time>
+                <span>{readingTime(entry)} min read</span>
+              </p>
+              <h2><a href={`/${id}/`}>{data.title.replaceAll(" - ", "\u00a0- ")}</a></h2>
+              {data.description && <p class="summary">{data.description}</p>}
+              <div class="byline">
+                <span>{data.author}</span>
+                <span aria-hidden="true">↗</span>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</div>
+
+<style>
+  @layer site {
+    .masthead { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-block: 52px 44px; }
+    .masthead .hp-actions { margin: 0; }
+    .feed { display: inline-flex; align-items: center; gap: 8px; }
+    .posts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 24px; }
+    .posts article {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--hp-line);
+      border-radius: 16px;
+      --inset: clamp(20px, 2vw, 26px);
+    }
+    .posts img {
+      width: 100%;
+      height: clamp(166px, 14vw, 196px);
+      padding: 8px;
+      object-fit: contain;
+      background: #e5f8fc;
+      border-radius: 15px 15px 0 0;
+    }
+    article:nth-child(4n + 2) img { background: #f3f7cc; }
+    article:nth-child(4n + 3) img { background: #f1f5f5; }
+    article:nth-child(4n) img { background: #eaf7ee; }
+    .copy { flex: 1; display: flex; flex-direction: column; padding: var(--inset); }
+    .copy .details { display: flex; align-items: center; color: var(--hp-muted); font-size: 13px; gap: 10px; }
+    .details span::before { content: "·"; margin-right: 10px; }
+    .copy h2 { text-wrap: pretty; font-size: clamp(21px, 1.8vw, 25px); line-height: 1.2; margin-block: 10px; letter-spacing: -.035em; }
+    .copy .summary { color: var(--hp-muted); font-size: 15px; line-height: 1.55; }
+    .byline { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: auto; padding-top: 22px; font-size: 14px; font-weight: 520; }
+    .byline span:last-child { color: var(--hp-link); font-size: 22px; line-height: 1; }
+    .copy a::after { position: absolute; content: ""; inset: 0; border-radius: 16px; }
+    article:is(:hover, :focus-within) { border-color: var(--hp-link); }
+    article:hover h2 { color: var(--hp-link); }
+    @media (max-width: 1000px) {
+      .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    }
+    @media (max-width: 660px) {
+      .masthead { padding-block: 32px 28px; }
+      .posts { grid-template-columns: 1fr; }
+      .copy h2 { font-size: 23px; }
+    }
+  }
+</style>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke="#1f2a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img">
+  <title>Remote weather station</title>
+  <desc>A weather station stands on a mountain. A thread leads to an identity tag on the software that reports its measurements.</desc>
+  <path fill="#e5f8fc" stroke="none" d="M19 119C11 80 50 52 103 57C175 66 187 49 229 36C297 14 340 76 313 134S253 211 192 202C134 193 119 170 68 170Q24 168 19 119Z"/>
+  <g id="weather-instruments">
+    <path d="M103 135C126 133 138 156 165 150C205 141 185 112 171 126C153 145 181 190 251 175"/>
+    <path fill="white" d="M63 115V133Q63 137 67 137H101V132H68V115ZM101 118H131Q136 118 136 113V83H131V113H101Z"/>
+    <path fill="white" d="M98 174V110Q98 108 100 108H105Q107 108 107 110V174Z"/>
+    <path fill="white" d="M87 187L91 165Q91 163 94 163H111Q114 163 114 165L118 187Z"/>
+    <g fill="white">
+      <path d="M49 92V118H81V92Z" fill="#e5f8fc"/>
+      <path d="M44 95Q45 85 52 85Q65 83 79 85Q85 86 86 95Q65 93 44 95Z"/>
+      <path d="M44 104Q45 96 52 95Q65 93 79 95Q85 96 86 104Q65 102 44 104Z"/>
+      <path d="M44 113Q45 105 52 104Q65 102 79 104Q85 105 86 113Q65 111 44 113Z"/>
+      <path d="M44 122Q45 114 52 113Q65 111 79 113Q85 114 86 122Q65 120 44 122Z"/>
+    </g>
+    <g stroke-width="3">
+      <path d="M78 26L145 29M103 70L105 19M104 70H161M133 69L125 64"/>
+    </g>
+    <path fill="#beda00" d="M48 13L74 14L86 27L73 39L46 38L56 26ZM138 19L156 29L137 39L141 29Z"/>
+    <circle cx="125" cy="64" r="8.5" fill="white"/>
+    <path d="M118 69H133"/>
+    <circle cx="103" cy="70" r="11.5" fill="white"/>
+    <circle cx="164" cy="70" r="11.5" fill="white"/>
+    <path fill="#1f2a2e" d="M131 69H136V84H131Z"/>
+    <rect x="128.5" y="81" width="10" height="5" rx="2" fill="#1f2a2e"/>
+  </g>
+  <g id="weather-ridge">
+    <path fill="white" d="M31 202L43 185Q45 182 51 183L62 171Q65 169 68 171L84 188ZM173 215L209 201Q213 200 217 202L264 224L284 217Q287 216 291 218L319 227"/>
+    <path fill="#00beda" stroke="none" d="M179 215L211 212L225 219L234 215L264 224L286 217L319 227H201Z"/>
+    <path fill="#beda00" stroke="none" d="M14 206Q87 174 132 178Q144 178 150 188L161 204Q171 203 179 208L209 227H176L158 218L144 217L132 203L114 209L96 205L79 215L69 215L54 223Q18 220 14 206Z"/>
+    <path d="M14 206Q87 174 132 178Q144 178 150 188L161 204Q171 203 179 208L209 227M54 223L69 215L79 215L96 205L114 209L132 203L144 217L158 218L176 227M108 226L121 217Q124 215 126 217L135 226"/>
+  </g>
+  <g id="weather-report" transform="translate(199 61) rotate(-8)">
+    <rect x="-6" y="7" width="115" height="91" rx="9" fill="#00beda" stroke="none"/>
+    <rect width="115" height="91" rx="9" fill="white"/>
+    <path d="M0 23H115"/>
+    <g fill="#00beda" stroke="none">
+      <circle cx="14" cy="12" r="3.7"/>
+      <circle cx="27" cy="12" r="3.7"/>
+      <circle cx="40" cy="12" r="3.7"/>
+    </g>
+    <g stroke="#beda00" stroke-width="7" stroke-linecap="butt">
+      <path d="M31 79V71M47 79V68M63 79V62M79 79V57M95 79V49"/>
+    </g>
+    <path stroke="#00beda" stroke-width="4" d="M15 66L26 55C36 46 40 73 53 56S67 42 74 49Q79 53 85 48L99 36"/>
+    <circle cx="103" cy="83" r="3.5"/>
+  </g>
+  <g id="weather-tag" transform="translate(249 156) rotate(13)">
+    <path fill="#beda00" stroke="none" d="M1 6H38Q41 6 44 9L52 17Q55 20 52 23L44 32Q41 35 38 35H1Q-4 35 -4 30V11Q-4 6 1 6Z"/>
+    <path fill="white" d="M5 0H42Q46 0 49 3L57 11Q61 15 57 19L49 27Q46 30 42 30H5Q0 30 0 25V5Q0 0 5 0Z"/>
+    <circle cx="49" cy="15" r="3.6" fill="#beda00"/>
+  </g>
+  <path d="M313 129Q337 160 293 182"/>
+  <path d="M306 31L310 18M319 35L329 23M331 43L342 38" stroke-width="3"/>
+</svg>

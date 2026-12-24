@@ -1,0 +1,26 @@
+<svg class="illus" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" role="img" aria-labelledby="agility-title agility-desc">
+  <title id="agility-title">One SPIFFE ID, evolving credential signatures</title>
+  <desc id="agility-desc">The same SPIFFE ID, spiffe://example.org/orders, connects to an ECDSA-signed credential and a later ML-DSA-signed credential. The signing algorithm changes; the workload identity stays the same.</desc>
+  <path d="M32 154C18 101 65 76 133 87S267 53 351 100S425 214 345 252S67 263 32 154Z" fill="#e5f8fc"/>
+  <path d="M78 260Q221 274 362 256" fill="none" stroke="#beda00" stroke-width="3" stroke-linecap="round"/>
+  <path d="M220 73V101M119 126V101H321V126" fill="none" stroke="#006575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="40" y="20" width="368" height="56" rx="9" fill="#beda00"/>
+  <rect x="34" y="14" width="368" height="56" rx="9" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
+  <text x="218" y="49" text-anchor="middle" fill="#1f2a2e" font-family="var(--sl-font-mono),monospace" font-size="17">spiffe://example.org/orders</text>
+  <g transform="translate(119 185) rotate(-6)">
+    <path d="M-55-54H31L54-31V69H-55Z" fill="#cddce0"/>
+    <path d="M-61-60H25L48-37V63H-61Z" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
+    <path d="M25-60V-37H48M-42-33H4M-42-19H17" fill="none" stroke="#1f2a2e" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M-42 2H-9" stroke="#00beda" stroke-width="5" stroke-linecap="round"/>
+    <text x="-7" y="43" text-anchor="middle" fill="#1f2a2e" font-size="18">ECDSA</text>
+  </g>
+  <path d="M188 188H245M235 179L246 188L235 197" fill="none" stroke="#006575" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(321 185) rotate(5)">
+    <path d="M-55-54H31L54-31V69H-55Z" fill="#00beda"/>
+    <path d="M-61-60H25L48-37V63H-61Z" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
+    <path d="M25-60V-37H48M-42-33H4M-42-19H17" fill="none" stroke="#1f2a2e" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M-42 2H-9" stroke="#beda00" stroke-width="5" stroke-linecap="round"/>
+    <text x="-7" y="43" text-anchor="middle" fill="#1f2a2e" font-size="18">ML-DSA</text>
+  </g>
+  <text x="220" y="294" text-anchor="middle" fill="#566366" font-size="15">Evolving signatures. Same workload identity.</text>
+</svg>
