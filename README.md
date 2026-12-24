@@ -172,3 +172,5 @@ which build drafts) and open
 (title, description, canonical URL, Open Graph and Twitter Card tags) and the
 [RSS feed](https://spiffe.io/blog/index.xml) are generated automatically; you
 don't need to add them by hand.
+
+<!-- Temporary test of Netlify preview permissions. -->
