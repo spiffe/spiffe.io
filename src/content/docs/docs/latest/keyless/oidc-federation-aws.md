@@ -290,7 +290,7 @@ To allow the workload from outside AWS to access AWS S3, add the workload's SPIF
 
 4. Click the **Trust relationships** tab near the middle of the page and then click **Edit trust relationship**.
 
-5. In the role’s trust policy, add the following condition to `StringEquals`. It limits access to the SPIFFE ID you registered in [SPIRE from scratch on Kubernetes](/docs/latest/try/getting-started-k8s/):
+5. In the role's trust policy, add the following condition to `StringEquals`. It limits access to the SPIFFE ID you registered in [SPIRE from scratch on Kubernetes](/docs/latest/try/getting-started-k8s/):
 
    ```json
    "MY_DISCOVERY_DOMAIN:sub": "spiffe://example.org/ns/default/sa/default"

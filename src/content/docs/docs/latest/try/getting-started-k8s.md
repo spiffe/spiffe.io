@@ -11,6 +11,9 @@ scarf: medium-interest
 :::tip[Installing SPIRE on Kubernetes?]
 Use the [Helm quickstart](/docs/latest/spire-helm-charts-hardened-about/installation/#quick-start) for a test cluster.
 For production, follow the [production deployment instructions](/docs/latest/spire-helm-charts-hardened-about/installation/#production-deployment).
+
+The Envoy X.509, AWS OIDC, and Vault OIDC tutorials use the individual manifests
+below. Follow this page when setting up their prerequisites.
 :::
 
 This tutorial uses individual manifests so you can see how the SPIRE Server
