@@ -38,8 +38,8 @@ entries:
     guides:
       - title: SPIRE overview
         link: /docs/latest/spire-about/
-      - title: Quickstart for Kubernetes
-        link: /docs/latest/try/getting-started-k8s/
+      - title: Helm quickstart for Kubernetes
+        link: /docs/latest/spire-helm-charts-hardened-about/installation/#quick-start
     description: The SPIFFE Runtime Environment, the reference implementation of SPIFFE.
     issues: [x509, jwt, wit, workload-api, sds, bundle-endpoint, federation, oidc-discovery, attestation, upstream-ca, kubernetes, vm, serverless]
   - name: Aembit
