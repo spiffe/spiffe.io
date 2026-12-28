@@ -80,7 +80,7 @@ export default defineConfig({
         },
       ],
       expressiveCode: false,
-      favicon: "/favicon.ico",
+      favicon: "/img/logos/spiffe/icon/color/spiffe-icon-color.svg",
       customCss: [
         "./src/styles/fonts.css",
         "./src/styles/site.css",
@@ -106,6 +106,14 @@ export default defineConfig({
         ThemeSelect: "./src/components/Empty.astro",
       },
       head: [
+        {
+          tag: "link",
+          attrs: { rel: "icon", type: "image/x-icon", sizes: "16x16 32x32 48x48", href: "/favicon.ico" },
+        },
+        {
+          tag: "link",
+          attrs: { rel: "apple-touch-icon", sizes: "180x180", href: "/apple-touch-icon.png" },
+        },
         {
           tag: "link",
           attrs: {

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="350" viewBox="0 0 1240 350" stroke-linejoin="round" stroke-linecap="round" role="img">
+<title>From a wind turbine to the cloud</title>
+<desc>The turbine monitor submits readings to a service in Kubernetes. A forecasting job on a virtual machine can request readings from that service.</desc>
+
+<g id="monitor" transform="translate(154 145)"><path d="M-126 29 C-149 -42 -73 -98 -6 -94 C79 -91 133 -48 115 14 C92 90 -105 114 -126 29Z" fill="#e5f8fc"/><ellipse cx="-82" cy="-46" rx="24" ry="24" fill="#f3f7cc"/>
+<g transform="translate(22 -89) scale(0.83)"><path d="M31 1H60C77 1 78 -17 69 -17Q62 -17 62 -10M7 10H81C96 10 97 -2 92 -5M33 19H60C76 19 70 37 62 32" fill="none" stroke="#00beda" stroke-width="2.6"/></g>
+
+<g transform="translate(50 -22) scale(0.49)"><path d="M-3 6 L-7 117 Q1 115 8 119 L3 6Z" fill="#ffffff" stroke="#1f2a2e" stroke-width="2"/><path d="M1 15L5 115L1 114Z" fill="#00beda"/>
+<g transform="translate(0 0)"><path d="M-4 -5 Q-8 -25 -4 -45 Q-1 -68 2 -72 Q4 -73 5 -68 Q10 -38 7 -27 L3 -5Z" fill="#ffffff" stroke="#1f2a2e" stroke-width="1.8"/><path d="M2 -64 Q8 -35 4 -26 L2 -19Z" fill="#e5f8fc"/></g>
+
+<g transform="translate(0 0) rotate(120)"><path d="M-4 -5 Q-8 -25 -4 -45 Q-1 -68 2 -72 Q4 -73 5 -68 Q10 -38 7 -27 L3 -5Z" fill="#ffffff" stroke="#1f2a2e" stroke-width="1.8"/><path d="M2 -64 Q8 -35 4 -26 L2 -19Z" fill="#e5f8fc"/></g>
+
+<g transform="translate(0 0) rotate(240)"><path d="M-4 -5 Q-8 -25 -4 -45 Q-1 -68 2 -72 Q4 -73 5 -68 Q10 -38 7 -27 L3 -5Z" fill="#ffffff" stroke="#1f2a2e" stroke-width="1.8"/><path d="M2 -64 Q8 -35 4 -26 L2 -19Z" fill="#e5f8fc"/></g>
+<ellipse cx="0" cy="0" rx="10" ry="10" fill="#ffffff" stroke="#1f2a2e" stroke-width="2"/><ellipse cx="0" cy="0" rx="5" ry="5" fill="#00beda"/></g>
+<path d="M-38 46Q57 10 110 51Q103 71 82 70Z" fill="#ffffff" stroke="#1f2a2e" stroke-width="2"/>
+<g transform="translate(-43 -45)"><path d="M-3 6 L-7 117 Q1 115 8 119 L3 6Z" fill="#ffffff" stroke="#1f2a2e" stroke-width="2"/><path d="M1 15L5 115L1 114Z" fill="#00beda"/>
+<g transform="translate(0 0) rotate(-13)"><path d="M-4 -5 Q-8 -25 -4 -45 Q-1 -68 2 -72 Q4 -73 5 -68 Q10 -38 7 -27 L3 -5Z" fill="#ffffff" stroke="#1f2a2e" stroke-width="1.8"/><path d="M2 -64 Q8 -35 4 -26 L2 -19Z" fill="#e5f8fc"/></g>
+
+<g transform="translate(0 0) rotate(107)"><path d="M-4 -5 Q-8 -25 -4 -45 Q-1 -68 2 -72 Q4 -73 5 -68 Q10 -38 7 -27 L3 -5Z" fill="#ffffff" stroke="#1f2a2e" stroke-width="1.8"/><path d="M2 -64 Q8 -35 4 -26 L2 -19Z" fill="#e5f8fc"/></g>
+
+<g transform="translate(0 0) rotate(227)"><path d="M-4 -5 Q-8 -25 -4 -45 Q-1 -68 2 -72 Q4 -73 5 -68 Q10 -38 7 -27 L3 -5Z" fill="#ffffff" stroke="#1f2a2e" stroke-width="1.8"/><path d="M2 -64 Q8 -35 4 -26 L2 -19Z" fill="#e5f8fc"/></g>
+<ellipse cx="0" cy="0" rx="10" ry="10" fill="#ffffff" stroke="#1f2a2e" stroke-width="2"/><ellipse cx="0" cy="0" rx="5" ry="5" fill="#beda00"/></g>
+<path d="M-140 66 Q-103 26 -51 39 Q-9 46 32 72 Q-64 107 -140 66" fill="#beda00"/><path d="M-140 66 Q-103 26 -51 39Q-9 46 32 72" fill="none" stroke="#1f2a2e" stroke-width="2"/><path d="M-72 88 Q-18 60 23 58Q85 55 136 79 Q49 112 -72 88" fill="#f3f7cc"/><path d="M-72 88 Q-18 60 23 58Q85 55 136 79" fill="none" stroke="#1f2a2e" stroke-width="2"/><path d="M-57 61L-53 55M-46 63L-42 57M-103 66L-100 60" fill="none" stroke="#ffffff" stroke-width="3"/>
+<g transform="translate(81 30) rotate(7)"><rect x="-39" y="-28" width="88" height="68" rx="8" fill="#00beda"/><rect x="-43" y="-35" width="88" height="68" rx="8" fill="#ffffff" stroke="#1f2a2e" stroke-width="2"/><path d="M-42 -18H44" fill="none" stroke="#1f2a2e" stroke-width="1.6"/><ellipse cx="-33" cy="-26" rx="2.4" ry="2.4" fill="#00beda"/><ellipse cx="-25" cy="-26" rx="2.4" ry="2.4" fill="#beda00"/><path d="M-30 10H-18L-12 -2L-4 22L4 -7L12 10H31" fill="none" stroke="#1f2a2e" stroke-width="2.7"/></g>
+</g>
+
+<g id="api" transform="translate(620 145)"><path d="M-120 15 C-132 -55 -79 -101 5 -104S126 -50 122 14 S49 119 -23 102S-115 63 -120 15" fill="#e5f8fc"/>
+<g transform="translate(-10 0) rotate(6) scale(1.05)"><g>
+<path d="M-60-80H58Q70-80 70-68V78Q70 90 58 90H-60Q-72 90-72 78V-68Q-72-80-60-80Z" fill="#00beda"/>
+<rect x="-60" y="-91" width="142" height="170" rx="13" fill="white" stroke="#1f2a2e" stroke-width="1.5"/>
+<rect x="-43" y="-72" width="109" height="62" rx="7" fill="#e5f8fc"/>
+<path d="M-21-52L-31-42L-21-32M37-52L47-42L37-32M15-57L4-27" fill="none" stroke="#1f2a2e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M-41 12H25M-41 28H9" fill="none" stroke="#cddce0" stroke-width="6" stroke-linecap="round"/>
+<path d="M-41 53H63" stroke="#cddce0" stroke-width="1.5"/>
+<circle cx="54" cy="19" r="13" fill="#00beda"/>
+<path d="M49 19L53 23L60 15" fill="none" stroke="white" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+</g></g>
+</g>
+
+<g id="forecast" transform="translate(1086 145)"><path d="M-124 6C-132 -66 -60 -102 16 -99C107 -95 145 -34 122 37 C96 117 -116 111 -124 6Z" fill="#f3f7cc"/>
+<g transform="translate(-5 1) rotate(-7)"><rect x="-92" y="-59" width="181" height="133" rx="10" fill="#beda00"/><rect x="-86" y="-70" width="181" height="133" rx="10" fill="#ffffff" stroke="#1f2a2e" stroke-width="1.8"/><path d="M-85 -42H94" fill="none" stroke="#1f2a2e" stroke-width="1.6"/><ellipse cx="-72" cy="-56" rx="3" ry="3" fill="#00beda"/><ellipse cx="-61" cy="-56" rx="3" ry="3" fill="#beda00"/><ellipse cx="-50" cy="-56" rx="3" ry="3" fill="#beda00"/><path d="M-65 -18V41H75M-65 12H75M-65 -18H75" fill="none" stroke="#cddce0" stroke-width="1.4"/><path d="M-64 29Q-49 24 -36 3T-11 4T12 11V40H-64Z" fill="#e5f8fc"/><path d="M-64 29Q-49 24 -36 3T-11 4T12 11" fill="none" stroke="#1f2a2e" stroke-width="2.7"/><path d="M12 11Q22 -4 33 0T49 -1T71 -24" fill="none" stroke="#006575" stroke-width="2.8" stroke-dasharray="5 6"/><ellipse cx="12" cy="11" rx="5" ry="5" fill="#beda00" stroke="#1f2a2e" stroke-width="1.5"/><ellipse cx="71" cy="-24" rx="5" ry="5" fill="#00beda" stroke="#1f2a2e" stroke-width="1.5"/></g>
+
+<g transform="translate(85 44) rotate(-10) scale(0.62)"><path d="M31 1H60C77 1 78 -17 69 -17Q62 -17 62 -10M7 10H81C96 10 97 -2 92 -5M33 19H60C76 19 70 37 62 32" fill="none" stroke="#00beda" stroke-width="2.6"/></g>
+
+<g transform="translate(-91 -66) rotate(-8)"><ellipse cx="0" cy="0" rx="30" ry="30" fill="#00beda"/><ellipse cx="0" cy="-5" rx="30" ry="30" fill="#ffffff" stroke="#1f2a2e" stroke-width="1.8"/><path d="M0 -24V-5L13 1M-21 -5H-18M21 -5H18M0 16V13" fill="none" stroke="#1f2a2e" stroke-width="2.4"/><ellipse cx="0" cy="-5" rx="4" ry="4" fill="#beda00" stroke="#1f2a2e" stroke-width="1.4"/></g>
+</g>
+<path d="M284 161H520" fill="none" stroke="#b2eaf4" stroke-width="9"/><path d="M284 161H520" fill="none" stroke="#1f2a2e" stroke-width="1.8"/>
+<g transform="translate(520 161)"><path d="M-10 -6L-1 0L-10 6" fill="none" stroke="#1f2a2e" stroke-width="2.2"/></g>
+<path d="M964 161H722" fill="none" stroke="#b2eaf4" stroke-width="9"/><path d="M964 161H722" fill="none" stroke="#1f2a2e" stroke-width="1.8"/>
+<g transform="translate(722 161) rotate(180)"><path d="M-10 -6L-1 0L-10 6" fill="none" stroke="#1f2a2e" stroke-width="2.2"/></g>
+<text x="399" y="141" font-size="17" fill="#006575" font-weight="500" font-family="Geist,Inter,Arial,sans-serif" letter-spacing="-0.43" text-anchor="middle">Submit readings</text>
+<text x="845" y="141" font-size="17" fill="#006575" font-weight="500" font-family="Geist,Inter,Arial,sans-serif" letter-spacing="-0.43" text-anchor="middle">Request readings</text>
+<text x="154" y="301" font-size="21" fill="#1f2a2e" font-weight="600" font-family="Geist,Inter,Arial,sans-serif" letter-spacing="-0.53" text-anchor="middle">Sensor software</text>
+<text x="154" y="327" font-size="15" fill="#566366" font-weight="400" font-family="Geist,Inter,Arial,sans-serif" letter-spacing="-0.15" text-anchor="middle">On a wind turbine</text>
+<text x="620" y="301" font-size="21" fill="#1f2a2e" font-weight="600" font-family="Geist,Inter,Arial,sans-serif" letter-spacing="-0.53" text-anchor="middle">Wind data service</text>
+<text x="620" y="327" font-size="15" fill="#566366" font-weight="400" font-family="Geist,Inter,Arial,sans-serif" letter-spacing="-0.15" text-anchor="middle">In a Kubernetes cluster</text>
+<text x="1086" y="301" font-size="21" fill="#1f2a2e" font-weight="600" font-family="Geist,Inter,Arial,sans-serif" letter-spacing="-0.53" text-anchor="middle">Forecasting job</text>
+<text x="1086" y="327" font-size="15" fill="#566366" font-weight="400" font-family="Geist,Inter,Arial,sans-serif" letter-spacing="-0.15" text-anchor="middle">On a virtual machine</text>
+
+</svg>

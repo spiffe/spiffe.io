@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+  <g fill="white" stroke="#1f2a2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <ellipse cx="177" cy="99" rx="137" ry="56" transform="rotate(12 177 99)" stroke="#006575" stroke-dasharray="2 6" fill="none"/>
+    <circle cx="55" cy="52" r="7" fill="#00beda"/><circle cx="294" cy="149" r="5" fill="#beda00"/>
+    <g transform="rotate(-36 180 100)">
+      <path d="M117 89Q84 86 55 100Q84 114 117 111Z" fill="#beda00"/>
+      <path d="M111 91L127 81V119L111 109Z" fill="#00beda"/>
+      <path d="M179 70Q141 32 103 49L137 86M179 130Q141 168 103 151L137 114" fill="#00beda"/>
+      <path d="M126 79Q218 45 285 100Q218 155 126 121Z"/>
+      <path d="M241 76Q265 83 285 100Q265 117 241 124Z" fill="#beda00"/>
+      <path d="M141 75V125M126 100H160" fill="none"/>
+      <circle cx="199" cy="100" r="21"/><circle cx="199" cy="100" r="15" fill="#00beda"/>
+      <path d="M191 99Q192 93 198 92" stroke="white" stroke-width="2.5" fill="none"/>
+    </g>
+    <path d="M79 82V96M72 89H86M217 159V175M209 167H225M305 49V61M299 55H311"/>
+    <path d="M160 16Q160 33 143 33Q160 33 160 50Q160 33 177 33Q160 33 160 16Z" fill="#beda00" stroke="#beda00"/>
+  </g>
+</svg>

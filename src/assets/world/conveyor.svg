@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-labelledby="conveyor-title conveyor-desc" fill="none" stroke="#1f2a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <title id="conveyor-title">Software delivery conveyor</title>
+  <desc id="conveyor-desc">A terminal, a database and a document ride a conveyor. Each carries a separate identity tag.</desc>
+  <path d="M31 138C5 64 65 4 137 27C192 46 201 19 265 32C341 47 366 140 298 175C222 216 211 173 141 187C85 199 48 186 31 138Z" fill="#f3f7cc" stroke="none"/>
+  <g id="conveyor-sign">
+    <path d="M128 126L131 65H233L236 126H228L226 75H138L136 126Z" fill="#1f2a2e"/>
+    <rect x="112" y="35" width="139" height="33" rx="10" fill="white"/>
+    <rect x="121" y="43" width="121" height="17" rx="4" fill="#00beda" stroke="none"/>
+    <path d="M92 58L82 54M97 49L90 39M105 42L103 32" stroke-width="3"/>
+  </g>
+  <g id="conveyor-belt" fill="white">
+    <path d="M15 166H345V183Q345 215 303 215H59Q15 215 15 184Z" stroke="none" fill="#00beda"/>
+    <path d="M15 156H345V175Q344 205 302 205H58Q15 205 15 175Z"/>
+    <path d="M15 156C15 134 64 114 95 114H269C305 114 345 135 345 156Q345 182 302 182H58Q15 182 15 156Z"/>
+    <path d="M23 163C20 143 66 121 94 121H271C301 121 336 143 337 161M23 171L59 131M31 176L80 122M47 181L94 121M66 182L106 121M87 182L118 121M108 182L132 121M129 182L145 121M149 182L157 121M171 182L174 121M194 182L190 121M215 182L205 121M236 182L218 121M256 182L233 121M277 182L246 121M297 182L258 121M317 181L271 121M334 175L286 124M341 168L303 130" stroke-width="1.8"/>
+    <g fill="#beda00">
+      <circle cx="65" cy="193" r="6"/>
+      <circle cx="193" cy="193" r="6"/>
+      <circle cx="290" cy="193" r="6"/>
+    </g>
+  </g>
+  <g id="conveyor-terminal" transform="translate(81 118) skewX(-4)">
+    <rect x="-31" y="-24" width="69" height="64" rx="8" fill="#00beda" stroke="none"/>
+    <rect x="-35" y="-31" width="69" height="64" rx="8" fill="white"/>
+    <rect x="-29" y="-15" width="57" height="41" rx="3" fill="#1f2a2e"/>
+    <g fill="#00beda" stroke="none">
+      <circle cx="-24" cy="-23" r="2.8"/>
+      <circle cx="-15" cy="-23" r="2.8"/>
+      <circle cx="-6" cy="-23" r="2.8"/>
+    </g>
+    <path d="M-18-4L-10 4L-18 12" stroke="white" stroke-width="3.5"/>
+    <path d="M-1 12H13" stroke="#00beda" stroke-width="4.2"/>
+  </g>
+  <g id="conveyor-database">
+    <ellipse cx="175" cy="148" rx="31" ry="11" fill="#00beda" stroke="none"/>
+    <path d="M144 94V141C144 158 205 158 205 141V94Z" fill="white"/>
+    <ellipse cx="174.5" cy="94" rx="30.5" ry="10.5" fill="white"/>
+    <path d="M146 114Q174 129 204 114Q176 135 146 114ZM146 130Q174 145 204 130Q176 151 146 130Z" fill="#00beda" stroke="none"/>
+    <path d="M144 111C144 123 205 123 205 111M144 127C144 139 205 139 205 127" stroke-width="1.7"/>
+    <circle cx="195" cy="111" r="2.5" fill="#00beda" stroke-width="1.5"/>
+    <circle cx="195" cy="127" r="2.5" fill="#00beda" stroke-width="1.5"/>
+  </g>
+  <g id="conveyor-document">
+    <path d="M241 90H277L297 110V149Q297 156 290 156H241Q233 156 233 148V98Q233 90 241 90Z" fill="#beda00" stroke="none"/>
+    <path d="M247 84H283L303 104V143Q303 150 296 150H247Q239 150 239 142V92Q239 84 247 84Z" fill="white"/>
+    <path d="M283 84V101Q283 104 286 104H303Z" fill="#e5f8fc"/>
+    <path d="M252 104H271M252 118H289M252 132H273" stroke="#00beda" stroke-width="5"/>
+  </g>
+  <g id="conveyor-tags" fill="white">
+    <g transform="translate(95 146) rotate(47)">
+      <path d="M-4-4L2-9H26Q30-9 30-5V8Q30 12 26 12H2L-4 6Z" stroke="#00beda" fill="#00beda" stroke-width="5"/>
+      <path d="M-7-5L1-12H24Q28-12 28-8V7Q28 11 24 11H1L-7 5Z"/>
+      <circle r="2.1"/>
+      <path d="M0 0Q-10-1-10-9"/>
+    </g>
+    <g transform="translate(198 146) rotate(46)">
+      <path d="M-4-4L2-9H26Q30-9 30-5V8Q30 12 26 12H2L-4 6Z" stroke="#beda00" fill="#beda00" stroke-width="5"/>
+      <path d="M-7-5L1-12H24Q28-12 28-8V7Q28 11 24 11H1L-7 5Z"/>
+      <circle r="2.1"/>
+      <path d="M0 0Q-9 2-10-7"/>
+    </g>
+    <g transform="translate(290 145) rotate(46)">
+      <path d="M-7-5L1-12H24Q28-12 28-8V7Q28 11 24 11H1L-7 5Z"/>
+      <circle r="2.1"/>
+      <path d="M0 0Q-10-1-11-8"/>
+    </g>
+  </g>
+</svg>

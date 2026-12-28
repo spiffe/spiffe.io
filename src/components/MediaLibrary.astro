@@ -1,0 +1,95 @@
+---
+import { illustrationGroups } from "../lib/illustrations";
+const groups = await illustrationGroups();
+const count = groups.reduce((sum, group) => sum + group.items.length, 0);
+---
+
+<section class="media-library" aria-labelledby="media-heading">
+  <div class="intro">
+    <div>
+      <p class="hp-eyebrow"><span class="hp-dot" aria-hidden="true"></span> Resources</p>
+      <h1 id="media-heading">Branding and<br /> media library</h1>
+      <p class="description">Download SPIFFE and SPIRE illustrations for presentations, documentation and articles.</p>
+    </div>
+    <div class="downloads">
+      <a class="hp-primary" href="/media/spiffe-illustrations.zip" download>
+        Download {count} SVGs (.zip) <span aria-hidden="true">↓</span>
+      </a>
+      <a class="hp-text-link" href="/media/SKILL.md" download="SKILL.md">Illustration skill for agents (.md) <span aria-hidden="true">↓</span></a>
+      <a class="hp-text-link" href="/media/LICENSE.txt">Project license</a>
+    </div>
+  </div>
+
+  <div class="logos">
+    <h2>Official logos</h2>
+    <a href="https://branding.cncf.io/tree/master/projects/spiffe">
+      <img src="/img/logos/spiffe/horizontal/color/spiffe-horizontal-color.svg" alt="SPIFFE" width="118" height="34" /> ↗
+    </a>
+    <a href="https://branding.cncf.io/tree/master/projects/spire">
+      <img src="/img/logos/spire/horizontal/color/spire-horizontal-color.svg" alt="SPIRE" width="112" height="41" /> ↗
+    </a>
+  </div>
+
+  {groups.map(({ name, items, description, diagrams }) => (
+    <section class:list={["collection", { diagrams }]}>
+      <h2>{name}</h2>
+      {description && <p class="collection-description">{description}</p>}
+      <ul data-pagefind-ignore>
+        {items.map(({ path, label }) => (
+          <li>
+            <a href={`/media/assets/${path}`} download aria-label={`Download ${label} (SVG)`}>
+              <img src={`/media/assets/${path}`} alt="" loading="lazy" />
+              <span>{label}</span>
+              <span class="format" aria-hidden="true">SVG ↓</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <p class="license">The <a href="/media/SKILL.md">illustration skill</a> describes how to draw matching SVGs. The ZIP includes all {count} illustrations, the skill and the <a href="/media/LICENSE.txt">project license</a>.</p>
+</section>
+
+<style>
+  @layer site {
+    .media-library { padding-block: 64px 32px; }
+    .intro, .logos, .logos a { display: flex; align-items: center; gap: 32px; }
+    .intro { justify-content: space-between; margin-bottom: 48px; }
+    h1 { font-size: clamp(36px, 4.6vw, 64px); font-weight: 560; line-height: 1.06; letter-spacing: -.045em; }
+    .intro .description { margin-top: 20px; max-width: 48ch; font-size: 18px; color: var(--hp-muted); }
+    .downloads { display: grid; justify-items: start; gap: 14px; flex-shrink: 0; }
+    .downloads .hp-primary { font-size: 14px; width: 100%; }
+    .logos { flex-wrap: wrap; padding-block: 26px; border-block: 1px solid var(--hp-line); }
+    .logos h2 { margin-right: auto; font-size: 21px; }
+    .logos a { gap: 10px; color: var(--hp-link); }
+    .collection { margin-top: 64px; }
+    .collection h2 { font-size: clamp(26px, 3vw, 34px); margin-bottom: 24px; }
+    .collection-description { max-width: 65ch; color: var(--hp-muted); margin: -10px 0 30px; font-size: 17px; }
+    .diagrams ul { grid-template-columns: 2fr 1fr; align-items: start; }
+    .diagrams li img { height: 320px; }
+    ul { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; gap: 36px 32px; }
+    li a { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 14px; font-size: 15px; font-weight: 540; letter-spacing: -.015em; line-height: 1.4; }
+    li img { grid-column: 1/-1; width: 100%; height: 220px; object-fit: contain; }
+    li a:hover, li a:focus-visible { color: var(--hp-link); }
+    .format { font-size: 12px; color: var(--hp-link); white-space: nowrap; }
+    .media-library .license { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--hp-line); color: var(--hp-muted); font-size: 14px; }
+    .license a { text-decoration: underline; text-underline-offset: 3px; color: var(--hp-link); }
+    @media (max-width: 900px) {
+      .intro { display: grid; gap: 28px; }
+      .downloads { justify-self: start; }
+      ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 540px) {
+      .media-library { padding-block: 36px 16px; }
+      .intro { margin-bottom: 32px; }
+      .intro .description { font-size: 17px; }
+      .logos { gap: 20px 28px; }
+      .logos h2 { width: 100%; }
+      .logos img { max-width: 30vw; height: auto; }
+      .collection { margin-top: 44px; }
+      ul, .diagrams ul { grid-template-columns: 1fr; gap: 32px; }
+      li img { height: auto; max-height: 260px; }
+      .diagrams li img { height: auto; max-height: 480px; }
+    }
+  }
+</style>

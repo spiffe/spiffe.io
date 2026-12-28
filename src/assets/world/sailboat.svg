@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke="#1f2a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img">
+  <title>Software at sea</title>
+  <desc>A paper sailboat carries a program over waves, an identity tag flying from its mast.</desc>
+  <path fill="#e5f8fc" stroke="none" d="M42 159C10 108 65 33 136 39C192 45 192 72 267 62C360 49 371 187 263 197S71 206 42 159Z"/>
+  <path fill="#00beda" stroke="none" d="M15 173C44 147 79 180 105 169C156 147 187 191 223 176S294 192 344 193C297 208 287 178 251 193C214 210 195 188 148 195S79 154 15 173Z"/>
+  <g id="sailboat-folds" fill="white">
+    <path d="M94 130L171 27L205 140L126 154Z"/>
+    <path fill="#00beda" stroke="none" d="M171 27L204 139L187 144Z"/>
+    <path d="M171 27L156 146"/>
+    <path d="M149 140L275 113L243 172Z"/>
+    <path d="M275 113L221 151"/>
+    <path fill="#e5f8fc" stroke="none" d="M268 122L250 153L236 150Q255 146 268 122Z"/>
+    <circle cx="171" cy="26" r="7.5"/>
+    <circle cx="171" cy="27" r="4" stroke="none" fill="#beda00"/>
+  </g>
+  <g id="sailboat-tag" transform="translate(241 39) rotate(19)">
+    <path fill="#beda00" stroke="none" d="M3 5H46Q51 5 51 10V39Q51 43 46 43H3Q-1 43 -4 40L-12 27Q-14 24 -12 21L-4 9Q-1 5 3 5Z"/>
+    <path fill="white" d="M8 0H51Q56 0 56 5V33Q56 38 51 38H8Q4 38 1 35L-9 23Q-12 19 -9 15L1 3Q4 0 8 0Z"/>
+    <circle cx="1" cy="19" r="3.8" fill="#f3f7cc"/>
+  </g>
+  <path d="M178 26C233 4 229 45 236 57M226 55C203 55 191 38 176 31"/>
+  <g id="sailboat-program">
+    <path fill="white" d="M73 121L255 150L229 195Q201 189 183 191Q137 205 97 193Z"/>
+    <g fill="#00beda" stroke="none">
+      <circle cx="89" cy="135" r="3.6"/>
+      <circle cx="101" cy="137" r="3.6"/>
+      <circle cx="113" cy="139" r="3.6"/>
+    </g>
+    <path d="M118 153L107 162L116 173M133 154L124 176M141 155L150 166L139 175" stroke-width="3.1"/>
+    <path d="M165 161L219 168M164 176L201 181" stroke="#00beda" stroke-width="7"/>
+  </g>
+  <g id="sailboat-waves" stroke="none" fill="#00beda">
+    <path d="M14 194C50 147 91 210 147 191S201 211 253 192Q278 182 310 201C272 189 269 215 224 206C202 203 197 193 164 201C90 221 61 172 14 194Z"/>
+    <path d="M133 216C173 213 174 192 225 212Q252 222 276 215C215 239 190 208 133 216Z"/>
+    <path d="M282 172C290 152 310 150 310 158C310 166 294 162 282 172ZM302 179C312 172 324 174 323 179S312 179 302 179Z"/>
+  </g>
+  <path stroke-width="3" d="M62 93L73 100M75 78L82 92M95 79L93 91"/>
+</svg>

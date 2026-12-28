@@ -40,7 +40,7 @@ const logoAlt = tree?.name || "SPIFFE";
   </div>
   <nav class="section-tabs" aria-label="Sections">
     {docsTrees.map(({ name, href }) =>
-      tree?.name === name ? (
+      tree?.name === name && Astro.locals.starlightRoute.hasSidebar ? (
         <>
           <a href={href} aria-current="page" class="desktop-tab">
             {name}
@@ -55,7 +55,7 @@ const logoAlt = tree?.name || "SPIFFE";
           </button>
         </>
       ) : (
-        <a href={href}>{name}</a>
+        <a href={href} aria-current={tree?.name === name ? "page" : undefined}>{name}</a>
       ),
     )}
     <a href="/blog/" aria-current={blog ? "page" : undefined}>Blog</a>

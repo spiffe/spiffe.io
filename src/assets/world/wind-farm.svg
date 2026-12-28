@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" role="img" aria-labelledby="wind-farm-title wind-farm-desc" fill="none" stroke="#1f2a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <title id="wind-farm-title">Wind farm monitoring</title>
+  <desc id="wind-farm-desc">Two turbines turn beside a code window. The identity tag belongs to the software reporting wind measurements.</desc>
+  <path d="M16 133C9 65 66 22 132 30C191 37 190 64 232 44C298 12 342 65 338 130C334 188 296 209 250 197C201 185 194 214 127 212C73 211 21 186 16 133Z" fill="#e5f8fc" stroke="none"/>
+  <g id="wind-farm-breeze" stroke="none">
+    <path d="M130 79C161 93 176 51 201 74C176 62 162 101 130 79ZM201 166C222 174 235 167 252 161C232 175 217 177 201 166Z" fill="#00beda"/>
+    <path d="M142 94C169 101 185 67 203 94C182 79 166 109 142 94Z" fill="#beda00"/>
+    <path d="M211 135C208 119 183 127 192 145C202 165 232 165 259 153C229 161 203 159 196 143C190 129 206 127 211 135Z" fill="#00beda"/>
+  </g>
+  <g id="wind-farm-hills">
+    <path d="M21 184Q22 161 39 163C44 142 66 141 72 156Q86 151 91 172L50 194ZM175 203C179 186 202 182 211 198Q225 195 231 216Z" fill="#00beda"/>
+    <g transform="translate(4 1)" fill="white">
+      <path d="M152 193L157 144H161L165 198Z"/>
+      <path d="M156 142Q150 136 133 143Q115 152 133 151Q146 150 156 146ZM158 141Q156 131 167 114Q175 102 171 122Q168 136 162 142ZM162 146Q171 146 182 163Q192 177 174 164Q165 158 160 148Z"/>
+      <circle cx="159" cy="144" r="5.6"/>
+    </g>
+    <path d="M16 183Q87 142 166 189L254 225C202 221 181 233 121 220C63 208 10 234 16 183Z" fill="#beda00" stroke="none"/>
+    <path d="M16 183C62 155 112 157 166 189M84 208Q131 181 175 194T254 225"/>
+    <path d="M24 212Q31 192 47 201C51 188 68 186 72 203Q81 201 85 212" fill="#00beda"/>
+  </g>
+  <g id="wind-farm-turbine">
+    <path d="M77 181L96 85L104 86L99 185Q88 180 77 181Z" fill="white"/>
+    <path d="M70 182Q90 178 107 189"/>
+    <g transform="translate(100 84) rotate(19)" fill="white">
+      <path d="M-6-6C-11-28-3-67 1-67S14-24 5-6Z"/>
+      <path transform="rotate(120)" d="M-6-6C-11-28-3-67 1-67S14-24 5-6Z"/>
+      <path transform="rotate(240)" d="M-6-6C-11-28-3-67 1-67S14-24 5-6Z"/>
+      <circle r="10"/>
+    </g>
+  </g>
+  <g id="wind-farm-monitor" transform="translate(274 93) rotate(-12)">
+    <rect x="-63" y="-37" width="110" height="86" rx="9" fill="#00beda" stroke="none"/>
+    <rect x="-56" y="-43" width="110" height="86" rx="9" fill="white"/>
+    <path d="M-56-21H54"/>
+    <g fill="#00beda" stroke="none">
+      <circle cx="-43" cy="-32" r="3.4"/>
+      <circle cx="-30" cy="-32" r="3.4"/>
+      <circle cx="-17" cy="-32" r="3.4"/>
+    </g>
+    <path d="M-34-3L-44 8L-34 19M-21-3L-11 8L-21 19M54-54L61-66M65-46L78-55M70-35L81-37" stroke-width="3"/>
+    <path d="M1 1H40M1 15H25" stroke="#00beda" stroke-width="7"/>
+    <circle cx="41" cy="34" r="3.4"/>
+  </g>
+  <g id="wind-farm-tag">
+    <g transform="translate(290 174) rotate(20)">
+      <path d="M-26-9H11Q15-9 17-6L24 3Q26 6 24 9L17 18Q15 21 11 21H-26Q-30 21-30 17V-5Q-30-9-26-9Z" fill="#beda00" stroke="none"/>
+      <path d="M-22-14H15Q19-14 21-11L28-2Q30 1 28 4L21 13Q19 16 15 16H-22Q-26 16-26 12V-10Q-26-14-22-14Z" fill="white"/>
+      <circle cx="17" cy="1" r="3.5"/>
+    </g>
+    <path d="M321 118C348 140 342 181 306 181"/>
+  </g>
+</svg>

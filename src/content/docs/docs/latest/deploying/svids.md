@@ -8,6 +8,8 @@ scarf: high-interest
 
 A SPIFFE-compatible identity provider such as SPIRE will expose [SPIFFE Verifiable Identity Documents](/docs/latest/spiffe/concepts/#spiffe-verifiable-identity-document-svid) (SVIDs) via the [SPIFFE Workload API](/docs/latest/spiffe/concepts/#spiffe-workload-api). Workloads can use SVIDs retrieved from this API to verify the provenance of a message or to establish mutual TLS secured channels between two workloads. 
 
+For ML-DSA credentials, verifier requirements, and migration guidance, see [Post-quantum cryptography](/docs/latest/planning/post-quantum/).
+
 # Interacting with the Workload API
 
 Developers coding a new workload that needs to interact with SPIFFE can interact directly with the SPIFFE Workload API to:

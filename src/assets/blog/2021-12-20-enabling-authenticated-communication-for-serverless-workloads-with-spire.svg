@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 200">
+  <g fill="white" stroke="#1f2a2e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="180" cy="101" r="81" fill="none" stroke="#006575" stroke-dasharray="2 7"/>
+    <path d="M49 72H76Q89 72 89 85V95Q89 108 102 108H128M49 134H75Q89 134 89 121V108M232 108H267Q281 108 281 94V78Q281 64 295 64H313M281 94V120Q281 134 295 134H313" fill="none" stroke="#00beda" stroke-width="3"/>
+    <path d="M121 101L128 108L121 115M304 57L311 64L304 71M304 127L311 134L304 141" fill="none"/>
+    <circle cx="49" cy="72" r="7" fill="#beda00"/><circle cx="49" cy="134" r="7"/>
+    <circle cx="89" cy="108" r="4" fill="#00beda"/><circle cx="281" cy="108" r="4" fill="#00beda"/>
+    <path d="M149 54H185L226 141H244V162H209L185 110L159 162H130L171 83L166 74H149Z" fill="#00beda" stroke="none"/>
+    <path d="M142 47H178L219 134H237V155H202L178 103L152 155H123L164 76L159 67H142Z"/>
+    <path d="M164 76L178 103L152 155H123Z" fill="#beda00"/>
+    <path d="M71 35V49M64 42H78M264 149V165M256 157H272"/>
+    <path d="M244 27Q244 43 228 43Q244 43 244 59Q244 43 260 43Q244 43 244 27Z" stroke="#00beda" fill="#00beda"/>
+  </g>
+</svg>

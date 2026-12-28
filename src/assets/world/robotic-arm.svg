@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 240" fill="none" stroke="#1f2a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" role="img">
+  <title>Industrial automation</title>
+  <desc>A robot arm grips an identity tag tied to a window representing its control software.</desc>
+  <path fill="#f3f7cc" stroke="none" d="M17 118C20 64 82 35 135 21S210 42 275 50C363 61 321 186 269 212S204 211 142 220S14 177 17 118Z"/>
+  <g id="robot-control" transform="translate(233 62) rotate(5)">
+    <rect x="7" y="8" width="109" height="117" rx="9" stroke="none" fill="#00beda"/>
+    <rect width="109" height="117" rx="9" fill="white"/>
+    <path d="M0 24H109"/>
+    <g fill="#00beda" stroke="none">
+      <circle cx="14" cy="12" r="3.7"/>
+      <circle cx="27" cy="12" r="3.7"/>
+      <circle cx="40" cy="12" r="3.7"/>
+    </g>
+    <path d="M31 45H90M29 65H69" stroke="#00beda" stroke-width="10"/>
+    <path d="M48 91H84" stroke="#beda00" stroke-width="17"/>
+    <circle cx="17" cy="42" r="3.5" fill="#1f2a2e" stroke="none"/>
+  </g>
+  <g id="robot-arm" fill="white">
+    <path d="M57 173Q57 142 44 125L69 111Q100 130 107 174Z"/>
+    <path fill="#00beda" stroke="none" d="M58 172Q58 140 46 126L62 123Q75 147 76 172Z"/>
+    <path d="M39 110L87 39L114 60L73 126Z"/>
+    <path fill="#00beda" stroke="none" d="M59 113L105 54L113 60L73 124Z"/>
+    <path d="M106 34L172 78L156 97L93 66Z"/>
+    <path fill="#00beda" stroke="none" d="M96 66L104 61L157 89L155 95Z"/>
+    <g id="robot-gripper">
+      <path d="M174 83L196 92Q199 93 200 97L205 116L195 119L190 101L172 95Z"/>
+      <path d="M175 90L190 96" stroke-width="6" fill="none"/>
+      <path d="M160 91L157 112Q156 115 159 118L175 131Q181 134 184 125L168 111L171 93Z"/>
+    </g>
+    <circle cx="165" cy="82" r="14.5"/>
+    <circle cx="165" cy="82" r="6.5" fill="#beda00"/>
+    <circle cx="102" cy="51" r="18"/>
+    <circle cx="102" cy="51" r="7.5" fill="#beda00"/>
+    <circle cx="57" cy="121" r="21"/>
+    <circle cx="57" cy="121" r="9" fill="#beda00"/>
+    <path d="M33 191V177Q33 164 46 164H115Q128 164 128 177V191"/>
+    <path d="M14 202Q14 188 28 188H134Q148 188 148 202Z"/>
+    <path d="M148 202H230"/>
+  </g>
+  <g id="robot-tag" transform="translate(169 119) rotate(-14)">
+    <path fill="#beda00" stroke="none" d="M2 6H55Q58 6 61 10L70 22Q72 25 69 28L60 40Q58 43 53 43H2Q-5 43 -5 36V13Q-5 6 2 6Z"/>
+    <path fill="white" d="M7 0H60Q63 0 66 4L75 16Q77 19 74 22L65 34Q63 37 58 37H7Q0 37 0 30V7Q0 0 7 0Z"/>
+    <circle cx="63" cy="18.5" r="4.3" fill="#f3f7cc"/>
+    <path d="M63 18.5L78.3 5.5"/>
+  </g>
+  <path d="M196 80L193 70M206 78L210 64M216 84L225 75" stroke-width="3"/>
+</svg>
