@@ -8,15 +8,41 @@ scarf: medium-interest
 
 ## Quick start
 
-To do a quick install suitable for non production environments such as [minikube](https://minikube.sigs.k8s.io/docs/):
+To install SPIRE in a test cluster, such as [minikube](https://minikube.sigs.k8s.io/docs/):
 
-```
+```shell
 helm upgrade --install --create-namespace -n spire spire-crds spire-crds \
  --repo https://spiffe.github.io/helm-charts-hardened/
 
 helm upgrade --install -n spire spire spire \
- --repo https://spiffe.github.io/helm-charts-hardened/
+ --repo https://spiffe.github.io/helm-charts-hardened/ \
+ --wait
 ```
+
+### Verify workload identity
+
+Run the chart's workload identity test:
+
+```shell
+helm test spire -n spire \
+  --filter name=spire-spiffe-oidc-discovery-provider-test-keys \
+  --logs
+```
+
+The test creates a pod, fetches a JWT-SVID through the SPIFFE Workload API,
+and verifies it using the OIDC discovery provider's public keys. SPIRE Controller
+Manager registers the test workload automatically, and the SPIFFE CSI Driver
+makes the Workload API socket available to it.
+
+The test should report `Phase: Succeeded`. With the default chart values, its
+logs should include this SPIFFE ID:
+
+```text
+spiffe://example.org/ns/spire/sa/spire-spiffe-oidc-discovery-provider
+```
+
+See [Identifiers](/docs/latest/spire-helm-charts-hardened-about/identifiers/) to
+configure identities for your own workloads.
 
 ## Production Deployment
 
