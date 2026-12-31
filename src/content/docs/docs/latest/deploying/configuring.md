@@ -375,14 +375,41 @@ SPIRE supports publishing trust bundles to various destinations:
 
 * **Kubernetes ConfigMap**: Publishes the trust bundle to Kubernetes ConfigMaps, making it available to workloads running in Kubernetes clusters. This is managed by enabling and configuring the `k8s_configmap` BundlePublisher plugin for the [SPIRE Server](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_bundlepublisher_k8s_configmap.md).
 
+* **Kubernetes ClusterTrustBundle**: Publishes the X.509 authorities of the trust bundle, in PEM format, to a Kubernetes [ClusterTrustBundle](https://kubernetes.io/docs/reference/access-authn-authz/certificate-signing-requests/#cluster-trust-bundles). ClusterTrustBundles are cluster-scoped, so workloads in any namespace can mount the trust bundle with a `clusterTrustBundle` projected volume. This requires Kubernetes 1.37 or later, or Kubernetes 1.33 to 1.36 with the beta ClusterTrustBundle API enabled. This is managed by enabling and configuring the `k8s_clustertrustbundle` BundlePublisher plugin for the [SPIRE Server](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_bundlepublisher_k8s_clustertrustbundle.md).
+
 * **AWS S3**: Publishes the trust bundle to an Amazon S3 bucket, making it accessible to workloads that can read from S3. This is managed by enabling and configuring the `aws_s3` BundlePublisher plugin for the [SPIRE Server](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_bundlepublisher_aws_s3.md).
 
 * **AWS IAM Roles Anywhere Trust Anchor**: Publishes the trust bundle to an AWS IAM Roles Anywhere trust anchor, enabling workloads with SPIFFE identities to obtain AWS IAM credentials. This is managed by enabling and configuring the `aws_rolesanywhere_trustanchor` BundlePublisher plugin for the [SPIRE Server](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_bundlepublisher_aws_rolesanywhere_trustanchor.md).
 
 * **GCP Cloud Storage**: Publishes the trust bundle to a Google Cloud Storage bucket, making it accessible to workloads that can read from GCS. This is managed by enabling and configuring the `gcp_cloudstorage` BundlePublisher plugin for the [SPIRE Server](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_bundlepublisher_gcp_cloudstorage.md).
 
+* **Azure Blob Storage**: Publishes the trust bundle to an Azure Blob Storage container, making it accessible to workloads that can read from Azure Storage. This is managed by enabling and configuring the `azure_blob` BundlePublisher plugin for the [SPIRE Server](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_bundlepublisher_azure_blob.md).
+
+For example, the following `server.conf` snippet publishes the trust bundle in SPIFFE format to the `spire-bundle` ConfigMap in the `spire` namespace of the cluster the server runs in:
+
+```hcl
+plugins {
+    BundlePublisher "k8s_configmap" {
+        plugin_data {
+            clusters = {
+                "local" = {
+                    configmap_name = "spire-bundle"
+                    configmap_key = "bundle.spiffe"
+                    namespace = "spire"
+                    format = "spiffe"
+                }
+            }
+        }
+    }
+}
+```
+
+:::caution[Notifier plugins are deprecated]
+Earlier versions of SPIRE published the trust bundle with Notifier plugins. The `k8sbundle` and `gcs_bundle` Notifier plugins are deprecated: migrate to the `k8s_configmap` and `gcp_cloudstorage` BundlePublisher plugins. Follow the migration sections for [`k8sbundle`](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_notifier_k8sbundle.md#migrating-to-the-k8s_configmap-bundlepublisher) and [`gcs_bundle`](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_notifier_gcs_bundle.md#migrating-to-the-gcp_cloudstorage-bundlepublisher), which cover keeping the bundle in PEM format, the format agents bootstrapping from it expect by default.
+:::
+
 :::note
-Trust bundles can be published in different formats (SPIFFE, JWKS, or PEM) depending on the requirements of the consuming system. Refer to the individual plugin documentation for supported formats.
+Trust bundles can be published in different formats (SPIFFE, JWKS, OIDC JWKS, or PEM) depending on the requirements of the consuming system. Refer to the individual plugin documentation for supported formats.
 :::
 
 # Export Metrics for Monitoring
