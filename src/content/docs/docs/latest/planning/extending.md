@@ -47,7 +47,7 @@ Note that the Key Manager is **not** provided with contextual metadata about the
 
 # Bundle Publisher plugins
 
-BundlePublisher plugins allow the SPIRE Server to publish its trust bundle to external systems, and keep it up to date whenever the bundle changes. This makes the trust bundle available to systems that need to validate SPIFFE identities but have no direct access to the SPIRE Server, such as a Kubernetes ConfigMap, an object storage bucket, or a cloud provider's trust anchor. Multiple BundlePublisher plugins can be enabled at the same time to publish the bundle to several destinations.
+BundlePublisher plugins allow the SPIRE Server to publish its trust bundle to external systems, and keep it up to date whenever the bundle changes. This makes the trust bundle available to systems that need to validate SPIFFE identities but have no direct access to the SPIRE Server, such as a Kubernetes ConfigMap or ClusterTrustBundle, an object storage bucket, or a cloud provider's trust anchor. Multiple BundlePublisher plugins can be enabled at the same time to publish the bundle to several destinations.
 
 SPIRE comes with a set of built-in BundlePublisher plugins for the [Server](/docs/latest/deploying/spire_server/). For details on configuring them, see [Configuring trust bundle publishing](/docs/latest/deploying/configuring/#configuring-trust-bundle-publishing).
 
