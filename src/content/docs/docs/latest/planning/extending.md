@@ -71,7 +71,7 @@ BundlePublisher "k8s_configmap" {
 # Notifier plugins
 
 :::caution[Deprecated]
-Notifier plugins are deprecated and replaced by [BundlePublisher plugins](#bundle-publisher-plugins). Use the `k8s_configmap` BundlePublisher in place of the `k8sbundle` Notifier, and the `gcp_cloudstorage` BundlePublisher in place of the `gcs_bundle` Notifier.
+Notifier plugins are deprecated and replaced by [BundlePublisher plugins](#bundle-publisher-plugins). Use the `k8s_configmap` BundlePublisher in place of the `k8sbundle` Notifier, and the `gcp_cloudstorage` BundlePublisher in place of the `gcs_bundle` Notifier. Follow the migration sections for [`k8sbundle`](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_notifier_k8sbundle.md#migrating-to-the-k8s_configmap-bundlepublisher) and [`gcs_bundle`](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_notifier_gcs_bundle.md#migrating-to-the-gcp_cloudstorage-bundlepublisher), which cover keeping the bundle in PEM format, the format agents bootstrapping from it expect by default.
 :::
 
 Notifier plugins allow actions to be triggered in other systems when certain events occur on the SPIRE Server, and in some cases interrupt the event itself. Notifier plugins can support a number of different use cases, such as when certificate rotation events occur.

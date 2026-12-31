@@ -405,7 +405,7 @@ plugins {
 ```
 
 :::caution[Notifier plugins are deprecated]
-Earlier versions of SPIRE published the trust bundle with Notifier plugins. The `k8sbundle` and `gcs_bundle` Notifier plugins are deprecated: migrate to the `k8s_configmap` and `gcp_cloudstorage` BundlePublisher plugins.
+Earlier versions of SPIRE published the trust bundle with Notifier plugins. The `k8sbundle` and `gcs_bundle` Notifier plugins are deprecated: migrate to the `k8s_configmap` and `gcp_cloudstorage` BundlePublisher plugins. Follow the migration sections for [`k8sbundle`](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_notifier_k8sbundle.md#migrating-to-the-k8s_configmap-bundlepublisher) and [`gcs_bundle`](https://github.com/spiffe/spire/blob/SPIRE_LATEST_TAG/doc/plugin_server_notifier_gcs_bundle.md#migrating-to-the-gcp_cloudstorage-bundlepublisher), which cover keeping the bundle in PEM format, the format agents bootstrapping from it expect by default.
 :::
 
 :::note
